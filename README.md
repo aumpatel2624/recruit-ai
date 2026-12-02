@@ -4,8 +4,9 @@ An AI recruitment pipeline for a fictional staffing firm, built as a portfolio p
 arrive by email, Excel sheet or vendor-management-system (VMS) export, a parser structures them,
 candidates are retrieved from a resume pool, and a recruiter reviews a ranked shortlist.
 
-**Current state:** the synthetic dataset with its seeded generator, and the rule-based job-order
-parser. Retrieval, the agent loop and the UI are not built yet.
+**Current state:** the synthetic dataset with its seeded generator, the rule-based job-order parser,
+and resume ingestion with de-duplication, ranking and search. The agent loop and the UI are not
+built yet.
 
 ## Privacy statement
 
@@ -27,6 +28,8 @@ pip install -r requirements.txt
 python -m recruit_ai.synth --seed 42      # rebuilds data/synthetic/
 python -m recruit_ai.synth.safety         # contact-detail and name check
 python -m recruit_ai.parser               # parses job orders into data/parsed/
+python -m recruit_ai.ingest --rebuild     # builds the candidate database in data/index/
+python -m recruit_ai.search "devops engineer with kubernetes" --city Hyderabad
 pytest
 ```
 
@@ -54,6 +57,8 @@ When the variable is unset, that part is skipped and the command says so.
 ```
 recruit_ai/synth/        generator and safety check
 recruit_ai/parser/       rule-based job-order parser
+recruit_ai/ingest/       resume ingestion, de-duplication, database and ranking
+recruit_ai/search/       search over the candidate database
 recruit_ai/evaluation/   accuracy scripts; these read the answer key
 data/parsed/             parser output: orders, queue and trace
 data/synthetic/
@@ -141,6 +146,78 @@ about accuracy on real job orders. Specifically:
 
 In the "All orders" column, a field absent from both the source and the truth counts as correct.
 
+## Resume ingestion and search
+
+```sh
+python -m recruit_ai.ingest                         # data/synthetic/resumes, rule backend
+python -m recruit_ai.ingest path/to/resume.pdf      # add one profile
+python -m recruit_ai.search --order QUE-6279        # shortlist for a job order
+python -m recruit_ai.evaluation.ingest_accuracy     # compares with the answer key
+```
+
+Every new profile is read (PDF, DOCX or TXT), structured, stripped of contact details,
+de-duplicated against the people already stored, embedded locally, ranked against the parsed job
+orders and saved to a SQLite database. Each step is written to a JSON-lines trace. The pipeline
+reads `resumes/` and `data/parsed/`, never the answer key.
+
+Extraction has two backends. The default uses fixed rules: no model, no network. `--extractor
+claude` uses Claude Sonnet through the Claude Agent SDK with credentials from your environment; use
+your own `ANTHROPIC_API_KEY`, as Anthropic directs developers building products to API keys.
+Details, search filters, de-duplication rules and the trace schema are in
+[docs/ingest.md](docs/ingest.md).
+
+**The Claude backend is unverified against the real model.** The development environment had neither
+`CLAUDE_CODE_OAUTH_TOKEN` nor `ANTHROPIC_API_KEY` set, so no resume was sent: 0 model calls,
+0 tokens. Its tests replace the model call. The real SDK and its bundled CLI were also run once
+against a local stand-in for the API, which confirmed that the request names `claude-sonnet-5-5`,
+that the structured answer is read back, and that the one resume's name, email and phone were not in
+the request. Nothing is known about its extraction quality, cost or speed.
+
+### Measured on the synthetic set
+
+Rule backend, 600 resumes, `BAAI/bge-small-en-v1.5` embeddings. A full ingest took 87 s on six CPU
+cores with the model already downloaded (about 65 MB); peak memory was about 380 MB; the database
+was 12 MB.
+
+**Extraction.** Every field that a resume states was read correctly (experience within 0.15 years),
+and no value was reported for an omitted field. That covers name, email, phone, headline, current
+and preferred cities, relocation, skills, experience, notice period, current and expected pay, job
+history and education, including the 75 deliberately messy records. Certifications are not scored.
+
+**De-duplication**, over pairs of records; 30 pairs are truly the same person:
+
+| Signal | Pairs found | Correct | Precision | Recall |
+|---|---|---|---|---|
+| all, as stored | 30 | 30 | 1.000 | 1.000 |
+| shared email or phone only | 11 | 11 | 1.000 | 0.367 |
+| name with history or education only | 30 | 30 | 1.000 | 1.000 |
+| compatible name only (not used) | 44 | 30 | 0.682 | 1.000 |
+| identical text only | 0 | 0 | - | 0.000 |
+
+**Ranking.** Over 42 orders x 600 records, the saved verdict matched the pair label on 100.0% of
+pairs after rounding; strong precision was 1.000 and recall 0.986. In the top-10 shortlists, 99.8%
+of 417 rows were truly strong or partial fits, and 272 of a possible 274 truly strong rows appeared.
+
+**Search.** Each order's title and skills as a free-text query, no filters; share of the top 10
+whose true skills include every must-have:
+
+| hybrid (default) | keywords only | embeddings only | random record |
+|---|---|---|---|
+| 0.895 | 0.924 | 0.798 | 0.073 |
+
+**Read these numbers narrowly.**
+
+- The same project wrote the generator and the extraction rules, and the rules were written with the
+  templates and layouts in view. There is no held-out set. A perfect extraction score shows coverage
+  of these layouts and says nothing about real resumes.
+- Duplicates in this set keep an identical employment history, which makes them much easier to find
+  than real re-registrations. Identical-file duplicates do not occur in it; only tests cover them.
+- The ranker applies the same criteria and thresholds as the labelling rule. Ranking agreement
+  therefore measures extraction accuracy, not whether these are good criteria for hiring. The recall
+  gap comes from resumes that omit a field: the label knows the value and the pipeline does not.
+- Keyword search beats the hybrid on this measure, which counts exact skill coverage for queries
+  made of skill names. It does not test paraphrased or vague queries, where embeddings should matter.
+
 ## Labelling rule
 
 Each of the 42 x 600 pairs is labelled by `recruit_ai/synth/labels.py` from the true profile and the
@@ -174,5 +251,5 @@ Match rates are therefore higher than chance and say nothing about a real labour
 
 ## Not built yet
 
-Ingestion, retrieval and matching, agent loop, recruiter UI, and the evaluation harness beyond the
-parser accuracy script.
+Agent loop (query, score, retry), recruiter UI, OCR for image-only files, and a full evaluation
+report beyond the two accuracy scripts.
