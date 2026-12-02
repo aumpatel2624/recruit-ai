@@ -4,7 +4,8 @@ An AI recruitment pipeline for a fictional staffing firm, built as a portfolio p
 arrive by email, Excel sheet or vendor-management-system (VMS) export, a parser structures them,
 candidates are retrieved from a resume pool, and a recruiter reviews a ranked shortlist.
 
-**Current state:** the synthetic dataset and its seeded generator. The pipeline itself is not built yet.
+**Current state:** the synthetic dataset with its seeded generator, and the rule-based job-order
+parser. Retrieval, the agent loop and the UI are not built yet.
 
 ## Privacy statement
 
@@ -25,6 +26,7 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m recruit_ai.synth --seed 42      # rebuilds data/synthetic/
 python -m recruit_ai.synth.safety         # contact-detail and name check
+python -m recruit_ai.parser               # parses job orders into data/parsed/
 pytest
 ```
 
@@ -51,6 +53,9 @@ When the variable is unset, that part is skipped and the command says so.
 
 ```
 recruit_ai/synth/        generator and safety check
+recruit_ai/parser/       rule-based job-order parser
+recruit_ai/evaluation/   accuracy scripts; these read the answer key
+data/parsed/             parser output: orders, queue and trace
 data/synthetic/
   resumes/               600 resumes (PDF, DOCX, TXT)             pipeline input
   job_orders/email/      12 forwarded .eml chains, JD attached    pipeline input
@@ -87,6 +92,55 @@ vary. Dates are relative to 30 November 2026.
 signatures and a disclaimer, and some list several roles with a budget for each. Orders mix urgent
 and normal priority, immediate-joiner, close-within-N-days and maximum-notice constraints.
 
+## Job-order parser
+
+```sh
+python -m recruit_ai.parser                        # --input DIR, --out DIR
+python -m recruit_ai.evaluation.parser_accuracy    # compares with job_profiles.jsonl
+```
+
+It uses fixed rules only: no model and no network. It reads `job_orders/` and never the answer key.
+It writes typed records, a priority queue (VMS orders first) and a step-by-step trace to
+`data/parsed/`. Record fields, queue order and trace schema are in [docs/parser.md](docs/parser.md).
+
+### Accuracy on the synthetic set
+
+42 true orders, 42 parsed, 42 matched on source file and reference, 0 extra.
+
+| Field | All orders | Orders where the truth has a value |
+|---|---|---|
+| `client` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `client_ref` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `title` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `positions` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `must_have` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `good_to_have` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `min_experience_years` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `max_experience_years` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `city` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `work_mode` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `budget_max_lpa` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `immediate_joiner` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `close_within_days` | 42/42 (100.0%) | 9/9 (100.0%) |
+| `max_notice_days` | 42/42 (100.0%) | 6/6 (100.0%) |
+| `effective_notice_limit_days` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `stated_urgent` | 42/42 (100.0%) | 42/42 (100.0%) |
+| `source_format` | 42/42 (100.0%) | 42/42 (100.0%) |
+
+**Read these numbers narrowly.** The same project wrote the documents and the rules, and the rules
+and skill aliases were written with the generator's templates and vocabulary in view. There is no
+held-out set. The scores show that the parser covers the formats in this dataset; they say nothing
+about accuracy on real job orders. Specifically:
+
+- A skill wording missing from `recruit_ai/parser/skills.py` is kept as written, not normalised.
+- Email roles must be numbered lines of the form `1) Title [Ref ABC-1]` with indented details.
+- Joining constraints are recognised from a few sentence patterns. "Up to 90 days acceptable" is
+  read as no maximum, because 90 days is the general ceiling.
+- Skill lists in emails come only from the Word attachment. Other attachment types, scanned
+  documents, HTML-only emails and prose-style requirements are not handled.
+
+In the "All orders" column, a field absent from both the source and the truth counts as correct.
+
 ## Labelling rule
 
 Each of the 42 x 600 pairs is labelled by `recruit_ai/synth/labels.py` from the true profile and the
@@ -120,5 +174,5 @@ Match rates are therefore higher than chance and say nothing about a real labour
 
 ## Not built yet
 
-Follow-ups, outside the scope of the dataset: job-order parser, retrieval and matching, agent loop,
-recruiter UI, evaluation harness.
+Ingestion, retrieval and matching, agent loop, recruiter UI, and the evaluation harness beyond the
+parser accuracy script.

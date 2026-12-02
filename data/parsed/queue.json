@@ -1,0 +1,555 @@
+[
+  {
+    "position": 1,
+    "order_id": "vms/VM-03.csv#BRI-7594",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms",
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-19",
+    "client": "Brightquay Retail",
+    "title": "Snowflake Consultant"
+  },
+  {
+    "position": 2,
+    "order_id": "vms/VM-04.csv#ROO-5030",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms"
+    ],
+    "deadline": "2026-12-15",
+    "immediate_joiner": false,
+    "received_on": "2026-11-15",
+    "client": "Rookwood Analytics",
+    "title": "AI Engineer"
+  },
+  {
+    "position": 3,
+    "order_id": "vms/VM-02.json#HAL-1875",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms"
+    ],
+    "deadline": null,
+    "immediate_joiner": true,
+    "received_on": "2026-11-15",
+    "client": "Halcyra Insurance",
+    "title": "SFDC Developer"
+  },
+  {
+    "position": 4,
+    "order_id": "vms/VM-01.json#MER-6038",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms"
+    ],
+    "deadline": null,
+    "immediate_joiner": true,
+    "received_on": "2026-11-23",
+    "client": "Meridale Freight",
+    "title": "Senior Product Owner"
+  },
+  {
+    "position": 5,
+    "order_id": "vms/VM-03.csv#BRI-1034",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-08",
+    "client": "Brightquay Retail",
+    "title": "Quality Assurance Lead"
+  },
+  {
+    "position": 6,
+    "order_id": "vms/VM-01.json#MER-5041",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-16",
+    "client": "Meridale Freight",
+    "title": "DevOps Engineer"
+  },
+  {
+    "position": 7,
+    "order_id": "vms/VM-02.json#HAL-4194",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-16",
+    "client": "Halcyra Insurance",
+    "title": "Site Reliability Engineer"
+  },
+  {
+    "position": 8,
+    "order_id": "vms/VM-01.json#MER-1363",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-17",
+    "client": "Meridale Freight",
+    "title": "Data Engineer"
+  },
+  {
+    "position": 9,
+    "order_id": "vms/VM-03.csv#BRI-7197",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-25",
+    "client": "Brightquay Retail",
+    "title": "SFDC Developer"
+  },
+  {
+    "position": 10,
+    "order_id": "vms/VM-04.csv#ROO-7073",
+    "vms": true,
+    "urgent": true,
+    "urgency_reasons": [
+      "vms"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-28",
+    "client": "Rookwood Analytics",
+    "title": "IT Support Engineer"
+  },
+  {
+    "position": 11,
+    "order_id": "excel/XL-01.xlsx#BRI-7647",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": "2026-12-15",
+    "immediate_joiner": false,
+    "received_on": "2026-11-30",
+    "client": "Brightquay Retail",
+    "title": "Quality Assurance Lead"
+  },
+  {
+    "position": 12,
+    "order_id": "excel/XL-01.xlsx#BRI-7824",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": "2026-12-15",
+    "immediate_joiner": false,
+    "received_on": "2026-11-30",
+    "client": "Brightquay Retail",
+    "title": "GenAI Engineer"
+  },
+  {
+    "position": 13,
+    "order_id": "excel/XL-03.xlsx#VOL-3271",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": "2026-12-15",
+    "immediate_joiner": false,
+    "received_on": "2026-11-30",
+    "client": "Voltmere Energy",
+    "title": "Technical Product Owner"
+  },
+  {
+    "position": 14,
+    "order_id": "email/EM-08.eml#BRI-2372",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": "2026-12-26",
+    "immediate_joiner": false,
+    "received_on": "2026-11-11",
+    "client": "Brightquay Retail",
+    "title": "Snowflake Data Engineer"
+  },
+  {
+    "position": 15,
+    "order_id": "email/EM-10.eml#COR-2550",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": "2026-12-26",
+    "immediate_joiner": false,
+    "received_on": "2026-11-11",
+    "client": "Corvanta Biologics",
+    "title": "Data Engineer"
+  },
+  {
+    "position": 16,
+    "order_id": "email/EM-09.eml#HAL-6909",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": true,
+    "received_on": "2026-11-13",
+    "client": "Halcyra Insurance",
+    "title": "Big Data Engineer"
+  },
+  {
+    "position": 17,
+    "order_id": "email/EM-11.eml#QUE-8133",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": true,
+    "received_on": "2026-11-15",
+    "client": "Quenby Telecom",
+    "title": "Snowflake Developer"
+  },
+  {
+    "position": 18,
+    "order_id": "excel/XL-02.xlsx#COR-2286",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": true,
+    "received_on": "2026-11-30",
+    "client": "Corvanta Biologics",
+    "title": "Data Engineer"
+  },
+  {
+    "position": 19,
+    "order_id": "email/EM-08.eml#BRI-4799",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-11",
+    "client": "Brightquay Retail",
+    "title": "Veeva Vault Consultant"
+  },
+  {
+    "position": 20,
+    "order_id": "email/EM-02.eml#COR-5090",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-16",
+    "client": "Corvanta Biologics",
+    "title": "Service Desk Engineer"
+  },
+  {
+    "position": 21,
+    "order_id": "email/EM-07.eml#TIN-3524",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-25",
+    "client": "Tindrel Health",
+    "title": "GenAI Engineer"
+  },
+  {
+    "position": 22,
+    "order_id": "email/EM-01.eml#QUE-6279",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-28",
+    "client": "Quenby Telecom",
+    "title": "DevOps Engineer"
+  },
+  {
+    "position": 23,
+    "order_id": "excel/XL-02.xlsx#COR-8249",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-30",
+    "client": "Corvanta Biologics",
+    "title": "Veeva Vault Administrator"
+  },
+  {
+    "position": 24,
+    "order_id": "excel/XL-03.xlsx#VOL-3622",
+    "vms": false,
+    "urgent": true,
+    "urgency_reasons": [
+      "stated_priority"
+    ],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-30",
+    "client": "Voltmere Energy",
+    "title": "Snowflake Developer"
+  },
+  {
+    "position": 25,
+    "order_id": "email/EM-11.eml#QUE-8440",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": "2026-12-15",
+    "immediate_joiner": false,
+    "received_on": "2026-11-15",
+    "client": "Quenby Telecom",
+    "title": "Technical Product Owner"
+  },
+  {
+    "position": 26,
+    "order_id": "excel/XL-01.xlsx#BRI-5126",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": "2026-12-15",
+    "immediate_joiner": false,
+    "received_on": "2026-11-30",
+    "client": "Brightquay Retail",
+    "title": "SFDC Developer"
+  },
+  {
+    "position": 27,
+    "order_id": "email/EM-12.eml#PIN-8599",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": "2027-01-07",
+    "immediate_joiner": false,
+    "received_on": "2026-11-23",
+    "client": "Pinemarrow Pharma",
+    "title": "Snowflake Developer"
+  },
+  {
+    "position": 28,
+    "order_id": "email/EM-09.eml#HAL-3274",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": true,
+    "received_on": "2026-11-13",
+    "client": "Halcyra Insurance",
+    "title": "DevOps Engineer"
+  },
+  {
+    "position": 29,
+    "order_id": "email/EM-11.eml#QUE-1783",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": true,
+    "received_on": "2026-11-15",
+    "client": "Quenby Telecom",
+    "title": "AI/ML Engineer"
+  },
+  {
+    "position": 30,
+    "order_id": "excel/XL-04.xlsx#MER-2525",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": true,
+    "received_on": null,
+    "client": "Meridale Freight",
+    "title": "IT Support Engineer"
+  },
+  {
+    "position": 31,
+    "order_id": "excel/XL-05.xlsx#OSP-3265",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": true,
+    "received_on": null,
+    "client": "Osprey Ledger Bank",
+    "title": "Salesforce Consultant"
+  },
+  {
+    "position": 32,
+    "order_id": "email/EM-10.eml#COR-6885",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-11",
+    "client": "Corvanta Biologics",
+    "title": "Veeva Vault Developer"
+  },
+  {
+    "position": 33,
+    "order_id": "email/EM-04.eml#BRI-6194",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-16",
+    "client": "Brightquay Retail",
+    "title": "Service Desk Analyst"
+  },
+  {
+    "position": 34,
+    "order_id": "email/EM-03.eml#COR-8315",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-17",
+    "client": "Corvanta Biologics",
+    "title": "Data Engineer"
+  },
+  {
+    "position": 35,
+    "order_id": "email/EM-06.eml#VOL-2822",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-22",
+    "client": "Voltmere Energy",
+    "title": "Cloud DevOps Engineer"
+  },
+  {
+    "position": 36,
+    "order_id": "email/EM-12.eml#PIN-1384",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-23",
+    "client": "Pinemarrow Pharma",
+    "title": "Veeva Vault Developer"
+  },
+  {
+    "position": 37,
+    "order_id": "email/EM-12.eml#PIN-1930",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-23",
+    "client": "Pinemarrow Pharma",
+    "title": "Quality Assurance Lead"
+  },
+  {
+    "position": 38,
+    "order_id": "email/EM-07.eml#TIN-2106",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-25",
+    "client": "Tindrel Health",
+    "title": "IT Support Engineer"
+  },
+  {
+    "position": 39,
+    "order_id": "email/EM-05.eml#COR-1144",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-29",
+    "client": "Corvanta Biologics",
+    "title": "QA Lead"
+  },
+  {
+    "position": 40,
+    "order_id": "excel/XL-01.xlsx#BRI-4576",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-30",
+    "client": "Brightquay Retail",
+    "title": "Technical Product Owner"
+  },
+  {
+    "position": 41,
+    "order_id": "excel/XL-02.xlsx#COR-1951",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-30",
+    "client": "Corvanta Biologics",
+    "title": "Product Owner"
+  },
+  {
+    "position": 42,
+    "order_id": "excel/XL-02.xlsx#COR-2479",
+    "vms": false,
+    "urgent": false,
+    "urgency_reasons": [],
+    "deadline": null,
+    "immediate_joiner": false,
+    "received_on": "2026-11-30",
+    "client": "Corvanta Biologics",
+    "title": "QA Lead"
+  }
+]
