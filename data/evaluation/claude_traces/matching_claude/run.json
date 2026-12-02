@@ -1,0 +1,35 @@
+{
+  "backend": "claude",
+  "model": "claude-opus-5-5",
+  "embedder": "fastembed",
+  "records": 600,
+  "rule": {
+    "score_threshold": 70,
+    "max_doubtful_checks": 2,
+    "target": {
+      "per_position": 2,
+      "minimum": 5,
+      "maximum": 10
+    },
+    "max_rounds": 4,
+    "retrieve": 50
+  },
+  "shortlist": 20,
+  "orders": 3,
+  "rounds": 3,
+  "scored": 20,
+  "qualified": 19,
+  "target_met": 3,
+  "thin": 0,
+  "llm": {
+    "calls": 6,
+    "cache_hits": 0,
+    "failures": 0,
+    "fallbacks": 0,
+    "input_tokens": 21606,
+    "output_tokens": 5579,
+    "cost_usd": 0.257768,
+    "seconds": 56.87
+  },
+  "seconds": 58.0
+}

@@ -16,9 +16,9 @@ Run of 2026-12-02, offline rule backend, 600 synthetic resumes. The held-out set
 
 | Job orders | n | Recall@20 | First strong: median rank where found / MRR | No strong in top 20 | Top-10 rows strong | Strong in top 10, of those that could fit | Top-10 rows strong or partial | Loop retries | Matching time (p50) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| synthetic orders (same author as the rules) | 42 | 98.6% | 1 / 1.00 | 0 of 42 | 270/406 (66.5%) | 270/274 (98.5%) | 401/406 (98.8%) | 3 on 1 of 42 | 302 ms |
-| held-out orders, parsed by the pipeline | 16 | 9.1% | 1 / 0.09 | 10 of 11 | 4/10 (40.0%) | 4/26 (15.4%) | 7/10 (70.0%) | 6 on 2 of 3 | 466 ms |
-| held-out orders, requirements typed in by hand | 16 | 100.0% | 1 / 1.00 | 0 of 11 | 26/149 (17.4%) | 26/26 (100.0%) | 91/149 (61.1%) | 24 on 8 of 16 | 359 ms |
+| synthetic orders (same author as the rules) | 42 | 98.6% | 1 / 1.00 | 0 of 42 | 270/406 (66.5%) | 270/274 (98.5%) | 401/406 (98.8%) | 3 on 1 of 42 | 457 ms |
+| held-out orders, parsed by the pipeline | 16 | 9.1% | 1 / 0.09 | 10 of 11 | 4/10 (40.0%) | 4/26 (15.4%) | 7/10 (70.0%) | 6 on 2 of 3 | 697 ms |
+| held-out orders, requirements typed in by hand | 16 | 100.0% | 1 / 1.00 | 0 of 11 | 26/149 (17.4%) | 26/26 (100.0%) | 91/149 (61.1%) | 24 on 8 of 16 | 615 ms |
 
 Read the recall figures narrowly: the matching checks use the thresholds of the rule that labels who is strong, so they do not test hiring judgement, and the typed-requirements row rests on only 26 strong people.
 
@@ -34,7 +34,7 @@ Search on the held-out queries, `fastembed` embeddings:
 
 Precision@10 on the 24 paraphrased queries: hybrid (default) 0.458, keywords only 0.100, embeddings only 0.562. Hybrid minus embeddings only is -0.104 (95% bootstrap interval -0.217 to -0.013).
 
-Offline backend: 0 model calls, 0 tokens, $0.00, because no language model is called. Claude backend: **unverified**, no job order was sent to a model.
+Offline backend: 0 model calls, 0 tokens, $0.00, because no language model is called. Claude backend, live run of 2026-12-02: matching (measured) 3 orders, 6 calls, 21606 input and 5579 output tokens, $0.2578; extraction (measured) 20 resumes, 20 calls, 37625 input and 8934 output tokens, $0.1602. Costs are the SDK's estimate, not a bill.
 
 Full report, failures included: [docs/evaluation.md](docs/evaluation.md). The same numbers as JSON: `data/evaluation/report.json`.
 <!-- evaluation:end -->
@@ -226,12 +226,14 @@ claude` uses Claude Sonnet through the Claude Agent SDK with credentials from yo
 Details, search filters, de-duplication rules and the trace schema are in
 [docs/ingest.md](docs/ingest.md).
 
-**The Claude backend is unverified against the real model.** The development environment had neither
-`CLAUDE_CODE_OAUTH_TOKEN` nor `ANTHROPIC_API_KEY` set, so no resume was sent: 0 model calls,
-0 tokens. Its tests replace the model call. The real SDK and its bundled CLI were also run once
-against a local stand-in for the API, which confirmed that the request names `claude-sonnet-5-5`,
-that the structured answer is read back, and that the one resume's name, email and phone were not in
-the request. Nothing is known about its extraction quality, cost or speed.
+**Checked once against the real model** (2 December 2026, `claude-sonnet-5-5`, the first 20 resume
+files): all 20 answered, no fallback, 20 calls, 37,625 input and 8,934 output tokens, SDK-estimated
+$0.16, 3.6 s per resume (p50). Against the true profiles Claude matched the rules on experience,
+notice, current and expected pay, history and education. It was worse on two fields: skills 18 of 20
+(rules 20) and headline 10 of 20 (rules 20). The headline line sits in the header block, which is
+never sent, so the model took a summary sentence instead. Twenty generated resumes are too few to
+say more, and the rules were written for these layouts. Details:
+[docs/evaluation.md](docs/evaluation.md#claude-backend-measured).
 
 ### Measured on the synthetic set
 
@@ -299,13 +301,15 @@ The default backend uses fixed rules: no model, no network. `--backend claude` h
 the queries, score the candidates and write the external searches, through the Claude Agent SDK, with
 no name, phone, email or address in any prompt.
 
-**The Claude backend is unverified against the real model.** The development environment had neither
-`CLAUDE_CODE_OAUTH_TOKEN` nor `ANTHROPIC_API_KEY` set, so no job order was run live. Its tests replace
-the model call. The real SDK and its bundled CLI were also run against a local stand-in for the API
-(2 job orders, 10 requests with canned answers): requests named `claude-opus-5-5`, structured answers
-were read back, and no request held the name, email or phone digits of any of the 38 candidates
-scored, their record ids or the client's name. Nothing is known about its matching quality, real cost
-or speed.
+**Checked once against the real model** (2 December 2026, `claude-opus-5-5`, the first 3 job orders
+of the queue): 6 calls, no failure or fallback, 21,606 input and 5,579 output tokens, SDK-estimated
+$0.26 ($0.09 per order), 19 s per order (p50) against 0.4 s for the rules. Both backends put the
+same 17 truly strong rows in their top 10. Claude's lists were shorter (20 rows, rules 28) because
+its search plans filtered harder: they retrieved 7, 6 and 8 people where the rules retrieved 50 each
+time. Its higher share of strong rows (85% against 61%) comes from that, not from finding more strong
+people. All three orders met their target in the first round, so rewriting a search and writing
+external search strings have **not** run against the real model. Three orders cannot compare
+quality. Replayable traces of both backends: `data/evaluation/claude_traces/`.
 
 ### Measured on the synthetic set
 

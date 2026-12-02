@@ -1984,11 +1984,11 @@
     "blocked": 0,
     "seconds": {
      "n": 42,
-     "mean": 0.316571,
-     "p50": 0.302,
-     "p95": 0.447,
-     "max": 0.831,
-     "total": 13.296
+     "mean": 0.481714,
+     "p50": 0.457,
+     "p95": 0.66,
+     "max": 1.115,
+     "total": 20.232
     }
    },
    "orders": [
@@ -2012,7 +2012,7 @@
      "thin": false,
      "qualified": 11,
      "target": 5,
-     "seconds": 0.333,
+     "seconds": 0.512,
      "shortlist": [
       "CAND-0129",
       "CAND-0064",
@@ -2046,7 +2046,7 @@
      "thin": false,
      "qualified": 25,
      "target": 5,
-     "seconds": 0.351,
+     "seconds": 0.398,
      "shortlist": [
       "CAND-0014",
       "CAND-0052",
@@ -2080,7 +2080,7 @@
      "thin": false,
      "qualified": 14,
      "target": 10,
-     "seconds": 0.247,
+     "seconds": 0.329,
      "shortlist": [
       "CAND-0156",
       "CAND-0382",
@@ -2114,7 +2114,7 @@
      "thin": false,
      "qualified": 16,
      "target": 5,
-     "seconds": 0.219,
+     "seconds": 0.397,
      "shortlist": [
       "CAND-0006",
       "CAND-0031",
@@ -2148,7 +2148,7 @@
      "thin": false,
      "qualified": 8,
      "target": 5,
-     "seconds": 0.419,
+     "seconds": 0.554,
      "shortlist": [
       "CAND-0185",
       "CAND-0423",
@@ -2180,7 +2180,7 @@
      "thin": false,
      "qualified": 7,
      "target": 5,
-     "seconds": 0.334,
+     "seconds": 0.519,
      "shortlist": [
       "CAND-0180",
       "CAND-0030",
@@ -2211,7 +2211,7 @@
      "thin": false,
      "qualified": 15,
      "target": 5,
-     "seconds": 0.447,
+     "seconds": 0.569,
      "shortlist": [
       "CAND-0130",
       "CAND-0460",
@@ -2245,7 +2245,7 @@
      "thin": false,
      "qualified": 18,
      "target": 10,
-     "seconds": 0.183,
+     "seconds": 0.32,
      "shortlist": [
       "CAND-0085",
       "CAND-0040",
@@ -2279,7 +2279,7 @@
      "thin": false,
      "qualified": 9,
      "target": 5,
-     "seconds": 0.302,
+     "seconds": 0.462,
      "shortlist": [
       "CAND-0436",
       "CAND-0119",
@@ -2312,7 +2312,7 @@
      "thin": false,
      "qualified": 17,
      "target": 5,
-     "seconds": 0.265,
+     "seconds": 0.503,
      "shortlist": [
       "CAND-0530",
       "CAND-0164",
@@ -2346,7 +2346,7 @@
      "thin": false,
      "qualified": 15,
      "target": 5,
-     "seconds": 0.296,
+     "seconds": 0.545,
      "shortlist": [
       "CAND-0232",
       "CAND-0321",
@@ -2380,7 +2380,7 @@
      "thin": false,
      "qualified": 8,
      "target": 5,
-     "seconds": 0.347,
+     "seconds": 0.494,
      "shortlist": [
       "CAND-0023",
       "CAND-0117",
@@ -2413,7 +2413,7 @@
      "thin": false,
      "qualified": 19,
      "target": 5,
-     "seconds": 0.249,
+     "seconds": 0.446,
      "shortlist": [
       "CAND-0232",
       "CAND-0298",
@@ -2447,7 +2447,7 @@
      "thin": true,
      "qualified": 7,
      "target": 10,
-     "seconds": 0.831,
+     "seconds": 1.115,
      "shortlist": [
       "CAND-0591",
       "CAND-0034",
@@ -2480,7 +2480,7 @@
      "thin": false,
      "qualified": 13,
      "target": 6,
-     "seconds": 0.248,
+     "seconds": 0.473,
      "shortlist": [
       "CAND-0061",
       "CAND-0063",
@@ -2514,7 +2514,7 @@
      "thin": false,
      "qualified": 20,
      "target": 5,
-     "seconds": 0.349,
+     "seconds": 0.485,
      "shortlist": [
       "CAND-0206",
       "CAND-0306",
@@ -2548,7 +2548,7 @@
      "thin": false,
      "qualified": 12,
      "target": 5,
-     "seconds": 0.316,
+     "seconds": 0.518,
      "shortlist": [
       "CAND-0432",
       "CAND-0585",
@@ -2582,7 +2582,7 @@
      "thin": false,
      "qualified": 10,
      "target": 5,
-     "seconds": 0.342,
+     "seconds": 0.58,
      "shortlist": [
       "CAND-0380",
       "CAND-0173",
@@ -2616,7 +2616,7 @@
      "thin": false,
      "qualified": 7,
      "target": 5,
-     "seconds": 0.169,
+     "seconds": 0.348,
      "shortlist": [
       "CAND-0285",
       "CAND-0039",
@@ -2649,7 +2649,7 @@
      "thin": false,
      "qualified": 16,
      "target": 5,
-     "seconds": 0.369,
+     "seconds": 0.556,
      "shortlist": [
       "CAND-0105",
       "CAND-0016",
@@ -2683,7 +2683,7 @@
      "thin": false,
      "qualified": 10,
      "target": 5,
-     "seconds": 0.279,
+     "seconds": 0.451,
      "shortlist": [
       "CAND-0363",
       "CAND-0518",
@@ -2717,7 +2717,7 @@
      "thin": false,
      "qualified": 12,
      "target": 6,
-     "seconds": 0.3,
+     "seconds": 0.423,
      "shortlist": [
       "CAND-0106",
       "CAND-0093",
@@ -2751,7 +2751,7 @@
      "thin": false,
      "qualified": 9,
      "target": 5,
-     "seconds": 0.383,
+     "seconds": 0.695,
      "shortlist": [
       "CAND-0038",
       "CAND-0475",
@@ -2784,7 +2784,7 @@
      "thin": false,
      "qualified": 13,
      "target": 5,
-     "seconds": 0.351,
+     "seconds": 0.446,
      "shortlist": [
       "CAND-0293",
       "CAND-0315",
@@ -2818,7 +2818,7 @@
      "thin": false,
      "qualified": 16,
      "target": 5,
-     "seconds": 0.298,
+     "seconds": 0.403,
      "shortlist": [
       "CAND-0053",
       "CAND-0283",
@@ -2852,7 +2852,7 @@
      "thin": false,
      "qualified": 22,
      "target": 5,
-     "seconds": 0.35,
+     "seconds": 0.457,
      "shortlist": [
       "CAND-0083",
       "CAND-0127",
@@ -2886,7 +2886,7 @@
      "thin": false,
      "qualified": 11,
      "target": 10,
-     "seconds": 0.469,
+     "seconds": 0.66,
      "shortlist": [
       "CAND-0105",
       "CAND-0067",
@@ -2920,7 +2920,7 @@
      "thin": false,
      "qualified": 15,
      "target": 5,
-     "seconds": 0.296,
+     "seconds": 0.503,
      "shortlist": [
       "CAND-0065",
       "CAND-0161",
@@ -2954,7 +2954,7 @@
      "thin": false,
      "qualified": 10,
      "target": 5,
-     "seconds": 0.294,
+     "seconds": 0.533,
      "shortlist": [
       "CAND-0573",
       "CAND-0177",
@@ -2988,7 +2988,7 @@
      "thin": false,
      "qualified": 24,
      "target": 5,
-     "seconds": 0.305,
+     "seconds": 0.416,
      "shortlist": [
       "CAND-0530",
       "CAND-0061",
@@ -3022,7 +3022,7 @@
      "thin": false,
      "qualified": 13,
      "target": 5,
-     "seconds": 0.15,
+     "seconds": 0.326,
      "shortlist": [
       "CAND-0040",
       "CAND-0080",
@@ -3056,7 +3056,7 @@
      "thin": false,
      "qualified": 11,
      "target": 5,
-     "seconds": 0.385,
+     "seconds": 0.526,
      "shortlist": [
       "CAND-0045",
       "CAND-0395",
@@ -3090,7 +3090,7 @@
      "thin": false,
      "qualified": 10,
      "target": 10,
-     "seconds": 0.334,
+     "seconds": 0.586,
      "shortlist": [
       "CAND-0304",
       "CAND-0188",
@@ -3124,7 +3124,7 @@
      "thin": false,
      "qualified": 13,
      "target": 6,
-     "seconds": 0.326,
+     "seconds": 0.448,
      "shortlist": [
       "CAND-0206",
       "CAND-0083",
@@ -3158,7 +3158,7 @@
      "thin": false,
      "qualified": 18,
      "target": 5,
-     "seconds": 0.228,
+     "seconds": 0.37,
      "shortlist": [
       "CAND-0089",
       "CAND-0150",
@@ -3192,7 +3192,7 @@
      "thin": false,
      "qualified": 8,
      "target": 5,
-     "seconds": 0.263,
+     "seconds": 0.41,
      "shortlist": [
       "CAND-0504",
       "CAND-0323",
@@ -3224,7 +3224,7 @@
      "thin": false,
      "qualified": 16,
      "target": 5,
-     "seconds": 0.265,
+     "seconds": 0.455,
      "shortlist": [
       "CAND-0050",
       "CAND-0341",
@@ -3258,7 +3258,7 @@
      "thin": false,
      "qualified": 16,
      "target": 5,
-     "seconds": 0.321,
+     "seconds": 0.4,
      "shortlist": [
       "CAND-0103",
       "CAND-0369",
@@ -3292,7 +3292,7 @@
      "thin": false,
      "qualified": 13,
      "target": 5,
-     "seconds": 0.294,
+     "seconds": 0.442,
      "shortlist": [
       "CAND-0115",
       "CAND-0281",
@@ -3326,7 +3326,7 @@
      "thin": false,
      "qualified": 13,
      "target": 6,
-     "seconds": 0.25,
+     "seconds": 0.349,
      "shortlist": [
       "CAND-0053",
       "CAND-0104",
@@ -3360,7 +3360,7 @@
      "thin": false,
      "qualified": 25,
      "target": 5,
-     "seconds": 0.215,
+     "seconds": 0.341,
      "shortlist": [
       "CAND-0040",
       "CAND-0052",
@@ -3394,7 +3394,7 @@
      "thin": false,
      "qualified": 8,
      "target": 5,
-     "seconds": 0.324,
+     "seconds": 0.469,
      "shortlist": [
       "CAND-0033",
       "CAND-0439",
@@ -3551,11 +3551,11 @@
     "blocked": 3,
     "seconds": {
      "n": 3,
-     "mean": 0.438,
-     "p50": 0.466,
-     "p95": 0.527,
-     "max": 0.527,
-     "total": 1.314
+     "mean": 0.638333,
+     "p50": 0.697,
+     "p95": 0.781,
+     "max": 0.781,
+     "total": 1.915
     }
    },
    "orders": [
@@ -3602,7 +3602,7 @@
      "thin": true,
      "qualified": 0,
      "target": 6,
-     "seconds": 0.466,
+     "seconds": 0.697,
      "shortlist": []
     },
     {
@@ -3625,7 +3625,7 @@
      "thin": false,
      "qualified": 13,
      "target": 5,
-     "seconds": 0.321,
+     "seconds": 0.437,
      "shortlist": [
       "CAND-0063",
       "CAND-0001",
@@ -3682,7 +3682,7 @@
      "thin": true,
      "qualified": 0,
      "target": 5,
-     "seconds": 0.527,
+     "seconds": 0.781,
      "shortlist": []
     },
     {
@@ -3974,11 +3974,11 @@
     "blocked": 0,
     "seconds": {
      "n": 16,
-     "mean": 0.504062,
-     "p50": 0.359,
-     "p95": 0.843,
-     "max": 0.843,
-     "total": 8.065
+     "mean": 0.74175,
+     "p50": 0.615,
+     "p95": 1.078,
+     "max": 1.078,
+     "total": 11.868
     }
    },
    "orders": [
@@ -4002,7 +4002,7 @@
      "thin": false,
      "qualified": 8,
      "target": 5,
-     "seconds": 0.358,
+     "seconds": 0.615,
      "shortlist": [
       "CAND-0188",
       "CAND-0355",
@@ -4034,7 +4034,7 @@
      "thin": false,
      "qualified": 9,
      "target": 6,
-     "seconds": 0.311,
+     "seconds": 0.491,
      "shortlist": [
       "CAND-0024",
       "CAND-0599",
@@ -4068,7 +4068,7 @@
      "thin": false,
      "qualified": 7,
      "target": 5,
-     "seconds": 0.339,
+     "seconds": 0.5,
      "shortlist": [
       "CAND-0063",
       "CAND-0001",
@@ -4100,7 +4100,7 @@
      "thin": true,
      "qualified": 4,
      "target": 5,
-     "seconds": 0.666,
+     "seconds": 1.078,
      "shortlist": [
       "CAND-0185",
       "CAND-0307",
@@ -4134,7 +4134,7 @@
      "thin": false,
      "qualified": 20,
      "target": 5,
-     "seconds": 0.297,
+     "seconds": 0.413,
      "shortlist": [
       "CAND-0341",
       "CAND-0563",
@@ -4168,7 +4168,7 @@
      "thin": true,
      "qualified": 4,
      "target": 8,
-     "seconds": 0.556,
+     "seconds": 0.913,
      "shortlist": [
       "CAND-0006",
       "CAND-0465",
@@ -4202,7 +4202,7 @@
      "thin": false,
      "qualified": 6,
      "target": 5,
-     "seconds": 0.344,
+     "seconds": 0.493,
      "shortlist": [
       "CAND-0100",
       "CAND-0243",
@@ -4232,7 +4232,7 @@
      "thin": true,
      "qualified": 3,
      "target": 5,
-     "seconds": 0.843,
+     "seconds": 1.068,
      "shortlist": [
       "CAND-0083",
       "CAND-0120",
@@ -4266,7 +4266,7 @@
      "thin": false,
      "qualified": 12,
      "target": 5,
-     "seconds": 0.329,
+     "seconds": 0.436,
      "shortlist": [
       "CAND-0017",
       "CAND-0214",
@@ -4300,7 +4300,7 @@
      "thin": true,
      "qualified": 2,
      "target": 5,
-     "seconds": 0.62,
+     "seconds": 0.974,
      "shortlist": [
       "CAND-0142",
       "CAND-0180",
@@ -4334,7 +4334,7 @@
      "thin": true,
      "qualified": 3,
      "target": 5,
-     "seconds": 0.791,
+     "seconds": 1.011,
      "shortlist": [
       "CAND-0599",
       "CAND-0321",
@@ -4367,7 +4367,7 @@
      "thin": true,
      "qualified": 3,
      "target": 5,
-     "seconds": 0.649,
+     "seconds": 0.923,
      "shortlist": [
       "CAND-0101",
       "CAND-0362",
@@ -4401,7 +4401,7 @@
      "thin": true,
      "qualified": 2,
      "target": 5,
-     "seconds": 0.727,
+     "seconds": 1.075,
      "shortlist": [
       "CAND-0223",
       "CAND-0354",
@@ -4434,7 +4434,7 @@
      "thin": true,
      "qualified": 2,
      "target": 6,
-     "seconds": 0.536,
+     "seconds": 0.904,
      "shortlist": [
       "CAND-0465",
       "CAND-0074",
@@ -4468,7 +4468,7 @@
      "thin": false,
      "qualified": 8,
      "target": 5,
-     "seconds": 0.34,
+     "seconds": 0.472,
      "shortlist": [
       "CAND-0579",
       "CAND-0239",
@@ -4501,7 +4501,7 @@
      "thin": false,
      "qualified": 14,
      "target": 5,
-     "seconds": 0.359,
+     "seconds": 0.502,
      "shortlist": [
       "CAND-0083",
       "CAND-0409",
@@ -6994,11 +6994,11 @@
   ]
  },
  "timings": {
-  "parse_synthetic_seconds": 0.280753,
+  "parse_synthetic_seconds": 0.504262,
   "parsed_synthetic_orders": 42,
-  "parse_heldout_seconds": 0.062545,
-  "embedder_load_seconds": 0.357606,
-  "ingest_seconds": 86.118122,
+  "parse_heldout_seconds": 0.112618,
+  "embedder_load_seconds": 0.645652,
+  "ingest_seconds": 144.500763,
   "resumes_added": 600,
   "resumes_failed": 0,
   "people": 570
@@ -7014,8 +7014,1003 @@
   "note": "zero because this is the offline rule backend: no language model is called. The embedding model runs locally on the CPU and is not billed."
  },
  "claude": {
-  "status": "unverified",
-  "command": "ANTHROPIC_API_KEY=your-key python -m recruit_ai.evaluation --claude",
-  "reason": "this run was made without --claude, so no job order was sent to a model. It needs CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY in the environment."
+  "status": "measured",
+  "command": "python -m recruit_ai.evaluation --claude",
+  "measured_on": "2026-12-02",
+  "model": "claude-opus-5-5",
+  "usage": {
+   "calls": 6,
+   "cache_hits": 0,
+   "failures": 0,
+   "fallbacks": 0,
+   "input_tokens": 21606,
+   "output_tokens": 5579,
+   "cost_usd": 0.257768,
+   "seconds": 56.87
+  },
+  "cost_per_order_usd": 0.085923,
+  "call_seconds": {
+   "n": 6,
+   "mean": 9.478333,
+   "p50": 6.94,
+   "p95": 14.29,
+   "max": 14.29,
+   "total": 56.87
+  },
+  "failures": [],
+  "summary": {
+   "orders": 3,
+   "orders_with_a_strong_person": 3,
+   "strong_people": 17,
+   "strong_found": 17,
+   "max_strong_people_in_an_order": 7,
+   "recall_at_20_mean": 1.0,
+   "recall_at_20_pooled": 1.0,
+   "first_strong_ranked_first": 3,
+   "first_strong_missing": 0,
+   "first_strong_median_rank": 1,
+   "first_strong_worst_rank": 1,
+   "first_strong_mrr": 1.0,
+   "shortlist_rows": 20,
+   "shortlist_strong": 17,
+   "shortlist_fit": 20,
+   "shortlist_strong_possible": 17,
+   "shortlist_slots": 30,
+   "orders_without_a_shortlist": 0,
+   "precision_strong": 0.85,
+   "precision_fit": 1.0
+  },
+  "loop": {
+   "ran": 3,
+   "rounds": 3,
+   "retries": 0,
+   "orders_retried": 0,
+   "round_cap": 4,
+   "thin": 0,
+   "not_parsed": 0,
+   "blocked": 0,
+   "seconds": {
+    "n": 3,
+    "mean": 19.32,
+    "p50": 19.255,
+    "p95": 20.59,
+    "max": 20.59,
+    "total": 57.96
+   }
+  },
+  "orders": [
+   {
+    "job_id": "JO-039",
+    "client_ref": "BRI-7594",
+    "title": "Snowflake Consultant",
+    "style": null,
+    "status": "matched",
+    "strong_people": 5,
+    "fit_people": 22,
+    "strong_found": 5,
+    "recall_at_20": 1.0,
+    "first_strong_rank": 1,
+    "first_fit_rank": 1,
+    "shortlist_rows": 7,
+    "shortlist_strong": 5,
+    "shortlist_fit": 7,
+    "rounds": 1,
+    "retries": 0,
+    "thin": false,
+    "qualified": 6,
+    "target": 5,
+    "seconds": 20.59,
+    "shortlist": [
+     "CAND-0115",
+     "CAND-0385",
+     "CAND-0550",
+     "CAND-0079",
+     "CAND-0222",
+     "CAND-0281",
+     "CAND-0456"
+    ],
+    "usage": {
+     "calls": 2,
+     "input_tokens": 7355,
+     "output_tokens": 2004,
+     "cost_usd": 0.098904
+    }
+   },
+   {
+    "job_id": "JO-042",
+    "client_ref": "ROO-5030",
+    "title": "AI Engineer",
+    "style": null,
+    "status": "matched",
+    "strong_people": 5,
+    "fit_people": 10,
+    "strong_found": 5,
+    "recall_at_20": 1.0,
+    "first_strong_rank": 1,
+    "first_fit_rank": 1,
+    "shortlist_rows": 5,
+    "shortlist_strong": 5,
+    "shortlist_fit": 5,
+    "rounds": 1,
+    "retries": 0,
+    "thin": false,
+    "qualified": 5,
+    "target": 5,
+    "seconds": 19.255,
+    "shortlist": [
+     "CAND-0439",
+     "CAND-0033",
+     "CAND-0519",
+     "CAND-0123",
+     "CAND-0243"
+    ],
+    "usage": {
+     "calls": 2,
+     "input_tokens": 6318,
+     "output_tokens": 1793,
+     "cost_usd": 0.073082
+    }
+   },
+   {
+    "job_id": "JO-037",
+    "client_ref": "HAL-1875",
+    "title": "SFDC Developer",
+    "style": null,
+    "status": "matched",
+    "strong_people": 7,
+    "fit_people": 17,
+    "strong_found": 7,
+    "recall_at_20": 1.0,
+    "first_strong_rank": 1,
+    "first_fit_rank": 1,
+    "shortlist_rows": 8,
+    "shortlist_strong": 7,
+    "shortlist_fit": 8,
+    "rounds": 1,
+    "retries": 0,
+    "thin": false,
+    "qualified": 8,
+    "target": 5,
+    "seconds": 18.115,
+    "shortlist": [
+     "CAND-0050",
+     "CAND-0267",
+     "CAND-0309",
+     "CAND-0341",
+     "CAND-0563",
+     "CAND-0107",
+     "CAND-0004",
+     "CAND-0076"
+    ],
+    "usage": {
+     "calls": 2,
+     "input_tokens": 7933,
+     "output_tokens": 1782,
+     "cost_usd": 0.085782
+    }
+   }
+  ],
+  "rules_on_the_same_orders": {
+   "summary": {
+    "orders": 3,
+    "orders_with_a_strong_person": 3,
+    "strong_people": 17,
+    "strong_found": 17,
+    "max_strong_people_in_an_order": 7,
+    "recall_at_20_mean": 1.0,
+    "recall_at_20_pooled": 1.0,
+    "first_strong_ranked_first": 3,
+    "first_strong_missing": 0,
+    "first_strong_median_rank": 1,
+    "first_strong_worst_rank": 1,
+    "first_strong_mrr": 1.0,
+    "shortlist_rows": 28,
+    "shortlist_strong": 17,
+    "shortlist_fit": 28,
+    "shortlist_strong_possible": 17,
+    "shortlist_slots": 30,
+    "orders_without_a_shortlist": 0,
+    "precision_strong": 0.607143,
+    "precision_fit": 1.0
+   },
+   "loop": {
+    "ran": 3,
+    "rounds": 3,
+    "retries": 0,
+    "orders_retried": 0,
+    "round_cap": 4,
+    "thin": 0,
+    "not_parsed": 0,
+    "blocked": 0,
+    "seconds": {
+     "n": 3,
+     "mean": 0.445,
+     "p50": 0.428,
+     "p95": 0.508,
+     "max": 0.508,
+     "total": 1.335
+    }
+   },
+   "orders": [
+    {
+     "job_id": "JO-039",
+     "client_ref": "BRI-7594",
+     "title": "Snowflake Consultant",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 22,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 13,
+     "target": 5,
+     "seconds": 0.428,
+     "shortlist": [
+      "CAND-0115",
+      "CAND-0281",
+      "CAND-0385",
+      "CAND-0550",
+      "CAND-0222",
+      "CAND-0079",
+      "CAND-0164",
+      "CAND-0299",
+      "CAND-0386",
+      "CAND-0545"
+     ]
+    },
+    {
+     "job_id": "JO-042",
+     "client_ref": "ROO-5030",
+     "title": "AI Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 10,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 8,
+     "shortlist_strong": 5,
+     "shortlist_fit": 8,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 8,
+     "target": 5,
+     "seconds": 0.508,
+     "shortlist": [
+      "CAND-0033",
+      "CAND-0439",
+      "CAND-0519",
+      "CAND-0123",
+      "CAND-0243",
+      "CAND-0478",
+      "CAND-0531",
+      "CAND-0254"
+     ]
+    },
+    {
+     "job_id": "JO-037",
+     "client_ref": "HAL-1875",
+     "title": "SFDC Developer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 7,
+     "fit_people": 17,
+     "strong_found": 7,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 7,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 16,
+     "target": 5,
+     "seconds": 0.399,
+     "shortlist": [
+      "CAND-0050",
+      "CAND-0341",
+      "CAND-0267",
+      "CAND-0309",
+      "CAND-0563",
+      "CAND-0076",
+      "CAND-0107",
+      "CAND-0239",
+      "CAND-0395",
+      "CAND-0474"
+     ]
+    }
+   ]
+  },
+  "comparison": [
+   {
+    "client_ref": "BRI-7594",
+    "title": "Snowflake Consultant",
+    "order_id": "vms/VM-03.csv#BRI-7594",
+    "claude": {
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "strong_people": 5,
+     "shortlist_rows": 7,
+     "shortlist_strong": 5,
+     "shortlist_fit": 7,
+     "rounds": 1,
+     "qualified": 6,
+     "target": 5,
+     "thin": false,
+     "scored": 7,
+     "stop_reason": "target met",
+     "qualified_by_truth": {
+      "strong": 5,
+      "partial": 1,
+      "poor": 0
+     }
+    },
+    "rules": {
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "strong_people": 5,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "qualified": 13,
+     "target": 5,
+     "thin": false,
+     "scored": 13,
+     "stop_reason": "target met",
+     "qualified_by_truth": {
+      "strong": 5,
+      "partial": 8,
+      "poor": 0
+     }
+    },
+    "top10_shared": 6,
+    "top10_only_claude": [
+     {
+      "candidate_id": "CAND-0456",
+      "truth": "partial"
+     }
+    ],
+    "top10_only_rules": [
+     {
+      "candidate_id": "CAND-0164",
+      "truth": "partial"
+     },
+     {
+      "candidate_id": "CAND-0299",
+      "truth": "partial"
+     },
+     {
+      "candidate_id": "CAND-0386",
+      "truth": "partial"
+     },
+     {
+      "candidate_id": "CAND-0545",
+      "truth": "partial"
+     }
+    ],
+    "scored_by_both": 7,
+    "verdicts_differ": [
+     {
+      "candidate_id": "CAND-0456",
+      "truth": "partial",
+      "claude_score": 64,
+      "claude_qualifies": false,
+      "rules_score": 92,
+      "rules_qualifies": true,
+      "claude_gaps": [
+       "Snowflake evidence is limited to one migration in the previous role; the current role covers Spark/Databricks",
+       "Profile is a general data engineer, not a Snowflake specialist",
+       "No SnowSQL or Airflow",
+       "Location check is only 'near'"
+      ],
+      "claude_unsupported": []
+     }
+    ],
+    "vetoes": []
+   },
+   {
+    "client_ref": "ROO-5030",
+    "title": "AI Engineer",
+    "order_id": "vms/VM-04.csv#ROO-5030",
+    "claude": {
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "strong_people": 5,
+     "shortlist_rows": 5,
+     "shortlist_strong": 5,
+     "shortlist_fit": 5,
+     "rounds": 1,
+     "qualified": 5,
+     "target": 5,
+     "thin": false,
+     "scored": 5,
+     "stop_reason": "target met",
+     "qualified_by_truth": {
+      "strong": 5,
+      "partial": 0,
+      "poor": 0
+     }
+    },
+    "rules": {
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "strong_people": 5,
+     "shortlist_rows": 8,
+     "shortlist_strong": 5,
+     "shortlist_fit": 8,
+     "rounds": 1,
+     "qualified": 8,
+     "target": 5,
+     "thin": false,
+     "scored": 8,
+     "stop_reason": "target met",
+     "qualified_by_truth": {
+      "strong": 5,
+      "partial": 3,
+      "poor": 0
+     }
+    },
+    "top10_shared": 5,
+    "top10_only_claude": [],
+    "top10_only_rules": [
+     {
+      "candidate_id": "CAND-0478",
+      "truth": "partial"
+     },
+     {
+      "candidate_id": "CAND-0531",
+      "truth": "partial"
+     },
+     {
+      "candidate_id": "CAND-0254",
+      "truth": "partial"
+     }
+    ],
+    "scored_by_both": 5,
+    "verdicts_differ": [],
+    "vetoes": []
+   },
+   {
+    "client_ref": "HAL-1875",
+    "title": "SFDC Developer",
+    "order_id": "vms/VM-02.json#HAL-1875",
+    "claude": {
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "strong_people": 7,
+     "shortlist_rows": 8,
+     "shortlist_strong": 7,
+     "shortlist_fit": 8,
+     "rounds": 1,
+     "qualified": 8,
+     "target": 5,
+     "thin": false,
+     "scored": 8,
+     "stop_reason": "target met",
+     "qualified_by_truth": {
+      "strong": 7,
+      "partial": 1,
+      "poor": 0
+     }
+    },
+    "rules": {
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "strong_people": 7,
+     "shortlist_rows": 10,
+     "shortlist_strong": 7,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "qualified": 16,
+     "target": 5,
+     "thin": false,
+     "scored": 16,
+     "stop_reason": "target met",
+     "qualified_by_truth": {
+      "strong": 7,
+      "partial": 9,
+      "poor": 0
+     }
+    },
+    "top10_shared": 7,
+    "top10_only_claude": [
+     {
+      "candidate_id": "CAND-0004",
+      "truth": "partial"
+     }
+    ],
+    "top10_only_rules": [
+     {
+      "candidate_id": "CAND-0239",
+      "truth": "partial"
+     },
+     {
+      "candidate_id": "CAND-0395",
+      "truth": "partial"
+     },
+     {
+      "candidate_id": "CAND-0474",
+      "truth": "partial"
+     }
+    ],
+    "scored_by_both": 8,
+    "verdicts_differ": [],
+    "vetoes": []
+   }
+  ],
+  "extraction": {
+   "status": "measured",
+   "model": "claude-sonnet-5-5",
+   "resumes": 20,
+   "answered_by_model": 20,
+   "candidates": [
+    "CAND-0001",
+    "CAND-0002",
+    "CAND-0003",
+    "CAND-0004",
+    "CAND-0005",
+    "CAND-0006",
+    "CAND-0007",
+    "CAND-0008",
+    "CAND-0009",
+    "CAND-0010",
+    "CAND-0011",
+    "CAND-0012",
+    "CAND-0013",
+    "CAND-0014",
+    "CAND-0015",
+    "CAND-0016",
+    "CAND-0017",
+    "CAND-0018",
+    "CAND-0019",
+    "CAND-0020"
+   ],
+   "messy": 3,
+   "usage": {
+    "calls": 20,
+    "cache_hits": 0,
+    "failures": 0,
+    "fallbacks": 0,
+    "input_tokens": 37625,
+    "output_tokens": 8934,
+    "cost_usd": 0.160245,
+    "seconds": 75.172468
+   },
+   "call_seconds": {
+    "n": 20,
+    "mean": 3.758,
+    "p50": 3.61,
+    "p95": 4.94,
+    "max": 4.95,
+    "total": 75.16
+   },
+   "usage_by_resume": {
+    "CAND-0001": {
+     "calls": 1,
+     "input_tokens": 1882,
+     "output_tokens": 517,
+     "cost_usd": 0.012694
+    },
+    "CAND-0002": {
+     "calls": 1,
+     "input_tokens": 1939,
+     "output_tokens": 519,
+     "cost_usd": 0.008757
+    },
+    "CAND-0003": {
+     "calls": 1,
+     "input_tokens": 1851,
+     "output_tokens": 405,
+     "cost_usd": 0.007265
+    },
+    "CAND-0004": {
+     "calls": 1,
+     "input_tokens": 1911,
+     "output_tokens": 468,
+     "cost_usd": 0.008135
+    },
+    "CAND-0005": {
+     "calls": 1,
+     "input_tokens": 1860,
+     "output_tokens": 462,
+     "cost_usd": 0.007871
+    },
+    "CAND-0006": {
+     "calls": 1,
+     "input_tokens": 1862,
+     "output_tokens": 432,
+     "cost_usd": 0.007579
+    },
+    "CAND-0007": {
+     "calls": 1,
+     "input_tokens": 1916,
+     "output_tokens": 446,
+     "cost_usd": 0.007935
+    },
+    "CAND-0008": {
+     "calls": 1,
+     "input_tokens": 1946,
+     "output_tokens": 485,
+     "cost_usd": 0.008445
+    },
+    "CAND-0009": {
+     "calls": 1,
+     "input_tokens": 1844,
+     "output_tokens": 421,
+     "cost_usd": 0.007397
+    },
+    "CAND-0010": {
+     "calls": 1,
+     "input_tokens": 2010,
+     "output_tokens": 538,
+     "cost_usd": 0.009231
+    },
+    "CAND-0011": {
+     "calls": 1,
+     "input_tokens": 1844,
+     "output_tokens": 427,
+     "cost_usd": 0.007457
+    },
+    "CAND-0012": {
+     "calls": 1,
+     "input_tokens": 1818,
+     "output_tokens": 411,
+     "cost_usd": 0.007193
+    },
+    "CAND-0013": {
+     "calls": 1,
+     "input_tokens": 1848,
+     "output_tokens": 428,
+     "cost_usd": 0.007483
+    },
+    "CAND-0014": {
+     "calls": 1,
+     "input_tokens": 1950,
+     "output_tokens": 493,
+     "cost_usd": 0.008541
+    },
+    "CAND-0015": {
+     "calls": 1,
+     "input_tokens": 1809,
+     "output_tokens": 379,
+     "cost_usd": 0.006837
+    },
+    "CAND-0016": {
+     "calls": 1,
+     "input_tokens": 1831,
+     "output_tokens": 388,
+     "cost_usd": 0.007015
+    },
+    "CAND-0017": {
+     "calls": 1,
+     "input_tokens": 1854,
+     "output_tokens": 407,
+     "cost_usd": 0.007297
+    },
+    "CAND-0018": {
+     "calls": 1,
+     "input_tokens": 1830,
+     "output_tokens": 413,
+     "cost_usd": 0.007261
+    },
+    "CAND-0019": {
+     "calls": 1,
+     "input_tokens": 1983,
+     "output_tokens": 503,
+     "cost_usd": 0.008773
+    },
+    "CAND-0020": {
+     "calls": 1,
+     "input_tokens": 1837,
+     "output_tokens": 392,
+     "cost_usd": 0.007079
+    }
+   },
+   "failures": [],
+   "fields": {
+    "headline": {
+     "claude": {
+      "correct": 10,
+      "total": 20,
+      "messy_correct": 1,
+      "messy_total": 3,
+      "invented": 0
+     },
+     "rules": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     }
+    },
+    "skills": {
+     "claude": {
+      "correct": 18,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     },
+     "rules": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     }
+    },
+    "experience_years": {
+     "claude": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     },
+     "rules": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     }
+    },
+    "notice_period_days": {
+     "claude": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     },
+     "rules": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     }
+    },
+    "current_ctc_lpa": {
+     "claude": {
+      "correct": 19,
+      "total": 19,
+      "messy_correct": 2,
+      "messy_total": 2,
+      "invented": 0
+     },
+     "rules": {
+      "correct": 19,
+      "total": 19,
+      "messy_correct": 2,
+      "messy_total": 2,
+      "invented": 0
+     }
+    },
+    "expected_ctc_lpa": {
+     "claude": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     },
+     "rules": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     }
+    },
+    "history": {
+     "claude": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     },
+     "rules": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     }
+    },
+    "education": {
+     "claude": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     },
+     "rules": {
+      "correct": 20,
+      "total": 20,
+      "messy_correct": 3,
+      "messy_total": 3,
+      "invented": 0
+     }
+    }
+   },
+   "disagreements": [
+    {
+     "candidate_id": "CAND-0001",
+     "field": "headline",
+     "truth": "snowflake data engineer",
+     "claude": "results-focused snowflake data engineer (8.4 yrs). hands-on in snowflake data cloud, sql querying.",
+     "rules": "snowflake data engineer",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0002",
+     "field": "headline",
+     "truth": "service desk analyst",
+     "claude": "service desk analyst with 6.4 years of experience. main strengths: desktop support and incident management.",
+     "rules": "service desk analyst",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0003",
+     "field": "headline",
+     "truth": "big data engineer",
+     "claude": "big data engineer with 5.4 years of experience",
+     "rules": "big data engineer",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0004",
+     "field": "headline",
+     "truth": "salesforce developer",
+     "claude": "results-focused salesforce developer (3.4 yrs). hands-on in sfdc, apex.",
+     "rules": "salesforce developer",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0005",
+     "field": "headline",
+     "truth": "devops engineer",
+     "claude": "devops engineer with 3.9 years of experience",
+     "rules": "devops engineer",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0006",
+     "field": "skills",
+     "truth": [
+      "Active Directory",
+      "Desktop Support",
+      "ITIL",
+      "Incident Management",
+      "Office 365",
+      "ServiceNow"
+     ],
+     "claude": [
+      "Active Directory",
+      "Desktop Support",
+      "ITIL Foundation",
+      "Incident Management",
+      "Office 365",
+      "ServiceNow"
+     ],
+     "rules": [
+      "Active Directory",
+      "Desktop Support",
+      "ITIL",
+      "Incident Management",
+      "Office 365",
+      "ServiceNow"
+     ],
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0008",
+     "field": "headline",
+     "truth": "product owner",
+     "claude": "product owner with 14.7+ years in it",
+     "rules": "product owner",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0010",
+     "field": "headline",
+     "truth": "veeva vault developer",
+     "claude": "results-focused veeva vault developer",
+     "rules": "veeva vault developer",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0012",
+     "field": "headline",
+     "truth": "product owner",
+     "claude": "results-focused product owner",
+     "rules": "product owner",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0013",
+     "field": "headline",
+     "truth": "snowflake consultant",
+     "claude": "results-focused snowflake consultant (2.5 yrs)",
+     "rules": "snowflake consultant",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0018",
+     "field": "headline",
+     "truth": "test lead",
+     "claude": "test lead with 4.9 years of experience",
+     "rules": "test lead",
+     "claude_right": false,
+     "rules_right": true
+    },
+    {
+     "candidate_id": "CAND-0018",
+     "field": "skills",
+     "truth": [
+      "API Testing",
+      "Agile",
+      "JIRA",
+      "SQL",
+      "Selenium",
+      "Test Automation",
+      "Test Management",
+      "VQL"
+     ],
+     "claude": [
+      "API Testing",
+      "Agile",
+      "JIRA",
+      "Postman",
+      "SQL",
+      "Selenium",
+      "Test Automation",
+      "Test Management",
+      "VQL"
+     ],
+     "rules": [
+      "API Testing",
+      "Agile",
+      "JIRA",
+      "SQL",
+      "Selenium",
+      "Test Automation",
+      "Test Management",
+      "VQL"
+     ],
+     "claude_right": false,
+     "rules_right": true
+    }
+   ]
+  },
+  "credential": "CLAUDE_CODE_OAUTH_TOKEN"
  }
 }

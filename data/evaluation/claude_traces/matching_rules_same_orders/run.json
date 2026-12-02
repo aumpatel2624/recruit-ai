@@ -1,0 +1,35 @@
+{
+  "backend": "rules",
+  "model": null,
+  "embedder": "fastembed",
+  "records": 600,
+  "rule": {
+    "score_threshold": 70,
+    "max_doubtful_checks": 2,
+    "target": {
+      "per_position": 2,
+      "minimum": 5,
+      "maximum": 10
+    },
+    "max_rounds": 4,
+    "retrieve": 50
+  },
+  "shortlist": 20,
+  "orders": 3,
+  "rounds": 3,
+  "scored": 37,
+  "qualified": 37,
+  "target_met": 3,
+  "thin": 0,
+  "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "failures": 0,
+    "fallbacks": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "seconds": 0.0
+  },
+  "seconds": 1.3
+}
