@@ -13,7 +13,8 @@ from recruit_ai.match.loop import TRACE, read_results
 from recruit_ai.synth.files import DEFAULT_OUT, read_jsonl
 
 
-def evaluate(dataset=DEFAULT_OUT, run=RUNS / "rules"):
+def evaluate(dataset=DEFAULT_OUT, run=RUNS / "rules", top=None):
+    """`top` scores only the first rows of each shortlist, for a run that saved more."""
     jobs = {(j["source_file"], j["client_ref"]): j["job_id"]
             for j in read_jsonl(dataset / "job_profiles.jsonl")}
     labels = {(g["job_id"], g["candidate_id"]): g["label"]
@@ -30,6 +31,7 @@ def evaluate(dataset=DEFAULT_OUT, run=RUNS / "rules"):
         "qualified_fit", "top_possible", "top_found", "strong_people", "strong_scored",
         "fit_people", "fit_scored", "thin", "thin_truly_short", "met", "met_truly"), 0)
     for result in read_results(run):
+        result["shortlist"] = result["shortlist"][:top]
         source, reference = result["order_id"].rsplit("#", 1)
         job = jobs[f"job_orders/{source}", reference.split("~")[0]]
         strong = {person[c] for c in person if labels[job, c] == "strong"}
@@ -44,9 +46,9 @@ def evaluate(dataset=DEFAULT_OUT, run=RUNS / "rules"):
                 report["qualified"] += 1
                 report["qualified_strong"] += label == "strong"
                 report["qualified_fit"] += label != "poor"
-        top = {person[r["candidate_id"]] for r in result["shortlist"]}
+        listed = {person[r["candidate_id"]] for r in result["shortlist"]}
         report["top_possible"] += min(len(result["shortlist"]) or 0, len(strong))
-        report["top_found"] += len(top & strong)
+        report["top_found"] += len(listed & strong)
         reached = {person[c] for c in scored.get(result["order_id"], ())}
         report["strong_people"] += len(strong)
         report["strong_scored"] += len(strong & reached)

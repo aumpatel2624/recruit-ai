@@ -1,0 +1,91 @@
+"""One evaluation of the whole pipeline, returned as plain data."""
+
+import datetime as dt
+import os
+import platform
+import tempfile
+from pathlib import Path
+
+from recruit_ai.match.loop import Pool
+from recruit_ai.ingest.store import Store
+from recruit_ai.synth.files import DEFAULT_OUT, read_jsonl
+
+from . import ingest_accuracy, match_accuracy
+from .candidate_labels import derived_labels, saved_labels
+from .claude_trial import claude_report, require_credential, unverified
+from .job_order_matching import ingestion_ranking, matching_report, search_baselines
+from .model_usage import offline_usage
+from .parsing_results import parsing_report
+from .pipeline_workspace import build
+from .query_retrieval import evaluate_queries
+from .ranking_metrics import SHORTLIST_AT
+from .truth_briefs import record_from_truth
+
+HELDOUT = DEFAULT_OUT.parent / "heldout"
+SCHEMA_VERSION = 1
+
+
+def _environment():
+    return {"python": platform.python_version(), "system": platform.system(),
+            "machine": platform.machine(), "cpus": os.cpu_count()}
+
+
+def evaluate(dataset=DEFAULT_OUT, heldout=HELDOUT, embedder="fastembed", claude=False,
+             ask=None, progress=lambda message: None):
+    """`claude` adds the Claude backend section; `ask` replaces its model call in tests."""
+    dataset, heldout = Path(dataset), Path(heldout)
+    if claude and ask is None:
+        require_credential()  # before minutes of work
+    profiles = read_jsonl(dataset / "profiles.jsonl")
+    jobs = read_jsonl(dataset / "job_profiles.jsonl")
+    held_jobs = read_jsonl(heldout / "job_profiles.jsonl")
+    labels = saved_labels(dataset, jobs, profiles)
+    held_labels = derived_labels(held_jobs, profiles)
+
+    with tempfile.TemporaryDirectory(prefix="recruit-ai-eval-") as directory:
+        scratch = Path(directory)
+        progress("parsing job orders and ingesting resumes")
+        space = build(scratch, dataset, heldout, embedder)
+        progress("parser and ingestion accuracy")
+        parsing = {"synthetic": parsing_report(dataset, jobs),
+                   "heldout": parsing_report(heldout, held_jobs)}
+        ingestion = ingest_accuracy.evaluate(dataset, space.orders, space.index)
+        store = Store(space.index)
+        try:
+            pool = Pool(store, space.embedder)
+            progress("matching job orders")
+            truth_records = [record_from_truth(j, n) for n, j in enumerate(held_jobs, 1)]
+            matching = {
+                "synthetic": matching_report(jobs, labels, space.records, pool,
+                                             scratch / "synthetic_run"),
+                "heldout_end_to_end": matching_report(
+                    held_jobs, held_labels, space.heldout_records, pool, scratch / "end_to_end"),
+                "heldout_true_requirements": matching_report(
+                    held_jobs, held_labels, truth_records, pool, scratch / "true_requirements"),
+            }
+            matching["synthetic"]["funnel"] = match_accuracy.evaluate(
+                dataset, scratch / "synthetic_run", top=SHORTLIST_AT)
+            matching["synthetic"]["ingestion_ranking"] = ingestion_ranking(
+                jobs, labels, space.records, pool)
+            matching["synthetic"]["search_baselines"] = search_baselines(jobs, labels, pool)
+            matching["heldout_true_requirements"]["search_baselines"] = search_baselines(
+                held_jobs, held_labels, pool)
+            progress("held-out search queries")
+            queries = evaluate_queries(heldout, profiles, pool)
+            if claude:
+                progress("claude backend")
+                trial = claude_report(jobs, labels, space.records, pool, scratch, ask)
+            else:
+                trial = unverified()
+        finally:
+            store.close()
+
+    return {"schema_version": SCHEMA_VERSION, "generated_on": dt.date.today().isoformat(),
+            "environment": _environment(), "embedder": space.embedder.name,
+            "data": {"resumes": len(profiles),
+                     "people": len({p["person_id"] for p in profiles}),
+                     "synthetic_orders": len(jobs), "heldout_orders": len(held_jobs),
+                     "heldout_queries": len(queries["queries"])},
+            "parsing": parsing, "ingestion": ingestion, "matching": matching,
+            "queries": queries, "timings": space.timings, "usage": offline_usage(),
+            "claude": trial}

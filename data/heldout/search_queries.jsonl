@@ -1,0 +1,32 @@
+{"query_id":"HQ-01","kind":"paraphrase","query":"someone who keeps our container clusters healthy in production","role_family":"devops","relevant_skills":["Kubernetes"]}
+{"query_id":"HQ-02","kind":"paraphrase","query":"engineer who provisions cloud infrastructure from version-controlled code","role_family":"devops","relevant_skills":["Terraform"]}
+{"query_id":"HQ-03","kind":"paraphrase","query":"person who automates how software gets built, tested and shipped","role_family":"devops","relevant_skills":["CI/CD"]}
+{"query_id":"HQ-04","kind":"paraphrase","query":"specialist in dashboards and alerting for server health","role_family":"devops","relevant_skills":["Monitoring"]}
+{"query_id":"HQ-05","kind":"paraphrase","query":"developer who makes chatbots answer from our own company documents","role_family":"ai_ml","relevant_skills":["RAG"]}
+{"query_id":"HQ-06","kind":"paraphrase","query":"someone who trains neural nets for predictive models","role_family":"ai_ml","relevant_skills":["Deep Learning"]}
+{"query_id":"HQ-07","kind":"paraphrase","query":"scientist who teaches computers to understand written text","role_family":"ai_ml","relevant_skills":["NLP"]}
+{"query_id":"HQ-08","kind":"paraphrase","query":"builds the nightly jobs that move and reshape records into the warehouse","role_family":"data_eng","relevant_skills":["ETL"]}
+{"query_id":"HQ-09","kind":"paraphrase","query":"expert in processing huge datasets across a cluster of machines","role_family":"data_eng","relevant_skills":["Spark"]}
+{"query_id":"HQ-10","kind":"paraphrase","query":"someone to schedule and orchestrate dependent batch workflows","role_family":"data_eng","relevant_skills":["Airflow"]}
+{"query_id":"HQ-11","kind":"paraphrase","query":"engineer for real-time event streaming between systems","role_family":"data_eng","relevant_skills":["Kafka"]}
+{"query_id":"HQ-12","kind":"paraphrase","query":"person who designs fact and dimension tables for reporting","role_family":"data_eng","relevant_skills":["Data Modelling"]}
+{"query_id":"HQ-13","kind":"paraphrase","query":"someone who can make slow warehouse queries run much faster","role_family":"snowflake","relevant_skills":["Performance Tuning"]}
+{"query_id":"HQ-14","kind":"paraphrase","query":"tester who writes scripts that click through the web app in a browser","role_family":"qa_lead","relevant_skills":["Selenium"]}
+{"query_id":"HQ-15","kind":"paraphrase","query":"someone who checks that our service endpoints return the right responses","role_family":"qa_lead","relevant_skills":["API Testing"]}
+{"query_id":"HQ-16","kind":"paraphrase","query":"person to find out how the system behaves under heavy traffic","role_family":"qa_lead","relevant_skills":["Performance Testing"]}
+{"query_id":"HQ-17","kind":"paraphrase","query":"someone who decides what the team builds next and keeps the to-do list in order","role_family":"product_owner","relevant_skills":["Backlog Management"]}
+{"query_id":"HQ-18","kind":"paraphrase","query":"good at managing expectations of executives and business sponsors","role_family":"product_owner","relevant_skills":["Stakeholder Management"]}
+{"query_id":"HQ-19","kind":"paraphrase","query":"technician who fixes staff laptops and printers","role_family":"service_desk","relevant_skills":["Desktop Support"]}
+{"query_id":"HQ-20","kind":"paraphrase","query":"someone who manages employee logins, groups and password resets on the Windows domain","role_family":"service_desk","relevant_skills":["Active Directory"]}
+{"query_id":"HQ-21","kind":"paraphrase","query":"consultant for the life-sciences document system used for quality paperwork","role_family":"veeva","relevant_skills":["Vault QualityDocs"]}
+{"query_id":"HQ-22","kind":"paraphrase","query":"someone who proves regulated software is fit for use before audits","role_family":"veeva","relevant_skills":["Computer System Validation"]}
+{"query_id":"HQ-23","kind":"paraphrase","query":"programmer who writes custom server-side logic for our customer relationship platform","role_family":"salesforce","relevant_skills":["Apex"]}
+{"query_id":"HQ-24","kind":"paraphrase","query":"front-end developer for reusable screens inside our CRM","role_family":"salesforce","relevant_skills":["Lightning Web Components"]}
+{"query_id":"HQ-25","kind":"vague","query":"need a reliability person for our cloud setup","role_family":"devops","relevant_skills":["CI/CD","Linux"]}
+{"query_id":"HQ-26","kind":"vague","query":"somebody good with AI stuff","role_family":"ai_ml","relevant_skills":["Python","Machine Learning"]}
+{"query_id":"HQ-27","kind":"vague","query":"help us get our data in order","role_family":"data_eng","relevant_skills":["SQL","ETL"]}
+{"query_id":"HQ-28","kind":"vague","query":"we keep shipping bugs and need someone to own quality","role_family":"qa_lead","relevant_skills":["Test Management","Test Automation"]}
+{"query_id":"HQ-29","kind":"vague","query":"someone to handle the helpdesk tickets","role_family":"service_desk","relevant_skills":["Desktop Support","Incident Management"]}
+{"query_id":"HQ-30","kind":"vague","query":"a person to sit between the business and the developers","role_family":"product_owner","relevant_skills":["Backlog Management","Agile"]}
+{"query_id":"HQ-31","kind":"vague","query":"our sales team's CRM needs a developer","role_family":"salesforce","relevant_skills":["Salesforce","Apex"]}
+{"query_id":"HQ-32","kind":"vague","query":"pharma content platform admin","role_family":"veeva","relevant_skills":["Veeva Vault","Vault Configuration"]}
