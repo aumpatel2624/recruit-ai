@@ -1,0 +1,26 @@
+.ingest-stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.ingest-stages li { display: grid; align-content: start; gap: 2px; padding-top: 10px; border-top: 4px solid var(--accent); font-size: 12px; line-height: 17px; }
+.ingest-count { font-size: 26px; line-height: 32px; }
+.ingest-name { font-size: 14px; font-weight: 600; }
+.duplicates { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.duplicate-list { max-height: 520px; overflow: auto; display: grid; gap: 2px; padding: 2px; }
+.duplicate-list button { display: flex; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; align-items: center; padding: 4px 8px; background: none; border: 0; border-radius: var(--radius-control); text-align: left; cursor: pointer; }
+.duplicate-list button:hover { background: var(--raised); }
+.duplicate-list button[aria-pressed="true"] { background: var(--active); font-weight: 500; }
+.duplicate-detail { display: grid; gap: 12px; min-width: 0; }
+.duplicate-reasons { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.profile-table th:first-child { width: 11em; }
+.profile-table td { min-width: 150px; overflow-wrap: anywhere; }
+.profile-table .differs > * { background: #fff8e6; }
+.profile-table tbody th { padding-left: 6px; }
+.differs-mark { display: block; color: var(--pill-warning-ink); font-size: 12px; font-weight: 400; }
+@media (max-width: 1100px) {
+  .ingest-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
+  .duplicates { grid-template-columns: minmax(0, 1fr); }
+  .duplicate-list { max-height: 190px; }
+}
+@media (max-width: 480px) {
+  .profile-table th:first-child { width: 6.5em; }
+  .profile-table td { min-width: 7.5em; }
+  .ingest-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

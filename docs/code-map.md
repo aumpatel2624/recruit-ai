@@ -7,7 +7,8 @@ Each module holds one piece of logic. Packages follow the pipeline:
 The commands are `python -m recruit_ai.<package>` (`__main__.py` in each stage),
 `python -m recruit_ai.synth.safety` and
 `python -m recruit_ai.evaluation.{parser_accuracy,ingest_accuracy,match_accuracy}`.
-Only `synth` and `evaluation` know the answer key.
+Only `synth` and `evaluation` know the answer key. The web UI and its data build are listed
+[at the end](#web-ui-data-build-webdata_build).
 
 ## Shared by several stages (`recruit_ai/`)
 
@@ -188,3 +189,146 @@ Only `synth` and `evaluation` know the answer key.
 | `report/usage_markdown.py` | Latency and cost section of the offline pipeline |
 | `report/claude_markdown.py` | Claude section: extraction and matching beside the rules |
 | `report/markdown_cells.py` | Format values and tables |
+
+## Web UI data build (`web/data_build/`)
+
+A Python package that reuses the pipeline unchanged and writes the JSON the UI loads into
+`web/public/data/` (not committed). It never opens the answer key.
+
+| Module | Logic |
+| --- | --- |
+| `__main__.py` | Data build command |
+| `web_data.py` | Build every data file, replacing only an earlier build |
+| `repository_paths.py` | Which committed files are read, and where the data is written |
+| `json_files.py` | Read JSON and JSON lines; write compact JSON |
+| `order_references.py` | The short job-order reference used in addresses and file names |
+| `source_documents.py` | A job-order source file as readable text and table blocks |
+| `job_order_pages.py` | The inbox list and one page of source, record and parser steps per order |
+| `matching_runs.py` | One file per order and run: the offline run and the recorded Claude runs |
+| `ingestion_replay.py` | Re-run offline ingestion in a temporary directory, for its steps and duplicates |
+| `ingestion_pages.py` | Ingestion totals, resume rows, resume pages and duplicate groups |
+| `extraction_comparison.py` | The resumes both extraction backends read, from the committed traces |
+
+## Web UI (`web/`)
+
+React and TypeScript, built by Vite into static files. `npm run check` in `web/` builds the data,
+type-checks, tests, builds and checks the bundle. `.github/workflows/pages.yml` runs it and deploys
+`web/dist` to GitHub Pages from `main`.
+
+| File | Logic |
+| --- | --- |
+| `vite.config.ts` | Base path `/recruit-ai/` and test setup |
+| `scripts/build-data.mjs` | Run the Python data build with the repository's interpreter |
+| `scripts/check-build.mjs` | Fail on an oversized bundle, a shipped answer-key file or a wrong base path |
+| `index.html`, `public/favicon.svg` | The page shell and its icon |
+
+### Entry, routing, data and formatting (`web/src/`)
+
+| Module | Logic |
+| --- | --- |
+| `main.tsx` | Mount the app, load fonts and styles |
+| `App.tsx` | Route to shell and screen |
+| `routing/routes.ts` | Parse and write hash routes, which survive a reload on a static host |
+| `routing/useHashRoute.ts` | The current route as React state |
+| `data/fetchJson.ts` | Fetch a built data file once per visit |
+| `data/useJsonData.ts` | Loading, error with retry, and ready states of a data file |
+| `data/types/trace.ts` | Trace events, typed fields and model usage |
+| `data/types/jobOrder.ts` | Inbox rows and job-order pages |
+| `data/types/matchingRun.ts` | Matching results, shortlists and run pages |
+| `data/types/ingestion.ts` | Ingestion summary, resume pages and extraction comparison |
+| `data/types/evaluation.ts` | The parts of the evaluation report the dashboard reads |
+| `format/formatValues.ts` | Counts, percentages, money, durations and trace values as text |
+| `format/fieldLabels.ts` | Words for the pipeline's field names and origins |
+| `format/tracedText.ts` | Mark a text the pipeline cut short |
+
+### Shell and shared components
+
+| Module | Logic |
+| --- | --- |
+| `shell/AppShell.tsx` | Frame, header, phone menu and the screen area |
+| `shell/PageForRoute.tsx` | Which screen a route shows |
+| `shell/SidebarNav.tsx` | Navigation, following the last order looked at |
+| `shell/navigationItems.ts` | Navigation groups and entries |
+| `shell/NavigationIcon.tsx`, `shell/BrandMark.tsx` | Line icons and the product mark |
+| `shell/repositoryUrl.ts` | Address of the source code |
+| `shell/useRememberedOrder.ts` | The job order that Parser, Agent run and Shortlist follow |
+| `shell/useRouteFocus.ts` | Scroll to top and move focus on a change of screen |
+| `shared/PageHeader.tsx` | The screen's heading, finding and actions |
+| `shared/Panel.tsx`, `shared/Pill.tsx` | A titled block; a state label |
+| `shared/DataState.tsx` | Loading and error states around a data file |
+| `shared/OrderScreen.tsx` | Resolve the job order a route names |
+| `shared/OrderPicker.tsx` | Switch job order, in queue order |
+| `shared/StatStrip.tsx`, `shared/Facts.tsx` | Headline figures; label and value pairs |
+| `shared/ShareBar.tsx` | A share of a whole as a bar with its figure |
+| `shared/LinkTabs.tsx`, `shared/FilterChips.tsx` | Tabs that are links; one-of-many filters |
+| `shared/Checks.tsx`, `shared/EvidenceList.tsx` | Requirement verdicts; evidence per must-have skill |
+| `shared/ExternalSearchStrings.tsx`, `shared/CopyButton.tsx` | Search strings to run by hand, with copy |
+| `shared/TraceSteps.tsx` | The traced steps of one file |
+| `shared/useDocumentTitle.ts` | Browser tab title |
+
+### Screens (`web/src/features/`)
+
+| Module | Logic |
+| --- | --- |
+| `inbox/InboxPage.tsx` | Job-order inbox: totals, filters, search and queue |
+| `inbox/InboxTable.tsx` | The queue as a table, stacked on phones |
+| `inbox/ParseStatus.tsx`, `inbox/MatchStatus.tsx` | Fields found; state of the shortlist |
+| `inbox/inboxFilters.ts`, `inbox/inboxTotals.ts` | Which orders a filter keeps; headline counts |
+| `parser/ParserPage.tsx` | Source beside the structured record, and parser steps |
+| `parser/SourceViewer.tsx`, `parser/SourceTable.tsx` | Raw text blocks; spreadsheet-like sources |
+| `parser/Highlighted.tsx`, `parser/rawTerms.ts` | Mark the wording a field was read from |
+| `parser/ownLine.ts` | Which column of a CSV export is this order |
+| `parser/ParsedRecord.tsx` | Every field, parsed or not found |
+| `run/RunPage.tsx` | Agent run: totals, funnel, comparison and replay |
+| `run/RunTabs.tsx`, `run/runNames.ts` | Switch between recorded runs |
+| `run/buildTimeline.ts` | Group a flat trace into the stages of the loop |
+| `run/useReplay.ts`, `run/ReplayControls.tsx` | Reveal the stages one at a time |
+| `run/TimelineStage.tsx`, `run/stageTitles.ts` | One stage and its heading |
+| `run/steps/BriefStep.tsx`, `PlanStep.tsx`, `RetrieveStep.tsx` | Role brief; queries and filters; retrieval counts |
+| `run/steps/GateStep.tsx`, `ScoreStep.tsx`, `ScoredCandidate.tsx` | Evidence gate; scores; one scored person |
+| `run/steps/JudgeStep.tsx`, `OutcomeStep.tsx` | Quality check and retry; external searches and outcome |
+| `run/filterSummary.ts`, `run/ModelCallNote.tsx` | Search filters as text; tokens, cost and time of model calls |
+| `run/summarizeRun.ts`, `run/RunTotalsStrip.tsx` | Totals of a run, counted from its trace |
+| `run/candidateFates.ts`, `run/CandidateFunnel.tsx` | One square per retrieved person, by how far they got |
+| `run/BackendComparison.tsx`, `run/comparisonRows.ts` | Offline rules beside Claude on one order |
+| `run/RankComparison.tsx`, `run/TruthNote.tsx` | The two shortlists by rank; what the true labels say |
+| `shortlist/ShortlistPage.tsx`, `shortlist/ShortlistCandidate.tsx` | The shortlist with reasons, gaps and evidence |
+| `shortlist/candidateFacts.ts` | The facts line of a candidate |
+| `shortlist/DecisionButtons.tsx`, `shortlist/useRecruiterDecisions.ts` | Accept or reject |
+| `shortlist/decisionStore.ts` | Decisions kept in browser storage only |
+| `ingestion/IngestionPage.tsx`, `ingestion/IngestionStages.tsx` | Ingestion screen and its step counts |
+| `ingestion/DuplicateGroups.tsx`, `ingestion/ProfileTable.tsx` | People registered twice, records side by side |
+| `ingestion/profileDifferences.ts`, `ingestion/profileFields.ts` | Which fields differ; which are shown |
+| `ingestion/ExtractionComparisonView.tsx` | Rules beside Claude on the same resumes |
+| `ingestion/ResumeTable.tsx`, `ingestion/resumeFilters.ts` | All resumes with filters and search |
+| `ingestion/ResumePageView.tsx` | One resume: text, extracted profile and steps |
+| `evaluation/EvaluationPage.tsx`, `evaluation/FailureSummary.tsx` | Evaluation dashboard, weak results first |
+| `evaluation/headToHead.ts` | Each weak result paired with the strong figure beside it |
+| `evaluation/MatchingResults.tsx`, `ParserResults.tsx` | Matching and parser sections |
+| `evaluation/SearchResults.tsx`, `QueryTable.tsx`, `searchModes.ts` | Search section, per query, and mode names |
+| `evaluation/ClaudeResults.tsx`, `IngestionAccuracy.tsx`, `Caveats.tsx` | Claude run, ingestion accuracy and limits |
+| `evaluation/DataTable.tsx` | A table of figures |
+| `about/AboutPage.tsx`, `about/ArchitectureDiagram.tsx` | About screen and diagram |
+| `about/architecture.ts`, `about/tradeOffs.ts` | Diagram stages; trade-offs |
+
+### Styles (`web/src/styles/`)
+
+| File | Logic |
+| --- | --- |
+| `index.css` | Imports the files below |
+| `tokens.css`, `base.css` | Colours, type and spacing; element defaults |
+| `shell.css` | Frame, sidebar and page header |
+| `controls.css`, `blocks.css`, `tables.css` | Buttons and inputs; panels and strips; tables |
+| `inbox.css`, `record.css`, `run.css`, `shortlist.css`, `ingestion.css`, `evaluation.css`, `about.css` | One screen each (`record.css`: source and structured record) |
+
+## Tests
+
+| File | Covers |
+| --- | --- |
+| `tests/test_*.py` | The pipeline, by package; `test_web_data.py` the web data build |
+| `web/tests/routes.test.ts` | Hash routes |
+| `web/tests/runTrace.test.ts` | Timeline, totals and candidate fates, on built runs |
+| `web/tests/decisionStore.test.ts` | Browser-only recruiter decisions |
+| `web/tests/evaluationAndFilters.test.ts` | Weak and strong pairs, inbox filters, source marking |
+| `web/tests/app.test.tsx` | Every screen renders from the built data |
+| `web/tests/support/builtData.ts` | Serve the built data files to tests |

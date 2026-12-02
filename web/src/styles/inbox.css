@@ -1,0 +1,18 @@
+.parse-status { display: grid; gap: 4px; justify-items: start; }
+.field-ticks { display: flex; gap: 2px; }
+.tick { width: 4px; height: 12px; border-radius: 1px; background: var(--accent); }
+.tick-missing { background: var(--surface); border: 1px solid var(--control); }
+.inbox-table .cell-identity { width: 30%; }
+.inbox-table .cell-rank { width: 64px; }
+.inbox-table .num { padding-right: 20px; }
+.cell-actions { text-align: right; white-space: nowrap; }
+.cell-actions a { display: block; line-height: 22px; }
+@media (max-width: 760px) {
+  .inbox-table .cell-identity { width: auto; }
+  .inbox-table tr { gap: 6px 16px; }
+  .inbox-table td.num.cell-rank { grid-column: 1; width: auto; padding: 0; text-align: left; }
+  .inbox-table .cell-rank::before { content: "Queue "; color: var(--muted); }
+  .inbox-table td[data-label]::before { content: none; }
+  .cell-actions { display: flex; justify-content: flex-end; align-items: end; gap: 20px; }
+  .cell-actions a { line-height: 40px; }
+}

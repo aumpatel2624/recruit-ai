@@ -9,3 +9,7 @@ data/cache/
 data/match/*/decisions.jsonl
 data/match/*/forwarded.jsonl
 data/match/claude/
+# Web UI: dependencies, build output, and data the build regenerates from committed files.
+web/node_modules/
+web/dist/
+web/public/data/
