@@ -1,2 +1,4 @@
 # Generated files must stay byte-identical on every platform.
 data/synthetic/** -text
+# Parser output is deterministic and compared byte for byte.
+data/parsed/** -text
