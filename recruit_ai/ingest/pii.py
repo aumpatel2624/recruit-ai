@@ -47,6 +47,22 @@ def _phones(line):
     return PHONE.sub(replace, line)
 
 
+def name_patterns(name):
+    """The full name, then each part of it longer than a letter."""
+    words = sorted({w for w in re.split(r"[\s.]+", name) if len(w) > 1}, key=len, reverse=True)
+    patterns = [re.compile(r"\s+".join(map(re.escape, name.split())), re.IGNORECASE)]
+    return patterns + [re.compile(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", re.IGNORECASE)
+                       for w in words]
+
+
+def clean(line, patterns=()):
+    """One line with email addresses, URLs, phone numbers and the name replaced."""
+    line = _phones(URL.sub(PLACEHOLDER, EMAIL.sub(PLACEHOLDER, line)))
+    for pattern in patterns:
+        line = pattern.sub(PLACEHOLDER, line)
+    return line
+
+
 def redact(sections, name):
     """Resume text without name, phone, email or address, or None if that cannot be
     guaranteed (no name or no section headings were recognised).
@@ -55,10 +71,7 @@ def redact(sections, name):
     """
     if not name or not sections.parts:
         return None
-    words = sorted({w for w in re.split(r"[\s.]+", name) if len(w) > 1}, key=len, reverse=True)
-    patterns = [re.compile(r"\s+".join(map(re.escape, name.split())), re.IGNORECASE)]
-    patterns += [re.compile(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", re.IGNORECASE)
-                 for w in words]
+    patterns = name_patterns(name)
     out = []
     for key, lines in sections.parts.items():
         if key == "contact":
@@ -73,10 +86,7 @@ def redact(sections, name):
             skipping = False
             if PIN_CODE.search(line):
                 continue
-            line = _phones(URL.sub(PLACEHOLDER, EMAIL.sub(PLACEHOLDER, line)))
-            for pattern in patterns:
-                line = pattern.sub(PLACEHOLDER, line)
-            kept.append(line)
+            kept.append(clean(line, patterns))
         if kept:
             out += [f"## {key}", *kept]
     return "\n".join(out) or None

@@ -1,24 +1,19 @@
 """Claude Sonnet extraction through the Claude Agent SDK.
 
-Credentials come only from the environment: CLAUDE_CODE_OAUTH_TOKEN (made with
-`claude setup-token`) or ANTHROPIC_API_KEY. Nothing here asks anyone to log in,
-and no credential is stored or logged. The SDK runs with an empty, temporary
-configuration directory, so a login saved on the machine is not used and the
-session transcript is deleted afterwards.
-
+Credentials and the request itself are handled by recruit_ai/llm.py.
 Only the redacted resume text is sent. Name, phone, email and address are read
 locally by the rule backend.
 """
 
-import asyncio
 import hashlib
 import json
 import os
 import re
-import tempfile
 import time
 from pathlib import Path
 
+from ... import llm
+from ...llm import CREDENTIAL_ENV, CredentialError, scrub
 from .. import CACHE, experience, pii, skills
 from ..records import Profile
 from .base import Extractor
@@ -26,11 +21,8 @@ from .rules import RuleExtractor
 
 MODEL = "claude-sonnet-5-5"
 MODEL_ENV = "RECRUIT_AI_MODEL"
-CREDENTIAL_ENV = ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY")
-SECRET_ENV = (*CREDENTIAL_ENV, "ANTHROPIC_AUTH_TOKEN")
 PROMPT_VERSION = 1
 MAX_CONSECUTIVE_FAILURES = 3
-TIMEOUT_SECONDS = 180
 MONTH = re.compile(r"(?:19|20)\d\d-(?:0[1-9]|1[0-2])")
 
 SYSTEM = (
@@ -69,47 +61,9 @@ SCHEMA = _object(
 )
 
 
-class CredentialError(RuntimeError):
-    pass
-
-
-class ModelError(RuntimeError):
-    pass
-
-
-def scrub(text):
-    """Remove credential values from a message before it is shown or stored."""
-    for name in SECRET_ENV:
-        value = os.environ.get(name)
-        if value:
-            text = text.replace(value, "[credential]")
-    return text
-
-
-async def _ask(prompt, model):
-    """One structured-output request with no tools. Returns (data, usage)."""
-    from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
-
-    with tempfile.TemporaryDirectory(prefix="recruit-ai-claude-") as scratch:
-        options = ClaudeAgentOptions(
-            model=model, system_prompt=SYSTEM, tools=[], max_turns=3, permission_mode="dontAsk",
-            effort="low", setting_sources=[], strict_mcp_config=True, cwd=scratch,
-            env={"CLAUDE_CONFIG_DIR": scratch, "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"},
-            output_format={"type": "json_schema", "schema": SCHEMA},
-        )
-        result = None
-        async for message in query(prompt=prompt, options=options):  # read to the end
-            if isinstance(message, ResultMessage):
-                result = message
-    if result is None or result.is_error or not isinstance(result.structured_output, dict):
-        reason = "no result" if result is None else (
-            f"{result.subtype}, status {result.api_error_status}: {str(result.result)[:200]}")
-        raise ModelError(reason)
-    return result.structured_output, result.usage or {}
-
-
 def request(prompt, model):
-    return asyncio.run(asyncio.wait_for(_ask(prompt, model), TIMEOUT_SECONDS))
+    data, usage, _ = llm.request(prompt, model, SYSTEM, SCHEMA, "low")
+    return data, usage
 
 
 class ClaudeExtractor(Extractor):
@@ -117,10 +71,8 @@ class ClaudeExtractor(Extractor):
 
     def __init__(self, model=None, cache_dir=None, as_of=None, ask=None):
         """`ask(prompt, model) -> (data, usage)` replaces the SDK call in tests."""
-        if ask is None and not any(os.environ.get(n) for n in CREDENTIAL_ENV):
-            raise CredentialError(
-                "the claude extractor needs CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`) "
-                "or ANTHROPIC_API_KEY in the environment")
+        if ask is None:
+            llm.require_credential("the claude extractor")
         self.model = model or os.environ.get(MODEL_ENV) or MODEL
         self.cache_dir = Path(cache_dir or CACHE / "claude")
         self.rules = RuleExtractor(as_of=as_of)
@@ -146,9 +98,7 @@ class ClaudeExtractor(Extractor):
         finally:
             seconds = time.monotonic() - started
             self.stats["seconds"] += seconds
-        used_in = sum(usage.get(k) or 0 for k in (
-            "input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
-        used_out = usage.get("output_tokens") or 0
+        used_in, used_out = llm.tokens(usage)
         self.stats["input_tokens"] += used_in
         self.stats["output_tokens"] += used_out
         emit("llm.call", f"answer from {self.model}", model=self.model, cached=False,

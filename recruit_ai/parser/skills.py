@@ -82,6 +82,11 @@ SKILL_ALIASES = _lookup(_SKILLS)
 CITY_ALIASES = _lookup(_CITIES)
 
 
+def wordings(skill):
+    """The canonical name and the other wordings known for it."""
+    return [skill, *filter(None, _SKILLS.get(skill, "").split("|"))]
+
+
 def canonical_skill(wording):
     return SKILL_ALIASES.get(wording.casefold(), wording)
 
