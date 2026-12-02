@@ -40,7 +40,7 @@ class ClaudeExtractor(Extractor):
         self._ask = ask or request
         self._failures = 0
         self.stats = {"calls": 0, "cache_hits": 0, "failures": 0, "fallbacks": 0,
-                      "input_tokens": 0, "output_tokens": 0, "seconds": 0.0}
+                      "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "seconds": 0.0}
 
     def _cache_path(self, prompt):
         key = json.dumps([self.model, PROMPT_VERSION, SYSTEM, SCHEMA, prompt], sort_keys=True)
@@ -62,8 +62,11 @@ class ClaudeExtractor(Extractor):
         used_in, used_out = tokens(usage)
         self.stats["input_tokens"] += used_in
         self.stats["output_tokens"] += used_out
+        cost = usage.get("cost_usd")
+        self.stats["cost_usd"] = round(self.stats["cost_usd"] + (cost or 0), 6)
         emit("llm.call", f"answer from {self.model}", model=self.model, cached=False,
-             input_tokens=used_in, output_tokens=used_out, seconds=round(seconds, 2))
+             input_tokens=used_in, output_tokens=used_out,
+             cost_usd=None if cost is None else round(cost, 6), seconds=round(seconds, 2))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"model": self.model, "data": data}), encoding="utf-8")
         return data

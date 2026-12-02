@@ -6,7 +6,9 @@ import pytest
 
 from recruit_ai.claude_sdk.credentials import CREDENTIAL_ENV, CredentialError
 from recruit_ai.evaluation.__main__ import main
-from recruit_ai.evaluation.claude_trial import INCOMPLETE, MAX_ORDERS, MEASURED, claude_report
+from recruit_ai.evaluation.claude_extraction_trial import MAX_RESUMES
+from recruit_ai.evaluation.claude_matching_trial import (
+    INCOMPLETE, MAX_ORDERS, MEASURED, claude_report)
 from recruit_ai.evaluation.full_evaluation import HELDOUT, evaluate
 from recruit_ai.evaluation.query_retrieval import score_query
 from recruit_ai.evaluation.ranking_metrics import first_rank, paired_difference, percentile
@@ -14,7 +16,7 @@ from recruit_ai.evaluation.ranking_scores import aggregate, score_ranking
 from recruit_ai.evaluation.report.readme_summary import END, START, insert
 from recruit_ai.evaluation.report.report_document import render
 from recruit_ai.evaluation.report.report_files import (
-    README, REPORT_JSON, REPORT_MARKDOWN, write_report)
+    README, REPORT_JSON, REPORT_MARKDOWN, saved_claude_section, write_report)
 from recruit_ai.evaluation.true_fit_labels import OrderLabels, derived_labels
 from recruit_ai.ingest.candidate_database import Store
 from recruit_ai.ingest.extractors.rule_extractor import RuleExtractor
@@ -54,10 +56,24 @@ def fake_ask(prompt, model, system, schema, effort):
     return data, {"input_tokens": 100, "output_tokens": 10}, 0.01
 
 
+def fake_extract(prompt, model):
+    """Stands in for extraction: an answer that states nothing but one skill."""
+    data = {"headline": None, "skills": ["SQL"], "stated_experience_years": None,
+            "notice_period_days": None, "current_ctc_lpa": None, "expected_ctc_lpa": None,
+            "history": [], "education": None, "certifications": []}
+    return data, {"input_tokens": 50, "output_tokens": 5, "cost_usd": 0.001}
+
+
 @pytest.fixture(scope="module")
-def report():
-    """The whole evaluation once, with word-hashing embeddings and a stand-in model."""
-    return evaluate(embedder="hashing", claude=True, ask=fake_ask)
+def traces(tmp_path_factory):
+    return tmp_path_factory.mktemp("claude_traces")
+
+
+@pytest.fixture(scope="module")
+def report(traces):
+    """The whole evaluation once, with word-hashing embeddings and stand-in models."""
+    return evaluate(embedder="hashing", claude=True, ask=fake_ask, extract_ask=fake_extract,
+                    traces=traces)
 
 
 # metrics
@@ -199,6 +215,39 @@ def test_claude_section_covers_three_orders_at_most(report):
     assert found["usage"]["input_tokens"] == 100 * found["usage"]["calls"]
     assert found["usage"]["cost_usd"] == pytest.approx(0.01 * found["usage"]["calls"])
     assert "## Claude backend: measured" in render(report)
+
+
+def test_claude_extraction_is_compared_with_the_rules_on_the_same_resumes(report):
+    found = report["claude"]["extraction"]
+    assert found["status"] == MEASURED
+    assert found["resumes"] == found["answered_by_model"] == MAX_RESUMES == 20
+    assert found["usage"]["calls"] == found["call_seconds"]["n"] == MAX_RESUMES
+    assert found["usage"]["cost_usd"] == pytest.approx(0.001 * MAX_RESUMES)
+    skills = found["fields"]["skills"]
+    assert skills["claude"]["correct"] < skills["rules"]["correct"]
+    assert any(d["field"] == "skills" and not d["claude_right"] for d in found["disagreements"])
+
+
+def test_claude_matching_is_compared_order_by_order_and_traced(report, traces):
+    found = report["claude"]
+    assert len(found["comparison"]) == MAX_ORDERS
+    for order in found["comparison"]:
+        assert order["claude"]["scored"] >= order["scored_by_both"] >= len(order["verdicts_differ"])
+        assert order["top10_shared"] + len(order["top10_only_claude"]) == len(
+            next(o for o in found["orders"] if o["client_ref"] == order["client_ref"])["shortlist"])
+    for run in ("matching_claude", "matching_rules_same_orders", "extraction_claude",
+                "extraction_rules_same_resumes"):
+        assert (traces / run / "trace.jsonl").is_file()
+    count, problems = scan(traces)
+    assert count and not problems
+
+
+def test_only_a_live_run_is_carried_into_an_offline_rerun(report, tmp_path):
+    write_report(report, tmp_path / "live.json", tmp_path / "live.md")
+    assert saved_claude_section(tmp_path / "live.json")["status"] == MEASURED
+    offline = dict(report, claude={"status": "unverified", "command": "x", "reason": "y"})
+    write_report(offline, tmp_path / "off.json", tmp_path / "off.md")
+    assert saved_claude_section(tmp_path / "off.json") is None
 
 
 def test_a_failing_model_is_not_reported_as_measured(tmp_path):

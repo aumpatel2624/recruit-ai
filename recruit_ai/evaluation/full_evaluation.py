@@ -6,12 +6,14 @@ import platform
 import tempfile
 from pathlib import Path
 
+from ..claude_sdk.credentials import CREDENTIAL_ENV
 from ..ingest.candidate_database import Store
 from ..match.candidate_pool import Pool
 from ..project_paths import SYNTHETIC_DATA
 from ..synth.jsonl_files import read_jsonl
 from . import ingest_accuracy, match_accuracy
-from .claude_trial import claude_report, require_credential, unverified
+from .claude_extraction_trial import extraction_report
+from .claude_matching_trial import claude_report, require_credential, unverified
 from .job_order_matching import ingestion_ranking, matching_report, search_baselines
 from .offline_model_usage import offline_usage
 from .parser_report_data import parsing_report
@@ -31,10 +33,14 @@ def _environment():
 
 
 def evaluate(dataset=SYNTHETIC_DATA, heldout=HELDOUT, embedder="fastembed", claude=False,
-             ask=None, progress=lambda message: None):
-    """`claude` adds the Claude backend section; `ask` replaces its model call in tests."""
+             ask=None, progress=lambda message: None, extract_ask=None, traces=None,
+             cache=None):
+    """`claude` adds the Claude backend section, writing its runs under `traces` and keeping
+    model answers under `cache` (both temporary if not given). `ask` and `extract_ask`
+    replace the model calls of matching and extraction in tests."""
     dataset, heldout = Path(dataset), Path(heldout)
-    if claude and ask is None:
+    traces, cache = traces and Path(traces), cache and Path(cache)
+    if claude and None in (ask, extract_ask):
         require_credential()  # before minutes of work
     profiles = read_jsonl(dataset / "profiles.jsonl")
     jobs = read_jsonl(dataset / "job_profiles.jsonl")
@@ -73,8 +79,16 @@ def evaluate(dataset=SYNTHETIC_DATA, heldout=HELDOUT, embedder="fastembed", clau
             progress("held-out search queries")
             queries = evaluate_queries(heldout, profiles, pool)
             if claude:
-                progress("claude backend")
-                trial = claude_report(jobs, labels, space.records, pool, scratch, ask)
+                progress("claude extraction")  # first: the cheaper model meets any error
+                read = extraction_report(
+                    dataset, profiles, space.embedder, space.orders, scratch, extract_ask,
+                    traces, cache and cache / "claude")
+                progress("claude matching")
+                trial = claude_report(jobs, labels, space.records, pool, scratch, ask, traces,
+                                      cache and cache / "match")
+                trial["extraction"] = read
+                trial["credential"] = None if ask else " and ".join(
+                    name for name in CREDENTIAL_ENV if os.environ.get(name))
             else:
                 trial = unverified()
         finally:

@@ -32,5 +32,6 @@ SCHEMA = _object(
 
 
 def request(prompt, model):
-    data, usage, _ = structured_request.request(prompt, model, SYSTEM, SCHEMA, "low")
-    return data, usage
+    """(data, usage). usage["cost_usd"] is the SDK's own estimate, or None."""
+    data, usage, cost = structured_request.request(prompt, model, SYSTEM, SCHEMA, "low")
+    return data, dict(usage, cost_usd=cost)

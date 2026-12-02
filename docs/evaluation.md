@@ -8,9 +8,9 @@ Run of 2026-12-02, offline rule backend, embedder `fastembed`, 600 synthetic res
 
 | Job orders | n | Recall@20 | First strong: median rank where found / MRR | No strong in top 20 | Top-10 rows strong | Strong in top 10, of those that could fit | Top-10 rows strong or partial | Loop retries | Matching time (p50) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| synthetic orders (same author as the rules) | 42 | 98.6% | 1 / 1.00 | 0 of 42 | 270/406 (66.5%) | 270/274 (98.5%) | 401/406 (98.8%) | 3 on 1 of 42 | 302 ms |
-| held-out orders, parsed by the pipeline | 16 | 9.1% | 1 / 0.09 | 10 of 11 | 4/10 (40.0%) | 4/26 (15.4%) | 7/10 (70.0%) | 6 on 2 of 3 | 466 ms |
-| held-out orders, requirements typed in by hand | 16 | 100.0% | 1 / 1.00 | 0 of 11 | 26/149 (17.4%) | 26/26 (100.0%) | 91/149 (61.1%) | 24 on 8 of 16 | 359 ms |
+| synthetic orders (same author as the rules) | 42 | 98.6% | 1 / 1.00 | 0 of 42 | 270/406 (66.5%) | 270/274 (98.5%) | 401/406 (98.8%) | 3 on 1 of 42 | 457 ms |
+| held-out orders, parsed by the pipeline | 16 | 9.1% | 1 / 0.09 | 10 of 11 | 4/10 (40.0%) | 4/26 (15.4%) | 7/10 (70.0%) | 6 on 2 of 3 | 697 ms |
+| held-out orders, requirements typed in by hand | 16 | 100.0% | 1 / 1.00 | 0 of 11 | 26/149 (17.4%) | 26/26 (100.0%) | 91/149 (61.1%) | 24 on 8 of 16 | 615 ms |
 
 Parser, synthetic: 42 of 42 orders found, 645/645 (100.0%) of stated values read correctly; held-out: 6 of 16 orders found, 55/242 (22.7%) of stated values read correctly.
 
@@ -24,7 +24,7 @@ Held-out search queries:
 
 Precision@10 on the 24 paraphrased queries: hybrid (default) 0.458, keywords only 0.100, embeddings only 0.562. Hybrid minus embeddings only is -0.104 (95% bootstrap interval -0.217 to -0.013).
 
-Model calls, tokens and cost of the offline backend: 0, 0 and $0.00, because no language model is called. Claude backend: **unverified**, no job order was sent to a model.
+Model calls, tokens and cost of the offline backend: 0, 0 and $0.00, because no language model is called. Claude backend, live run of 2026-12-02: matching (measured) 3 orders, 6 calls, 21606 input and 5579 output tokens, $0.2578; extraction (measured) 20 resumes, 20 calls, 37625 input and 8934 output tokens, $0.1602. Costs are the SDK's estimate, not a bill.
 
 ## What these numbers can and cannot say
 
@@ -112,9 +112,9 @@ Of all truly strong people, 281/285 (98.6%) were scored by the loop at all; of a
 
 ### Retries and thin orders
 
-- synthetic: orders run 42, rounds 45, retries 3 (orders retried 1, cap 4 rounds), ended thin 1, not parsed 0, blocked for lack of a must-have skill 0; time per order p50 302 ms, p95 447 ms, max 831 ms.
-- held-out, parsed: orders run 3, rounds 9, retries 6 (orders retried 2, cap 4 rounds), ended thin 2, not parsed 10, blocked for lack of a must-have skill 3; time per order p50 466 ms, p95 527 ms, max 527 ms.
-- held-out, typed requirements: orders run 16, rounds 40, retries 24 (orders retried 8, cap 4 rounds), ended thin 8, not parsed 0, blocked for lack of a must-have skill 0; time per order p50 359 ms, p95 843 ms, max 843 ms.
+- synthetic: orders run 42, rounds 45, retries 3 (orders retried 1, cap 4 rounds), ended thin 1, not parsed 0, blocked for lack of a must-have skill 0; time per order p50 457 ms, p95 660 ms, max 1115 ms.
+- held-out, parsed: orders run 3, rounds 9, retries 6 (orders retried 2, cap 4 rounds), ended thin 2, not parsed 10, blocked for lack of a must-have skill 3; time per order p50 697 ms, p95 781 ms, max 781 ms.
+- held-out, typed requirements: orders run 16, rounds 40, retries 24 (orders retried 8, cap 4 rounds), ended thin 8, not parsed 0, blocked for lack of a must-have skill 0; time per order p50 615 ms, p95 1078 ms, max 1078 ms.
 
 ## Search: keyword, hybrid and embeddings
 
@@ -344,12 +344,12 @@ Measured once on Linux x86_64, 6 CPUs, Python 3.12.3. Times vary between machine
 
 | Matching time per job order | Orders | Mean | p50 | p95 | Max |
 | --- | --- | --- | --- | --- | --- |
-| synthetic | 42 | 317 ms | 302 ms | 447 ms | 831 ms |
-| held-out, parsed | 3 | 438 ms | 466 ms | 527 ms | 527 ms |
-| held-out, typed requirements | 16 | 504 ms | 359 ms | 843 ms | 843 ms |
+| synthetic | 42 | 482 ms | 457 ms | 660 ms | 1115 ms |
+| held-out, parsed | 3 | 638 ms | 697 ms | 781 ms | 781 ms |
+| held-out, typed requirements | 16 | 742 ms | 615 ms | 1078 ms | 1078 ms |
 
-- Parsing: 7 ms per order (42 synthetic orders in 0.28 s).
-- One-off, shared by all orders: ingesting 600 resumes took 86.1 s (144 ms each), loading the embedder 0.4 s; 0 resumes failed.
+- Parsing: 12 ms per order (42 synthetic orders in 0.50 s).
+- One-off, shared by all orders: ingesting 600 resumes took 144.5 s (241 ms each), loading the embedder 0.6 s; 0 resumes failed.
 - Matching time starts with the database already read into memory. It excludes the recruiter's own time.
 
 | Backend | Model calls | Input tokens | Output tokens | Cost | Cost per job order |
@@ -358,14 +358,96 @@ Measured once on Linux x86_64, 6 CPUs, Python 3.12.3. Times vary between machine
 
 These are zero because this is the offline rule backend: no language model is called. The embedding model runs locally on the CPU and is not billed.
 
-## Claude backend: unverified
+## Claude backend: measured
 
-Nothing is known about its matching quality, cost or speed: this run was made without --claude, so no job order was sent to a model. It needs CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY in the environment.
+Live run of 2026-12-02 through the Claude Agent SDK, credential from `CLAUDE_CODE_OAUTH_TOKEN`.
 
-This command reruns the evaluation, sends at most 3 job orders to the model and fills this section:
+**Cost basis:** the Agent SDK's own estimate (`total_cost_usd`). With a subscription OAuth token it is not an amount that was billed; the run draws on the subscription.
+
+### Resume extraction: measured
+
+Model `claude-sonnet-5-5`, the first 20 resume files by name (3 of them deliberately messy); 20 were read by the model. Name, email, phone, cities and relocation are read locally by both backends and are not compared. The header block, which holds the name and the headline line, is not sent, so the model can only take a headline from the body.
+
+| Field | Resumes that state it | Claude correct | Rules correct | Invented when omitted: Claude / rules |
+| --- | --- | --- | --- | --- |
+| `headline` | 20 | 10/20 (50.0%) | 20/20 (100.0%) | 0 / 0 |
+| `skills` | 20 | 18/20 (90.0%) | 20/20 (100.0%) | 0 / 0 |
+| `experience_years` | 20 | 20/20 (100.0%) | 20/20 (100.0%) | 0 / 0 |
+| `notice_period_days` | 20 | 20/20 (100.0%) | 20/20 (100.0%) | 0 / 0 |
+| `current_ctc_lpa` | 19 | 19/19 (100.0%) | 19/19 (100.0%) | 0 / 0 |
+| `expected_ctc_lpa` | 20 | 20/20 (100.0%) | 20/20 (100.0%) | 0 / 0 |
+| `history` | 20 | 20/20 (100.0%) | 20/20 (100.0%) | 0 / 0 |
+| `education` | 20 | 20/20 (100.0%) | 20/20 (100.0%) | 0 / 0 |
+
+20 calls, 0 failed, 0 fell back to the rules, 37625 input tokens (cache writes and reads included), 8934 output tokens, $0.1602. Request latency: 20 answered requests, p50 3610 ms, p95 4940 ms, max 4950 ms.
+
+12 fields were read differently, or wrongly by both:
+
+| Resume | Field | Answer key | Rules | Claude | Right |
+| --- | --- | --- | --- | --- | --- |
+| CAND-0001 | `headline` | snowflake data engineer | snowflake data engineer | results-focused snowflake data engineer (8.4 yrs). hands-on in snowflake data cloud, sql querying. | rules |
+| CAND-0002 | `headline` | service desk analyst | service desk analyst | service desk analyst with 6.4 years of experience. main strengths: desktop support and incident management. | rules |
+| CAND-0003 | `headline` | big data engineer | big data engineer | big data engineer with 5.4 years of experience | rules |
+| CAND-0004 | `headline` | salesforce developer | salesforce developer | results-focused salesforce developer (3.4 yrs). hands-on in sfdc, apex. | rules |
+| CAND-0005 | `headline` | devops engineer | devops engineer | devops engineer with 3.9 years of experience | rules |
+| CAND-0006 | `skills` | Active Directory, Desktop Support, ITIL, Incident Management, Office 365, ServiceNow | as the key | missing ITIL; extra ITIL Foundation | rules |
+| CAND-0008 | `headline` | product owner | product owner | product owner with 14.7+ years in it | rules |
+| CAND-0010 | `headline` | veeva vault developer | veeva vault developer | results-focused veeva vault developer | rules |
+| CAND-0012 | `headline` | product owner | product owner | results-focused product owner | rules |
+| CAND-0013 | `headline` | snowflake consultant | snowflake consultant | results-focused snowflake consultant (2.5 yrs) | rules |
+| CAND-0018 | `headline` | test lead | test lead | test lead with 4.9 years of experience | rules |
+| CAND-0018 | `skills` | API Testing, Agile, JIRA, SQL, Selenium, Test Automation, Test Management, VQL | as the key | extra Postman | rules |
+
+Failures: none.
+
+### Job-order matching: measured
+
+Model `claude-opus-5-5`, the first 3 job orders of the queue: too few to compare quality.
+
+| Backend | Recall@20 | Top-10 rows strong | Top-10 rows strong or partial | Retries | Time per order (p50) |
+| --- | --- | --- | --- | --- | --- |
+| claude | 100.0% | 17/20 (85.0%) | 20/20 (100.0%) | 0 | 19255 ms |
+| rules, same orders | 100.0% | 17/28 (60.7%) | 28/28 (100.0%) | 0 | 428 ms |
+
+Read the share of strong rows with the list lengths. Claude scored 20 people and showed 20 top-10 rows, 17 of them strong; the rules scored 37 and showed 28, 17 strong.
+
+**Not exercised live:** no order needed a second round, so Claude never rewrote a search; no order ended thin, so Claude never wrote external search strings.
+
+| Order | Backend | Rounds | Scored | Qualified / target | Qualified: truly strong / partial / poor | Recall@20 (strong people) | First strong rank | Top 10: strong, fit, shown |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BRI-7594 | claude | 1 | 7 | 6 / 5 | 5 / 1 / 0 | 1.00 (5) | 1 | 5, 7, 7 |
+| BRI-7594 | rules | 1 | 13 | 13 / 5 | 5 / 8 / 0 | 1.00 (5) | 1 | 5, 10, 10 |
+| ROO-5030 | claude | 1 | 5 | 5 / 5 | 5 / 0 / 0 | 1.00 (5) | 1 | 5, 5, 5 |
+| ROO-5030 | rules | 1 | 8 | 8 / 5 | 5 / 3 / 0 | 1.00 (5) | 1 | 5, 8, 8 |
+| HAL-1875 | claude | 1 | 8 | 8 / 5 | 7 / 1 / 0 | 1.00 (7) | 1 | 7, 8, 8 |
+| HAL-1875 | rules | 1 | 16 | 16 / 5 | 7 / 9 / 0 | 1.00 (7) | 1 | 7, 10, 10 |
+
+| Order | Calls | Input tokens | Output tokens | Cost (SDK estimate) | Time |
+| --- | --- | --- | --- | --- | --- |
+| BRI-7594 | 2 | 7355 | 2004 | $0.0989 | 20590 ms |
+| ROO-5030 | 2 | 6318 | 1793 | $0.0731 | 19255 ms |
+| HAL-1875 | 2 | 7933 | 1782 | $0.0858 | 18115 ms |
+
+6 calls, 0 failed, 0 fell back to the rules, 21606 input tokens (cache writes and reads included), 5579 output tokens, $0.2578. Request latency: 6 answered requests, p50 6940 ms, p95 14290 ms, max 14290 ms. $0.0859 per order.
+
+#### Disagreements
+
+| Order | Top 10 shared | Scored by both | Qualify verdict differs | Must-have evidence rejected by Claude |
+| --- | --- | --- | --- | --- |
+| BRI-7594 | 6 of 7 | 7 | 1 | 0 |
+| ROO-5030 | 5 of 5 | 5 | 0 | 0 |
+| HAL-1875 | 7 of 8 | 8 | 0 | 0 |
+
+| Order | Candidate | Truly | Rules score, qualifies | Claude score, qualifies | Claude's first gap |
+| --- | --- | --- | --- | --- | --- |
+| BRI-7594 | CAND-0456 | partial | 92, yes | 64, no | Snowflake evidence is limited to one migration in the previous role; the current role covers Spark/Databricks |
+
+Failures: none.
+
+Replayable traces of both backends: `data/evaluation/claude_traces/`.
 
 ```sh
-ANTHROPIC_API_KEY=your-key python -m recruit_ai.evaluation --claude
+python -m recruit_ai.evaluation --claude
 ```
 
 ## Reproduce
@@ -378,5 +460,5 @@ python -m recruit_ai.evaluation
 It parses both job-order sets and ingests the resumes into a temporary directory, then rewrites
 this file, `data/evaluation/report.json` (the same numbers for programs, with every order and
 query) and the summary in the README. The first run downloads the embedding model. Timings change
-between runs. The held-out set is described in
-[data/heldout/README.md](../data/heldout/README.md).
+between runs. A run without `--claude` keeps the Claude section of the last live run. The held-out
+set is described in [data/heldout/README.md](../data/heldout/README.md).

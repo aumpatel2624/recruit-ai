@@ -141,7 +141,7 @@ trace do not contain them.
 | `source.unchanged` | none |
 | `source.error` | `error`, `detail` |
 | `text.extract` | `characters`, `format` |
-| `llm.call` | `model`, `cached`, and `input_tokens`, `output_tokens`, `seconds` for a call |
+| `llm.call` | `model`, `cached`, and `input_tokens`, `output_tokens`, `cost_usd`, `seconds` for a call |
 | `extract.fallback` | `reason` |
 | `extract.profile` | `extractor`, `profile` (without contact fields), `not_found` |
 | `extract.warning` | none |

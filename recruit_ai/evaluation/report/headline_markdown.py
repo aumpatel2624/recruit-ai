@@ -66,6 +66,12 @@ def claude_line(report):
     if claude["status"] == "unverified":
         return "Claude backend: **unverified**, no job order was sent to a model."
     usage = claude["usage"]
-    return (f"Claude backend ({claude['status']}): {len(claude['orders'])} orders, "
-            f"{usage['calls']} calls, {usage['input_tokens']} input and "
-            f"{usage['output_tokens']} output tokens, ${usage['cost_usd']:.4f}.")
+    read = claude["extraction"]
+    spent = read["usage"]
+    return (f"Claude backend, live run of {claude['measured_on']}: matching "
+            f"({claude['status']}) {len(claude['orders'])} orders, {usage['calls']} calls, "
+            f"{usage['input_tokens']} input and {usage['output_tokens']} output tokens, "
+            f"${usage['cost_usd']:.4f}; extraction ({read['status']}) {read['resumes']} resumes, "
+            f"{spent['calls']} calls, {spent['input_tokens']} input and "
+            f"{spent['output_tokens']} output tokens, ${spent['cost_usd']:.4f}. Costs are the "
+            "SDK's estimate, not a bill.")
