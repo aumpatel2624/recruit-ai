@@ -39,8 +39,10 @@ Each field is `{"value", "status", "origin", "raw"}`, the same shape as in
 ## Claude backend
 
 ```sh
-export CLAUDE_CODE_OAUTH_TOKEN=...   # from `claude setup-token`, for your own use
-# or: export ANTHROPIC_API_KEY=...   # everyone else
+# Repository owner, local runs: the OAuth token made by `claude setup-token`
+export CLAUDE_CODE_OAUTH_TOKEN=...
+# Other users: use your own API key instead
+# export ANTHROPIC_API_KEY=...
 python -m recruit_ai.ingest --extractor claude --limit 20 --index data/index-claude
 ```
 
@@ -48,7 +50,9 @@ It calls Claude Sonnet (`claude-sonnet-5-5`; `--model` or `RECRUIT_AI_MODEL` cha
 the Claude Agent SDK (`claude-agent-sdk`), one structured-output request per resume, with no tools
 and low effort.
 
-**Use your own API key.** Anthropic directs developers building products to API keys; the
+**Which credential.** The repository owner runs this backend locally with `CLAUDE_CODE_OAUTH_TOKEN`
+(from `claude setup-token`). Other users should use `ANTHROPIC_API_KEY`:
+Anthropic directs developers building products to API keys; the
 [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) says that, unless
 previously approved, third-party developers may not offer claude.ai login or rate limits in their
 products. The OAuth token route exists for the repository owner's own runs. This project offers no
