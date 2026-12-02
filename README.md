@@ -4,10 +4,56 @@ An AI recruitment pipeline for a fictional staffing firm, built as a portfolio p
 arrive by email, Excel sheet or vendor-management-system (VMS) export, a parser structures them,
 candidates are retrieved from a resume pool, and a recruiter reviews a ranked shortlist.
 
+**Live UI:** <https://aumpatel2624.github.io/recruit-ai/> — a static replay of what the pipeline
+did, screen by screen. See [Web UI](#web-ui).
+
 **Current state:** the synthetic dataset with its seeded generator, the rule-based job-order parser,
 resume ingestion with de-duplication, ranking and search, the query-score-retry matching loop with a
-recruiter decision gate, and an evaluation report with a hand-written held-out set. The UI is not
-built yet.
+recruiter decision gate, an evaluation report with a hand-written held-out set, and the web UI.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph orders[Job orders]
+    S[Email, Excel, VMS export] --> P[Rule parser] --> Q[Priority queue, VMS first]
+  end
+  subgraph resumes[Resumes]
+    R[PDF, DOCX, TXT] --> X[Extract: rules or Claude] --> D[Redact and de-duplicate] --> DB[(SQLite: full text and local embeddings)]
+  end
+  Q --> L[Search plan: rules or Claude]
+  DB --> H[Hybrid retrieval]
+  L --> H --> G[Evidence gate and score] --> J{Enough qualified?}
+  J -- no, up to 4 rounds --> L
+  J -- yes, or rounds used up --> SL[Shortlist; external search strings if thin] --> RD[Recruiter accepts or rejects]
+```
+
+Every stage writes a JSON-lines trace. Evaluation is separate code, and the only code that scores
+against the answer key. The web UI is built from the committed outputs and traces.
+
+| Choice | Gains | Costs |
+| --- | --- | --- |
+| Fixed rules by default, Claude as an option | Offline, free and repeatable; every decision is readable in the code | The parser fails on wording and layouts it was not written for, and has no model fallback |
+| Evidence gate before scoring | Nobody is scored on a skill the resume does not name | A person missing one must-have word is never scored; the rules cannot read a negation |
+| Hybrid search by default | Far ahead of keyword search on paraphrased queries | Embeddings alone beat it there, and keywords alone beat it on queries made of skill names |
+| SQLite and a local embedding model | No service to run; resume text stays on the machine | Vectors are held in memory; untested at scale |
+| A recruiter decides | Only accepted people are forwarded | Nothing is automatic |
+| A static replay as the UI | No server, login, key or running cost | You cannot submit your own job order |
+
+## What works and what does not
+
+All figures are from synthetic data; the sections below give their limits.
+
+- **Parser on held-out job orders: weak.** 6 of 16 orders found and 55 of 242 stated values (22.7%)
+  read, against 100% on the synthetic set the rules were written for.
+- **Matching end to end on held-out orders: weak.** Recall@20 is 9.1% (synthetic: 98.6%). With the
+  requirements typed in by hand it is 100%, so the parser is the loss.
+- **Keyword-only search: weak.** Nothing relevant in the top 10 on 22 of 32 held-out queries, most
+  of them paraphrased; embeddings only: 5 of 32.
+- **Claude extraction, one live run of 20 resumes: worse than the rules on two fields.** Headline 10
+  of 20 and skills 18 of 20 (rules: 20 and 20).
+- **Claude matching, one live run of 3 orders:** the same 17 truly strong rows in the top 10 as the
+  rules, on shorter lists, at about $0.09 and 19 s per order against no cost and 0.4 s.
 
 ## Evaluation
 
@@ -85,6 +131,45 @@ RECRUIT_AI_DENYLIST=/path/to/denylist.txt python -m recruit_ai.synth.safety
 
 When the variable is unset, that part is skipped and the command says so.
 
+## Web UI
+
+<https://aumpatel2624.github.io/recruit-ai/>
+
+A React and TypeScript app in `web/`, served as static files. It has no backend, calls no model and
+needs no credential or login.
+
+| Screen | Shows |
+| --- | --- |
+| Inbox | Job orders in queue order, VMS first, with parse and shortlist state |
+| Parser | The raw source beside the structured record, each field parsed or not found |
+| Agent run | A replay of one order: queries, filters, counts, evidence, scores, retries, tokens, cost and time, with offline rules beside Claude where a live run was recorded |
+| Shortlist | Reasons, gaps, external search strings, and accept or reject |
+| Ingestion | Extraction steps, duplicate detection and every resume |
+| Evaluation | The committed report, weak results beside the strong ones |
+| About | Architecture and trade-offs |
+
+Accept and reject are kept only in your browser; they never reach the pipeline.
+
+**Where the data comes from.** `web/data_build/` turns the committed inputs, parser output, matching
+run, Claude traces and evaluation report into small JSON files that each screen loads when needed.
+It does not open the answer-key files; the evaluation screen shows the committed report. The full
+ingestion trace is not committed, so the build re-runs offline ingestion with a word-hashing embedder
+and leaves similarity figures out. The built data is not committed.
+
+**Run it.** Node 24 and the Python environment from [Regenerate](#regenerate):
+
+```sh
+cd web
+npm ci
+npm run data       # builds web/public/data
+npm run dev        # http://localhost:5173/recruit-ai/
+npm run check      # data, type check, tests, build and bundle check
+```
+
+`.github/workflows/pages.yml` runs the Python tests and `npm run check` on pull requests, and
+deploys `web/dist` to GitHub Pages on a push to `main`. Addresses use the URL hash, so a reload or a
+shared link works on a static host.
+
 ## Claude credentials
 
 The default backends need no credential. The Claude backends read one from the environment.
@@ -117,6 +202,7 @@ recruit_ai/claude_sdk/   Claude credential, Agent SDK request and answer cache
 recruit_ai/tracing/      the trace each stage writes
 recruit_ai/vocabulary/   skill and city aliases
 recruit_ai/evaluation/   evaluation report and accuracy scripts; these read the answer key
+web/                     React UI and its data build
 data/parsed/             parser output: orders, queue and trace
 data/match/rules/        one committed matching run: results, trace and summary
 data/evaluation/         the evaluation report as JSON
@@ -382,4 +468,5 @@ Match rates are therefore higher than chance and say nothing about a real labour
 
 ## Not built yet
 
-Recruiter UI and OCR for image-only files.
+OCR for image-only files, and a UI that records decisions in the pipeline or accepts new input: the
+[web UI](#web-ui) only replays.
