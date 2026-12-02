@@ -1,0 +1,7021 @@
+{
+ "schema_version": 1,
+ "generated_on": "2026-12-02",
+ "environment": {
+  "python": "3.12.3",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpus": 6
+ },
+ "embedder": "fastembed",
+ "data": {
+  "resumes": 600,
+  "people": 570,
+  "synthetic_orders": 42,
+  "heldout_orders": 16,
+  "heldout_queries": 32
+ },
+ "parsing": {
+  "synthetic": {
+   "orders": 42,
+   "parsed": 42,
+   "found": 42,
+   "extra": 0,
+   "missed": [],
+   "failed_files": [],
+   "problems": [],
+   "overall": {
+    "stated_correct": 645,
+    "stated_total": 645,
+    "share": 1.0
+   },
+   "fields": {
+    "client": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "client_ref": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "title": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "positions": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "must_have": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "good_to_have": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "min_experience_years": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "max_experience_years": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "city": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "work_mode": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "budget_max_lpa": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "immediate_joiner": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "close_within_days": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 9,
+     "stated_total": 9,
+     "wrong": [],
+     "failures": []
+    },
+    "max_notice_days": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 6,
+     "stated_total": 6,
+     "wrong": [],
+     "failures": []
+    },
+    "effective_notice_limit_days": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "stated_urgent": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    },
+    "source_format": {
+     "correct": 42,
+     "total": 42,
+     "stated_correct": 42,
+     "stated_total": 42,
+     "wrong": [],
+     "failures": []
+    }
+   }
+  },
+  "heldout": {
+   "orders": 16,
+   "parsed": 6,
+   "found": 6,
+   "extra": 0,
+   "missed": [
+    "ROO-9601",
+    "HAL-9702",
+    "PIN-9803",
+    "VOL-9904",
+    "OSP-9111",
+    "OSP-9112",
+    "COR-9121",
+    "COR-9122",
+    "BRI-9131",
+    "BRI-9132"
+   ],
+   "failed_files": [
+    "vms/HV-01.json",
+    "vms/HV-02.csv"
+   ],
+   "problems": [
+    {
+     "file": "email/HP-01.eml",
+     "report": "no job orders found"
+    },
+    {
+     "file": "email/HP-02.eml",
+     "report": "no job orders found"
+    },
+    {
+     "file": "email/HP-03.eml",
+     "report": "no job orders found"
+    },
+    {
+     "file": "email/HP-04.eml",
+     "report": "no job orders found"
+    },
+    {
+     "file": "excel/HX-01.xlsx",
+     "report": "no job orders found"
+    },
+    {
+     "file": "vms/HV-01.json",
+     "report": "KeyError: 'requisitions'"
+    },
+    {
+     "file": "vms/HV-02.csv",
+     "report": "ValueError: CSV has no requisition_id column"
+    }
+   ],
+   "overall": {
+    "stated_correct": 55,
+    "stated_total": 242,
+    "share": 0.227273
+   },
+   "fields": {
+    "client": {
+     "correct": 5,
+     "total": 16,
+     "stated_correct": 5,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": "Quenby Telecom",
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": "Rookwood Analytics",
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": "Halcyra Insurance",
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": "Pinemarrow Pharma",
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": "Voltmere Energy",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": "Osprey Ledger Bank",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": "Osprey Ledger Bank",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": "Corvanta Biologics",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": "Corvanta Biologics",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": "Brightquay Retail",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": "Brightquay Retail",
+       "got": null
+      }
+     ]
+    },
+    "client_ref": {
+     "correct": 6,
+     "total": 16,
+     "stated_correct": 6,
+     "stated_total": 16,
+     "wrong": [
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "ROO-9601",
+       "want": "ROO-9601",
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": "HAL-9702",
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": "PIN-9803",
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": "VOL-9904",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": "OSP-9111",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": "OSP-9112",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": "COR-9121",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": "COR-9122",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": "BRI-9131",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": "BRI-9132",
+       "got": null
+      }
+     ]
+    },
+    "title": {
+     "correct": 6,
+     "total": 16,
+     "stated_correct": 6,
+     "stated_total": 16,
+     "wrong": [
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "ROO-9601",
+       "want": "AI Engineer",
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": "Product Owner",
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": "Veeva Vault Consultant",
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": "Cloud DevOps Engineer",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": "Data Platform Engineer",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": "Test Lead",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": "Machine Learning Engineer",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": "IT Support Engineer",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": "Salesforce Consultant",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": "Technical Product Owner",
+       "got": null
+      }
+     ]
+    },
+    "positions": {
+     "correct": 4,
+     "total": 16,
+     "stated_correct": 4,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "HAL-9304",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": 2,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9304",
+       "want": 1,
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": 1,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": 1,
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": 2,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": 1,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": 2,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": 1,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": 2,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": 3,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": 1,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": 1,
+       "got": null
+      }
+     ]
+    },
+    "must_have": {
+     "correct": 1,
+     "total": 16,
+     "stated_correct": 1,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "MER-9202",
+      "HAL-9304",
+      "TIN-9405",
+      "BRI-9506",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": [
+        "Kubernetes",
+        "Terraform",
+        "Linux",
+        "CI/CD"
+       ],
+       "got": []
+      },
+      {
+       "client_ref": "MER-9202",
+       "want": [
+        "SQL",
+        "ETL",
+        "Spark",
+        "Airflow"
+       ],
+       "got": [
+        "Apache Airflow DAGs",
+        "ETL development",
+        "Spark",
+        "Strong SQL"
+       ]
+      },
+      {
+       "client_ref": "HAL-9304",
+       "want": [
+        "Test Management",
+        "Test Automation",
+        "Selenium",
+        "JIRA"
+       ],
+       "got": []
+      },
+      {
+       "client_ref": "TIN-9405",
+       "want": [
+        "Salesforce",
+        "Apex",
+        "Lightning Web Components"
+       ],
+       "got": [
+        "Apex triggers and classes",
+        "Lightning Web Components",
+        "Salesforce"
+       ]
+      },
+      {
+       "client_ref": "BRI-9506",
+       "want": [
+        "Desktop Support",
+        "Incident Management",
+        "Active Directory"
+       ],
+       "got": []
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": [
+        "Python",
+        "Machine Learning",
+        "RAG",
+        "LLM"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": [
+        "Backlog Management",
+        "Agile",
+        "User Stories",
+        "Stakeholder Management"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": [
+        "Veeva Vault",
+        "Vault Configuration",
+        "Vault QualityDocs"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": [
+        "Jenkins",
+        "Docker",
+        "AWS",
+        "Linux"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": [
+        "SQL",
+        "ETL",
+        "Python",
+        "Databricks"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": [
+        "Test Management",
+        "Test Automation",
+        "API Testing"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "PyTorch"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": [
+        "Desktop Support",
+        "Incident Management",
+        "ITIL"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": [
+        "Salesforce",
+        "Apex",
+        "SOQL",
+        "Sales Cloud"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": [
+        "Backlog Management",
+        "Agile",
+        "JIRA",
+        "Roadmapping"
+       ],
+       "got": null
+      }
+     ]
+    },
+    "good_to_have": {
+     "correct": 0,
+     "total": 16,
+     "stated_correct": 0,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "MER-9202",
+      "MER-9203",
+      "HAL-9304",
+      "TIN-9405",
+      "BRI-9506",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": [
+        "AWS",
+        "Monitoring",
+        "Python"
+       ],
+       "got": []
+      },
+      {
+       "client_ref": "MER-9202",
+       "want": [
+        "Kafka",
+        "AWS"
+       ],
+       "got": [
+        "AWS (Glue, S3)",
+        "Kafka streaming"
+       ]
+      },
+      {
+       "client_ref": "MER-9203",
+       "want": [
+        "dbt",
+        "Performance Tuning"
+       ],
+       "got": [
+        "Query performance tuning",
+        "dbt"
+       ]
+      },
+      {
+       "client_ref": "HAL-9304",
+       "want": [
+        "API Testing",
+        "Performance Testing"
+       ],
+       "got": []
+      },
+      {
+       "client_ref": "TIN-9405",
+       "want": [
+        "SOQL",
+        "Service Cloud"
+       ],
+       "got": [
+        "SOQL",
+        "Service Cloud implementation"
+       ]
+      },
+      {
+       "client_ref": "BRI-9506",
+       "want": [
+        "ServiceNow",
+        "Office 365"
+       ],
+       "got": []
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": [
+        "PyTorch",
+        "Vector Databases"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": [
+        "Roadmapping"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": [
+        "Computer System Validation"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": [
+        "Terraform"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": [
+        "Azure",
+        "Airflow"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": [
+        "Agile"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": [
+        "NLP",
+        "MLOps"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": [
+        "ServiceNow"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": [
+        "Agile",
+        "JIRA"
+       ],
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": [
+        "SQL"
+       ],
+       "got": null
+      }
+     ]
+    },
+    "min_experience_years": {
+     "correct": 4,
+     "total": 16,
+     "stated_correct": 4,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "MER-9203",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": 5,
+       "got": null
+      },
+      {
+       "client_ref": "MER-9203",
+       "want": 6,
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": 4,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": 7,
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": 5,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": 3,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": 5,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": 7,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": 3,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": 1,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": 5,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": 6,
+       "got": null
+      }
+     ]
+    },
+    "max_experience_years": {
+     "correct": 4,
+     "total": 16,
+     "stated_correct": 4,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "MER-9203",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": 9,
+       "got": null
+      },
+      {
+       "client_ref": "MER-9203",
+       "want": 10,
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": 8,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": 11,
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": 9,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": 6,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": 9,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": 11,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": 7,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": 4,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": 8,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": 10,
+       "got": null
+      }
+     ]
+    },
+    "city": {
+     "correct": 4,
+     "total": 16,
+     "stated_correct": 3,
+     "stated_total": 14,
+     "wrong": [
+      "QUE-9101",
+      "HAL-9304",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": "Bengaluru",
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9304",
+       "want": "Gurugram",
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": "Bengaluru",
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": "Mumbai",
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": "Hyderabad",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": "Pune",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": "Noida",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": "Hyderabad",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": "Ahmedabad",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": "Pune",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": "Bengaluru",
+       "got": null
+      }
+     ]
+    },
+    "work_mode": {
+     "correct": 4,
+     "total": 16,
+     "stated_correct": 4,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "HAL-9304",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": "hybrid",
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9304",
+       "want": "hybrid",
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": "hybrid",
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": "onsite",
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": "remote",
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": "hybrid",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": "hybrid",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": "onsite",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": "hybrid",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": "onsite",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": "hybrid",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": "hybrid",
+       "got": null
+      }
+     ]
+    },
+    "budget_max_lpa": {
+     "correct": 3,
+     "total": 16,
+     "stated_correct": 3,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "MER-9202",
+      "HAL-9304",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": 28,
+       "got": null
+      },
+      {
+       "client_ref": "MER-9202",
+       "want": 22,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9304",
+       "want": 26,
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": 35,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": 32,
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": 27,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": 16,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": 27,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": 22,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": 26,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": 7,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": 24,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": 30,
+       "got": null
+      }
+     ]
+    },
+    "immediate_joiner": {
+     "correct": 3,
+     "total": 16,
+     "stated_correct": 3,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "MER-9202",
+      "HAL-9304",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "MER-9202",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9304",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": true,
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": true,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": false,
+       "got": null
+      }
+     ]
+    },
+    "close_within_days": {
+     "correct": 6,
+     "total": 16,
+     "stated_correct": 1,
+     "stated_total": 1,
+     "wrong": [
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "ROO-9601",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": null,
+       "got": null
+      }
+     ]
+    },
+    "max_notice_days": {
+     "correct": 3,
+     "total": 16,
+     "stated_correct": 0,
+     "stated_total": 11,
+     "wrong": [
+      "QUE-9101",
+      "MER-9202",
+      "HAL-9304",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": 30,
+       "got": null
+      },
+      {
+       "client_ref": "MER-9202",
+       "want": 45,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9304",
+       "want": 60,
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": 45,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": 60,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": 30,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": 60,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": 45,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": 30,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": 45,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": 60,
+       "got": null
+      }
+     ]
+    },
+    "effective_notice_limit_days": {
+     "correct": 3,
+     "total": 16,
+     "stated_correct": 3,
+     "stated_total": 16,
+     "wrong": [
+      "QUE-9101",
+      "MER-9202",
+      "HAL-9304",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": 30,
+       "got": null
+      },
+      {
+       "client_ref": "MER-9202",
+       "want": 45,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9304",
+       "want": 60,
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": 45,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": 15,
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": 60,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": 30,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": 60,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": 45,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": 30,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": 15,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": 45,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": 60,
+       "got": null
+      }
+     ]
+    },
+    "stated_urgent": {
+     "correct": 5,
+     "total": 16,
+     "stated_correct": 2,
+     "stated_total": 8,
+     "wrong": [
+      "QUE-9101",
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "QUE-9101",
+       "want": true,
+       "got": null
+      },
+      {
+       "client_ref": "ROO-9601",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": true,
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": true,
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": false,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": null,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": true,
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": false,
+       "got": null
+      }
+     ]
+    },
+    "source_format": {
+     "correct": 6,
+     "total": 16,
+     "stated_correct": 6,
+     "stated_total": 16,
+     "wrong": [
+      "ROO-9601",
+      "HAL-9702",
+      "PIN-9803",
+      "VOL-9904",
+      "OSP-9111",
+      "OSP-9112",
+      "COR-9121",
+      "COR-9122",
+      "BRI-9131",
+      "BRI-9132"
+     ],
+     "failures": [
+      {
+       "client_ref": "ROO-9601",
+       "want": "email",
+       "got": null
+      },
+      {
+       "client_ref": "HAL-9702",
+       "want": "email",
+       "got": null
+      },
+      {
+       "client_ref": "PIN-9803",
+       "want": "email",
+       "got": null
+      },
+      {
+       "client_ref": "VOL-9904",
+       "want": "email",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9111",
+       "want": "vms_json",
+       "got": null
+      },
+      {
+       "client_ref": "OSP-9112",
+       "want": "vms_json",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9121",
+       "want": "vms_csv",
+       "got": null
+      },
+      {
+       "client_ref": "COR-9122",
+       "want": "vms_csv",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9131",
+       "want": "excel_tracker",
+       "got": null
+      },
+      {
+       "client_ref": "BRI-9132",
+       "want": "excel_tracker",
+       "got": null
+      }
+     ]
+    }
+   },
+   "styles": {
+    "reworded": {
+     "orders": 6,
+     "found": 6,
+     "stated_correct": 55,
+     "stated_total": 90,
+     "share": 0.611111
+    },
+    "prose": {
+     "orders": 4,
+     "found": 0,
+     "stated_correct": 0,
+     "stated_total": 59,
+     "share": 0.0
+    },
+    "other_layout": {
+     "orders": 6,
+     "found": 0,
+     "stated_correct": 0,
+     "stated_total": 93,
+     "share": 0.0
+    }
+   }
+  }
+ },
+ "ingestion": {
+  "records": 600,
+  "resumes": 600,
+  "extractors": [
+   "rules"
+  ],
+  "embedder": "fastembed",
+  "extraction": {
+   "name": {
+    "correct": 600,
+    "total": 600,
+    "messy_correct": 75,
+    "messy_total": 75,
+    "invented": 0
+   },
+   "email": {
+    "correct": 598,
+    "total": 598,
+    "messy_correct": 73,
+    "messy_total": 73,
+    "invented": 0
+   },
+   "phone": {
+    "correct": 595,
+    "total": 595,
+    "messy_correct": 70,
+    "messy_total": 70,
+    "invented": 0
+   },
+   "headline": {
+    "correct": 600,
+    "total": 600,
+    "messy_correct": 75,
+    "messy_total": 75,
+    "invented": 0
+   },
+   "current_city": {
+    "correct": 595,
+    "total": 595,
+    "messy_correct": 70,
+    "messy_total": 70,
+    "invented": 0
+   },
+   "preferred_cities": {
+    "correct": 595,
+    "total": 595,
+    "messy_correct": 70,
+    "messy_total": 70,
+    "invented": 0
+   },
+   "open_to_relocate": {
+    "correct": 595,
+    "total": 595,
+    "messy_correct": 70,
+    "messy_total": 70,
+    "invented": 0
+   },
+   "skills": {
+    "correct": 600,
+    "total": 600,
+    "messy_correct": 75,
+    "messy_total": 75,
+    "invented": 0
+   },
+   "experience_years": {
+    "correct": 600,
+    "total": 600,
+    "messy_correct": 75,
+    "messy_total": 75,
+    "invented": 0
+   },
+   "notice_period_days": {
+    "correct": 598,
+    "total": 598,
+    "messy_correct": 73,
+    "messy_total": 73,
+    "invented": 0
+   },
+   "current_ctc_lpa": {
+    "correct": 592,
+    "total": 592,
+    "messy_correct": 67,
+    "messy_total": 67,
+    "invented": 0
+   },
+   "expected_ctc_lpa": {
+    "correct": 594,
+    "total": 594,
+    "messy_correct": 69,
+    "messy_total": 69,
+    "invented": 0
+   },
+   "history": {
+    "correct": 600,
+    "total": 600,
+    "messy_correct": 75,
+    "messy_total": 75,
+    "invented": 0
+   },
+   "education": {
+    "correct": 598,
+    "total": 598,
+    "messy_correct": 73,
+    "messy_total": 73,
+    "invented": 0
+   }
+  },
+  "duplicates": {
+   "stored": {
+    "predicted": 30,
+    "correct": 30,
+    "actual": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "contact only": {
+    "predicted": 11,
+    "correct": 11,
+    "actual": 30,
+    "precision": 1.0,
+    "recall": 0.366667,
+    "f1": 0.536585
+   },
+   "identical text only": {
+    "predicted": 0,
+    "correct": 0,
+    "actual": 30,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "fuzzy only": {
+    "predicted": 30,
+    "correct": 30,
+    "actual": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "compatible name only": {
+    "predicted": 44,
+    "correct": 30,
+    "actual": 30,
+    "precision": 0.681818,
+    "recall": 1.0,
+    "f1": 0.810811
+   }
+  },
+  "ranking": {
+   "orders": 42,
+   "pairs": 25200,
+   "agreement": 0.999762,
+   "strong_precision": 1.0,
+   "strong_recall": 0.986301,
+   "shown": 417,
+   "top_strong": 272,
+   "possible_strong": 274,
+   "top_fit": 0.997602
+  },
+  "retrieval": {
+   "hybrid": 0.895238,
+   "keyword": 0.92381,
+   "semantic": 0.797619,
+   "chance": 0.072659
+  }
+ },
+ "matching": {
+  "synthetic": {
+   "summary": {
+    "orders": 42,
+    "orders_with_a_strong_person": 42,
+    "strong_people": 285,
+    "strong_found": 280,
+    "max_strong_people_in_an_order": 15,
+    "recall_at_20_mean": 0.985656,
+    "recall_at_20_pooled": 0.982456,
+    "first_strong_ranked_first": 42,
+    "first_strong_missing": 0,
+    "first_strong_median_rank": 1.0,
+    "first_strong_worst_rank": 1,
+    "first_strong_mrr": 1.0,
+    "shortlist_rows": 406,
+    "shortlist_strong": 270,
+    "shortlist_fit": 401,
+    "shortlist_strong_possible": 274,
+    "shortlist_slots": 420,
+    "orders_without_a_shortlist": 0,
+    "precision_strong": 0.665025,
+    "precision_fit": 0.987685
+   },
+   "loop": {
+    "ran": 42,
+    "rounds": 45,
+    "retries": 3,
+    "orders_retried": 1,
+    "round_cap": 4,
+    "thin": 1,
+    "not_parsed": 0,
+    "blocked": 0,
+    "seconds": {
+     "n": 42,
+     "mean": 0.316571,
+     "p50": 0.302,
+     "p95": 0.447,
+     "max": 0.831,
+     "total": 13.296
+    }
+   },
+   "orders": [
+    {
+     "job_id": "JO-001",
+     "client_ref": "QUE-6279",
+     "title": "DevOps Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 15,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 11,
+     "target": 5,
+     "seconds": 0.333,
+     "shortlist": [
+      "CAND-0129",
+      "CAND-0064",
+      "CAND-0097",
+      "CAND-0066",
+      "CAND-0152",
+      "CAND-0441",
+      "CAND-0249",
+      "CAND-0189",
+      "CAND-0592",
+      "CAND-0086"
+     ]
+    },
+    {
+     "job_id": "JO-002",
+     "client_ref": "COR-5090",
+     "title": "Service Desk Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 10,
+     "fit_people": 42,
+     "strong_found": 10,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 10,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 25,
+     "target": 5,
+     "seconds": 0.351,
+     "shortlist": [
+      "CAND-0014",
+      "CAND-0052",
+      "CAND-0125",
+      "CAND-0002",
+      "CAND-0198",
+      "CAND-0350",
+      "CAND-0379",
+      "CAND-0166",
+      "CAND-0202",
+      "CAND-0226"
+     ]
+    },
+    {
+     "job_id": "JO-003",
+     "client_ref": "COR-8315",
+     "title": "Data Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 16,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 14,
+     "target": 10,
+     "seconds": 0.247,
+     "shortlist": [
+      "CAND-0156",
+      "CAND-0382",
+      "CAND-0529",
+      "CAND-0539",
+      "CAND-0234",
+      "CAND-0088",
+      "CAND-0456",
+      "CAND-0079",
+      "CAND-0282",
+      "CAND-0285"
+     ]
+    },
+    {
+     "job_id": "JO-004",
+     "client_ref": "BRI-6194",
+     "title": "Service Desk Analyst",
+     "style": null,
+     "status": "matched",
+     "strong_people": 7,
+     "fit_people": 20,
+     "strong_found": 7,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 7,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 16,
+     "target": 5,
+     "seconds": 0.219,
+     "shortlist": [
+      "CAND-0006",
+      "CAND-0031",
+      "CAND-0390",
+      "CAND-0442",
+      "CAND-0026",
+      "CAND-0366",
+      "CAND-0420",
+      "CAND-0040",
+      "CAND-0465",
+      "CAND-0488"
+     ]
+    },
+    {
+     "job_id": "JO-005",
+     "client_ref": "COR-1144",
+     "title": "QA Lead",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 9,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 8,
+     "shortlist_strong": 5,
+     "shortlist_fit": 8,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 8,
+     "target": 5,
+     "seconds": 0.419,
+     "shortlist": [
+      "CAND-0185",
+      "CAND-0423",
+      "CAND-0307",
+      "CAND-0383",
+      "CAND-0430",
+      "CAND-0144",
+      "CAND-0337",
+      "CAND-0481"
+     ]
+    },
+    {
+     "job_id": "JO-006",
+     "client_ref": "VOL-2822",
+     "title": "Cloud DevOps Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 12,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 7,
+     "shortlist_strong": 5,
+     "shortlist_fit": 7,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 7,
+     "target": 5,
+     "seconds": 0.334,
+     "shortlist": [
+      "CAND-0180",
+      "CAND-0030",
+      "CAND-0170",
+      "CAND-0258",
+      "CAND-0167",
+      "CAND-0577",
+      "CAND-0190"
+     ]
+    },
+    {
+     "job_id": "JO-007",
+     "client_ref": "TIN-3524",
+     "title": "GenAI Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 18,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 15,
+     "target": 5,
+     "seconds": 0.447,
+     "shortlist": [
+      "CAND-0130",
+      "CAND-0460",
+      "CAND-0071",
+      "CAND-0211",
+      "CAND-0254",
+      "CAND-0393",
+      "CAND-0171",
+      "CAND-0157",
+      "CAND-0353",
+      "CAND-0402"
+     ]
+    },
+    {
+     "job_id": "JO-008",
+     "client_ref": "TIN-2106",
+     "title": "IT Support Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 9,
+     "fit_people": 25,
+     "strong_found": 9,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 9,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 18,
+     "target": 10,
+     "seconds": 0.183,
+     "shortlist": [
+      "CAND-0085",
+      "CAND-0040",
+      "CAND-0080",
+      "CAND-0091",
+      "CAND-0203",
+      "CAND-0226",
+      "CAND-0390",
+      "CAND-0022",
+      "CAND-0187",
+      "CAND-0006"
+     ]
+    },
+    {
+     "job_id": "JO-009",
+     "client_ref": "BRI-4799",
+     "title": "Veeva Vault Consultant",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 11,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 9,
+     "shortlist_strong": 5,
+     "shortlist_fit": 9,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 9,
+     "target": 5,
+     "seconds": 0.302,
+     "shortlist": [
+      "CAND-0436",
+      "CAND-0119",
+      "CAND-0375",
+      "CAND-0469",
+      "CAND-0476",
+      "CAND-0421",
+      "CAND-0359",
+      "CAND-0425",
+      "CAND-0517"
+     ]
+    },
+    {
+     "job_id": "JO-010",
+     "client_ref": "BRI-2372",
+     "title": "Snowflake Data Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 30,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 17,
+     "target": 5,
+     "seconds": 0.265,
+     "shortlist": [
+      "CAND-0530",
+      "CAND-0164",
+      "CAND-0218",
+      "CAND-0372",
+      "CAND-0403",
+      "CAND-0584",
+      "CAND-0063",
+      "CAND-0557",
+      "CAND-0013",
+      "CAND-0115"
+     ]
+    },
+    {
+     "job_id": "JO-011",
+     "client_ref": "HAL-6909",
+     "title": "Big Data Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 7,
+     "fit_people": 21,
+     "strong_found": 7,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 7,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 15,
+     "target": 5,
+     "seconds": 0.296,
+     "shortlist": [
+      "CAND-0232",
+      "CAND-0321",
+      "CAND-0227",
+      "CAND-0236",
+      "CAND-0389",
+      "CAND-0417",
+      "CAND-0480",
+      "CAND-0298",
+      "CAND-0065",
+      "CAND-0297"
+     ]
+    },
+    {
+     "job_id": "JO-012",
+     "client_ref": "HAL-3274",
+     "title": "DevOps Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 9,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 9,
+     "shortlist_strong": 5,
+     "shortlist_fit": 8,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 8,
+     "target": 5,
+     "seconds": 0.347,
+     "shortlist": [
+      "CAND-0023",
+      "CAND-0117",
+      "CAND-0189",
+      "CAND-0592",
+      "CAND-0029",
+      "CAND-0597",
+      "CAND-0276",
+      "CAND-0180",
+      "CAND-0249"
+     ]
+    },
+    {
+     "job_id": "JO-013",
+     "client_ref": "COR-2550",
+     "title": "Data Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 9,
+     "fit_people": 30,
+     "strong_found": 9,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 9,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 19,
+     "target": 5,
+     "seconds": 0.249,
+     "shortlist": [
+      "CAND-0232",
+      "CAND-0298",
+      "CAND-0321",
+      "CAND-0339",
+      "CAND-0453",
+      "CAND-0457",
+      "CAND-0599",
+      "CAND-0028",
+      "CAND-0227",
+      "CAND-0007"
+     ]
+    },
+    {
+     "job_id": "JO-014",
+     "client_ref": "COR-6885",
+     "title": "Veeva Vault Developer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 9,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 9,
+     "shortlist_strong": 5,
+     "shortlist_fit": 7,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 7,
+     "target": 10,
+     "seconds": 0.831,
+     "shortlist": [
+      "CAND-0591",
+      "CAND-0034",
+      "CAND-0112",
+      "CAND-0336",
+      "CAND-0498",
+      "CAND-0444",
+      "CAND-0536",
+      "CAND-0098",
+      "CAND-0517"
+     ]
+    },
+    {
+     "job_id": "JO-015",
+     "client_ref": "QUE-8133",
+     "title": "Snowflake Developer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 20,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 13,
+     "target": 6,
+     "seconds": 0.248,
+     "shortlist": [
+      "CAND-0061",
+      "CAND-0063",
+      "CAND-0593",
+      "CAND-0001",
+      "CAND-0275",
+      "CAND-0334",
+      "CAND-0253",
+      "CAND-0330",
+      "CAND-0391",
+      "CAND-0538"
+     ]
+    },
+    {
+     "job_id": "JO-016",
+     "client_ref": "QUE-8440",
+     "title": "Technical Product Owner",
+     "style": null,
+     "status": "matched",
+     "strong_people": 11,
+     "fit_people": 22,
+     "strong_found": 11,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 9,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 20,
+     "target": 5,
+     "seconds": 0.349,
+     "shortlist": [
+      "CAND-0206",
+      "CAND-0306",
+      "CAND-0387",
+      "CAND-0409",
+      "CAND-0553",
+      "CAND-0570",
+      "CAND-0594",
+      "CAND-0422",
+      "CAND-0424",
+      "CAND-0228"
+     ]
+    },
+    {
+     "job_id": "JO-017",
+     "client_ref": "QUE-1783",
+     "title": "AI/ML Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 15,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 12,
+     "target": 5,
+     "seconds": 0.316,
+     "shortlist": [
+      "CAND-0432",
+      "CAND-0585",
+      "CAND-0317",
+      "CAND-0503",
+      "CAND-0572",
+      "CAND-0408",
+      "CAND-0075",
+      "CAND-0268",
+      "CAND-0393",
+      "CAND-0419"
+     ]
+    },
+    {
+     "job_id": "JO-018",
+     "client_ref": "PIN-1930",
+     "title": "Quality Assurance Lead",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 10,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 10,
+     "target": 5,
+     "seconds": 0.342,
+     "shortlist": [
+      "CAND-0380",
+      "CAND-0173",
+      "CAND-0235",
+      "CAND-0494",
+      "CAND-0266",
+      "CAND-0270",
+      "CAND-0481",
+      "CAND-0049",
+      "CAND-0348",
+      "CAND-0116"
+     ]
+    },
+    {
+     "job_id": "JO-019",
+     "client_ref": "PIN-8599",
+     "title": "Snowflake Developer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 11,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 9,
+     "shortlist_strong": 5,
+     "shortlist_fit": 7,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 7,
+     "target": 5,
+     "seconds": 0.169,
+     "shortlist": [
+      "CAND-0285",
+      "CAND-0039",
+      "CAND-0299",
+      "CAND-0540",
+      "CAND-0113",
+      "CAND-0079",
+      "CAND-0471",
+      "CAND-0218",
+      "CAND-0115"
+     ]
+    },
+    {
+     "job_id": "JO-020",
+     "client_ref": "PIN-1384",
+     "title": "Veeva Vault Developer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 9,
+     "fit_people": 29,
+     "strong_found": 8,
+     "recall_at_20": 0.888889,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 8,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 16,
+     "target": 5,
+     "seconds": 0.369,
+     "shortlist": [
+      "CAND-0105",
+      "CAND-0016",
+      "CAND-0288",
+      "CAND-0303",
+      "CAND-0500",
+      "CAND-0555",
+      "CAND-0311",
+      "CAND-0396",
+      "CAND-0192",
+      "CAND-0214"
+     ]
+    },
+    {
+     "job_id": "JO-021",
+     "client_ref": "BRI-7824",
+     "title": "GenAI Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 12,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 10,
+     "target": 5,
+     "seconds": 0.279,
+     "shortlist": [
+      "CAND-0363",
+      "CAND-0518",
+      "CAND-0546",
+      "CAND-0075",
+      "CAND-0100",
+      "CAND-0243",
+      "CAND-0020",
+      "CAND-0419",
+      "CAND-0558",
+      "CAND-0439"
+     ]
+    },
+    {
+     "job_id": "JO-022",
+     "client_ref": "BRI-4576",
+     "title": "Technical Product Owner",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 13,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 12,
+     "target": 6,
+     "seconds": 0.3,
+     "shortlist": [
+      "CAND-0106",
+      "CAND-0093",
+      "CAND-0019",
+      "CAND-0496",
+      "CAND-0497",
+      "CAND-0008",
+      "CAND-0127",
+      "CAND-0137",
+      "CAND-0387",
+      "CAND-0099"
+     ]
+    },
+    {
+     "job_id": "JO-023",
+     "client_ref": "BRI-5126",
+     "title": "SFDC Developer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 12,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 9,
+     "shortlist_strong": 6,
+     "shortlist_fit": 9,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 9,
+     "target": 5,
+     "seconds": 0.383,
+     "shortlist": [
+      "CAND-0038",
+      "CAND-0475",
+      "CAND-0095",
+      "CAND-0215",
+      "CAND-0280",
+      "CAND-0255",
+      "CAND-0229",
+      "CAND-0400",
+      "CAND-0139"
+     ]
+    },
+    {
+     "job_id": "JO-024",
+     "client_ref": "BRI-7647",
+     "title": "Quality Assurance Lead",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 14,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 13,
+     "target": 5,
+     "seconds": 0.351,
+     "shortlist": [
+      "CAND-0293",
+      "CAND-0315",
+      "CAND-0320",
+      "CAND-0362",
+      "CAND-0508",
+      "CAND-0018",
+      "CAND-0410",
+      "CAND-0216",
+      "CAND-0316",
+      "CAND-0352"
+     ]
+    },
+    {
+     "job_id": "JO-025",
+     "client_ref": "COR-2479",
+     "title": "QA Lead",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 20,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 16,
+     "target": 5,
+     "seconds": 0.298,
+     "shortlist": [
+      "CAND-0053",
+      "CAND-0283",
+      "CAND-0507",
+      "CAND-0548",
+      "CAND-0586",
+      "CAND-0155",
+      "CAND-0315",
+      "CAND-0362",
+      "CAND-0018",
+      "CAND-0136"
+     ]
+    },
+    {
+     "job_id": "JO-026",
+     "client_ref": "COR-1951",
+     "title": "Product Owner",
+     "style": null,
+     "status": "matched",
+     "strong_people": 13,
+     "fit_people": 38,
+     "strong_found": 13,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 10,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 22,
+     "target": 5,
+     "seconds": 0.35,
+     "shortlist": [
+      "CAND-0083",
+      "CAND-0127",
+      "CAND-0186",
+      "CAND-0228",
+      "CAND-0306",
+      "CAND-0397",
+      "CAND-0409",
+      "CAND-0492",
+      "CAND-0553",
+      "CAND-0325"
+     ]
+    },
+    {
+     "job_id": "JO-027",
+     "client_ref": "COR-8249",
+     "title": "Veeva Vault Administrator",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 12,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 11,
+     "target": 10,
+     "seconds": 0.469,
+     "shortlist": [
+      "CAND-0105",
+      "CAND-0067",
+      "CAND-0303",
+      "CAND-0555",
+      "CAND-0077",
+      "CAND-0506",
+      "CAND-0214",
+      "CAND-0289",
+      "CAND-0537",
+      "CAND-0421"
+     ]
+    },
+    {
+     "job_id": "JO-028",
+     "client_ref": "COR-2286",
+     "title": "Data Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 22,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 15,
+     "target": 5,
+     "seconds": 0.296,
+     "shortlist": [
+      "CAND-0065",
+      "CAND-0161",
+      "CAND-0204",
+      "CAND-0217",
+      "CAND-0374",
+      "CAND-0584",
+      "CAND-0164",
+      "CAND-0297",
+      "CAND-0321",
+      "CAND-0324"
+     ]
+    },
+    {
+     "job_id": "JO-029",
+     "client_ref": "VOL-3271",
+     "title": "Technical Product Owner",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 13,
+     "strong_found": 5,
+     "recall_at_20": 0.833333,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 10,
+     "target": 5,
+     "seconds": 0.294,
+     "shortlist": [
+      "CAND-0573",
+      "CAND-0177",
+      "CAND-0342",
+      "CAND-0090",
+      "CAND-0261",
+      "CAND-0120",
+      "CAND-0141",
+      "CAND-0271",
+      "CAND-0527",
+      "CAND-0083"
+     ]
+    },
+    {
+     "job_id": "JO-030",
+     "client_ref": "VOL-3622",
+     "title": "Snowflake Developer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 15,
+     "fit_people": 46,
+     "strong_found": 15,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 10,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 24,
+     "target": 5,
+     "seconds": 0.305,
+     "shortlist": [
+      "CAND-0530",
+      "CAND-0061",
+      "CAND-0063",
+      "CAND-0253",
+      "CAND-0511",
+      "CAND-0162",
+      "CAND-0201",
+      "CAND-0247",
+      "CAND-0372",
+      "CAND-0403"
+     ]
+    },
+    {
+     "job_id": "JO-031",
+     "client_ref": "MER-2525",
+     "title": "IT Support Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 16,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 13,
+     "target": 5,
+     "seconds": 0.15,
+     "shortlist": [
+      "CAND-0040",
+      "CAND-0080",
+      "CAND-0085",
+      "CAND-0146",
+      "CAND-0203",
+      "CAND-0031",
+      "CAND-0006",
+      "CAND-0390",
+      "CAND-0465",
+      "CAND-0277"
+     ]
+    },
+    {
+     "job_id": "JO-032",
+     "client_ref": "OSP-3265",
+     "title": "Salesforce Consultant",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 12,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 11,
+     "target": 5,
+     "seconds": 0.385,
+     "shortlist": [
+      "CAND-0045",
+      "CAND-0395",
+      "CAND-0563",
+      "CAND-0239",
+      "CAND-0579",
+      "CAND-0296",
+      "CAND-0521",
+      "CAND-0267",
+      "CAND-0004",
+      "CAND-0069"
+     ]
+    },
+    {
+     "job_id": "JO-033",
+     "client_ref": "MER-5041",
+     "title": "DevOps Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 15,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 10,
+     "target": 10,
+     "seconds": 0.334,
+     "shortlist": [
+      "CAND-0304",
+      "CAND-0188",
+      "CAND-0355",
+      "CAND-0589",
+      "CAND-0600",
+      "CAND-0567",
+      "CAND-0249",
+      "CAND-0276",
+      "CAND-0118",
+      "CAND-0286"
+     ]
+    },
+    {
+     "job_id": "JO-034",
+     "client_ref": "MER-6038",
+     "title": "Senior Product Owner",
+     "style": null,
+     "status": "matched",
+     "strong_people": 7,
+     "fit_people": 19,
+     "strong_found": 7,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 7,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 13,
+     "target": 6,
+     "seconds": 0.326,
+     "shortlist": [
+      "CAND-0206",
+      "CAND-0083",
+      "CAND-0306",
+      "CAND-0325",
+      "CAND-0409",
+      "CAND-0553",
+      "CAND-0570",
+      "CAND-0228",
+      "CAND-0573",
+      "CAND-0160"
+     ]
+    },
+    {
+     "job_id": "JO-035",
+     "client_ref": "MER-1363",
+     "title": "Data Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 11,
+     "fit_people": 46,
+     "strong_found": 10,
+     "recall_at_20": 0.909091,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 10,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 18,
+     "target": 5,
+     "seconds": 0.228,
+     "shortlist": [
+      "CAND-0089",
+      "CAND-0150",
+      "CAND-0321",
+      "CAND-0485",
+      "CAND-0576",
+      "CAND-0140",
+      "CAND-0334",
+      "CAND-0372",
+      "CAND-0459",
+      "CAND-0484"
+     ]
+    },
+    {
+     "job_id": "JO-036",
+     "client_ref": "HAL-4194",
+     "title": "Site Reliability Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 10,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 8,
+     "shortlist_strong": 5,
+     "shortlist_fit": 8,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 8,
+     "target": 5,
+     "seconds": 0.263,
+     "shortlist": [
+      "CAND-0504",
+      "CAND-0323",
+      "CAND-0549",
+      "CAND-0351",
+      "CAND-0340",
+      "CAND-0005",
+      "CAND-0142",
+      "CAND-0196"
+     ]
+    },
+    {
+     "job_id": "JO-037",
+     "client_ref": "HAL-1875",
+     "title": "SFDC Developer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 7,
+     "fit_people": 17,
+     "strong_found": 7,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 7,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 16,
+     "target": 5,
+     "seconds": 0.265,
+     "shortlist": [
+      "CAND-0050",
+      "CAND-0341",
+      "CAND-0267",
+      "CAND-0309",
+      "CAND-0563",
+      "CAND-0076",
+      "CAND-0107",
+      "CAND-0239",
+      "CAND-0395",
+      "CAND-0474"
+     ]
+    },
+    {
+     "job_id": "JO-038",
+     "client_ref": "BRI-7197",
+     "title": "SFDC Developer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 6,
+     "fit_people": 25,
+     "strong_found": 6,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 16,
+     "target": 5,
+     "seconds": 0.321,
+     "shortlist": [
+      "CAND-0103",
+      "CAND-0369",
+      "CAND-0447",
+      "CAND-0587",
+      "CAND-0048",
+      "CAND-0095",
+      "CAND-0151",
+      "CAND-0229",
+      "CAND-0056",
+      "CAND-0139"
+     ]
+    },
+    {
+     "job_id": "JO-039",
+     "client_ref": "BRI-7594",
+     "title": "Snowflake Consultant",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 22,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 5,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 13,
+     "target": 5,
+     "seconds": 0.294,
+     "shortlist": [
+      "CAND-0115",
+      "CAND-0281",
+      "CAND-0385",
+      "CAND-0550",
+      "CAND-0222",
+      "CAND-0079",
+      "CAND-0164",
+      "CAND-0299",
+      "CAND-0386",
+      "CAND-0545"
+     ]
+    },
+    {
+     "job_id": "JO-040",
+     "client_ref": "BRI-1034",
+     "title": "Quality Assurance Lead",
+     "style": null,
+     "status": "matched",
+     "strong_people": 7,
+     "fit_people": 18,
+     "strong_found": 6,
+     "recall_at_20": 0.857143,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 6,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 13,
+     "target": 6,
+     "seconds": 0.25,
+     "shortlist": [
+      "CAND-0053",
+      "CAND-0104",
+      "CAND-0283",
+      "CAND-0410",
+      "CAND-0583",
+      "CAND-0153",
+      "CAND-0018",
+      "CAND-0109",
+      "CAND-0315",
+      "CAND-0362"
+     ]
+    },
+    {
+     "job_id": "JO-041",
+     "client_ref": "ROO-7073",
+     "title": "IT Support Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 11,
+     "fit_people": 31,
+     "strong_found": 10,
+     "recall_at_20": 0.909091,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 10,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 25,
+     "target": 5,
+     "seconds": 0.215,
+     "shortlist": [
+      "CAND-0040",
+      "CAND-0052",
+      "CAND-0080",
+      "CAND-0085",
+      "CAND-0125",
+      "CAND-0226",
+      "CAND-0265",
+      "CAND-0344",
+      "CAND-0379",
+      "CAND-0554"
+     ]
+    },
+    {
+     "job_id": "JO-042",
+     "client_ref": "ROO-5030",
+     "title": "AI Engineer",
+     "style": null,
+     "status": "matched",
+     "strong_people": 5,
+     "fit_people": 10,
+     "strong_found": 5,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 8,
+     "shortlist_strong": 5,
+     "shortlist_fit": 8,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 8,
+     "target": 5,
+     "seconds": 0.324,
+     "shortlist": [
+      "CAND-0033",
+      "CAND-0439",
+      "CAND-0519",
+      "CAND-0123",
+      "CAND-0243",
+      "CAND-0478",
+      "CAND-0531",
+      "CAND-0254"
+     ]
+    }
+   ],
+   "funnel": {
+    "orders": 42,
+    "shown": 406,
+    "shown_strong": 270,
+    "shown_fit": 401,
+    "qualified": 401,
+    "qualified_strong": 270,
+    "qualified_fit": 401,
+    "top_possible": 274,
+    "top_found": 270,
+    "strong_people": 285,
+    "strong_scored": 281,
+    "fit_people": 817,
+    "fit_scored": 573,
+    "thin": 1,
+    "thin_truly_short": 1,
+    "met": 41,
+    "met_truly": 41
+   },
+   "ingestion_ranking": {
+    "orders": 42,
+    "orders_with_a_strong_person": 42,
+    "strong_people": 285,
+    "strong_found": 285,
+    "max_strong_people_in_an_order": 15,
+    "recall_at_20_mean": 1.0,
+    "recall_at_20_pooled": 1.0,
+    "first_strong_ranked_first": 42,
+    "first_strong_missing": 0,
+    "first_strong_median_rank": 1.0,
+    "first_strong_worst_rank": 1,
+    "first_strong_mrr": 1.0,
+    "shortlist_rows": 417,
+    "shortlist_strong": 272,
+    "shortlist_fit": 416,
+    "shortlist_strong_possible": 274,
+    "shortlist_slots": 420,
+    "orders_without_a_shortlist": 0,
+    "precision_strong": 0.652278,
+    "precision_fit": 0.997602
+   },
+   "search_baselines": {
+    "hybrid": {
+     "orders": 42,
+     "orders_with_a_strong_person": 42,
+     "strong_people": 285,
+     "strong_found": 139,
+     "max_strong_people_in_an_order": 15,
+     "recall_at_20_mean": 0.500747,
+     "recall_at_20_pooled": 0.487719,
+     "first_strong_ranked_first": 5,
+     "first_strong_missing": 0,
+     "first_strong_median_rank": 4.0,
+     "first_strong_worst_rank": 20,
+     "first_strong_mrr": 0.341346,
+     "shortlist_rows": 420,
+     "shortlist_strong": 67,
+     "shortlist_fit": 136,
+     "shortlist_strong_possible": 274,
+     "shortlist_slots": 420,
+     "orders_without_a_shortlist": 0,
+     "precision_strong": 0.159524,
+     "precision_fit": 0.32381
+    },
+    "keyword": {
+     "orders": 42,
+     "orders_with_a_strong_person": 42,
+     "strong_people": 285,
+     "strong_found": 130,
+     "max_strong_people_in_an_order": 15,
+     "recall_at_20_mean": 0.466507,
+     "recall_at_20_pooled": 0.45614,
+     "first_strong_ranked_first": 4,
+     "first_strong_missing": 1,
+     "first_strong_median_rank": 5,
+     "first_strong_worst_rank": 20,
+     "first_strong_mrr": 0.303351,
+     "shortlist_rows": 420,
+     "shortlist_strong": 60,
+     "shortlist_fit": 138,
+     "shortlist_strong_possible": 274,
+     "shortlist_slots": 420,
+     "orders_without_a_shortlist": 0,
+     "precision_strong": 0.142857,
+     "precision_fit": 0.328571
+    },
+    "semantic": {
+     "orders": 42,
+     "orders_with_a_strong_person": 42,
+     "strong_people": 285,
+     "strong_found": 122,
+     "max_strong_people_in_an_order": 15,
+     "recall_at_20_mean": 0.442082,
+     "recall_at_20_pooled": 0.42807,
+     "first_strong_ranked_first": 9,
+     "first_strong_missing": 1,
+     "first_strong_median_rank": 4,
+     "first_strong_worst_rank": 16,
+     "first_strong_mrr": 0.38467,
+     "shortlist_rows": 420,
+     "shortlist_strong": 69,
+     "shortlist_fit": 137,
+     "shortlist_strong_possible": 274,
+     "shortlist_slots": 420,
+     "orders_without_a_shortlist": 0,
+     "precision_strong": 0.164286,
+     "precision_fit": 0.32619
+    }
+   }
+  },
+  "heldout_end_to_end": {
+   "summary": {
+    "orders": 16,
+    "orders_with_a_strong_person": 11,
+    "strong_people": 26,
+    "strong_found": 4,
+    "max_strong_people_in_an_order": 7,
+    "recall_at_20_mean": 0.090909,
+    "recall_at_20_pooled": 0.153846,
+    "first_strong_ranked_first": 1,
+    "first_strong_missing": 10,
+    "first_strong_median_rank": 1,
+    "first_strong_worst_rank": 1,
+    "first_strong_mrr": 0.090909,
+    "shortlist_rows": 10,
+    "shortlist_strong": 4,
+    "shortlist_fit": 7,
+    "shortlist_strong_possible": 26,
+    "shortlist_slots": 160,
+    "orders_without_a_shortlist": 15,
+    "precision_strong": 0.4,
+    "precision_fit": 0.7
+   },
+   "loop": {
+    "ran": 3,
+    "rounds": 9,
+    "retries": 6,
+    "orders_retried": 2,
+    "round_cap": 4,
+    "thin": 2,
+    "not_parsed": 10,
+    "blocked": 3,
+    "seconds": {
+     "n": 3,
+     "mean": 0.438,
+     "p50": 0.466,
+     "p95": 0.527,
+     "max": 0.527,
+     "total": 1.314
+    }
+   },
+   "orders": [
+    {
+     "job_id": "HO-01",
+     "client_ref": "QUE-9101",
+     "title": "Site Reliability Engineer",
+     "style": "reworded",
+     "status": "blocked_no_must_have",
+     "strong_people": 1,
+     "fit_people": 12,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": true,
+     "qualified": 0,
+     "target": 5,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-02",
+     "client_ref": "MER-9202",
+     "title": "Data Engineer",
+     "style": "reworded",
+     "status": "matched",
+     "strong_people": 2,
+     "fit_people": 13,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 0,
+     "target": 6,
+     "seconds": 0.466,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-03",
+     "client_ref": "MER-9203",
+     "title": "Snowflake Developer",
+     "style": "reworded",
+     "status": "matched",
+     "strong_people": 4,
+     "fit_people": 11,
+     "strong_found": 4,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 4,
+     "shortlist_fit": 7,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 13,
+     "target": 5,
+     "seconds": 0.321,
+     "shortlist": [
+      "CAND-0063",
+      "CAND-0001",
+      "CAND-0275",
+      "CAND-0593",
+      "CAND-0285",
+      "CAND-0391",
+      "CAND-0253",
+      "CAND-0330",
+      "CAND-0079",
+      "CAND-0164"
+     ]
+    },
+    {
+     "job_id": "HO-04",
+     "client_ref": "HAL-9304",
+     "title": "QA Lead",
+     "style": "reworded",
+     "status": "blocked_no_must_have",
+     "strong_people": 1,
+     "fit_people": 4,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": true,
+     "qualified": 0,
+     "target": 5,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-05",
+     "client_ref": "TIN-9405",
+     "title": "Salesforce Developer",
+     "style": "reworded",
+     "status": "matched",
+     "strong_people": 7,
+     "fit_people": 27,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 0,
+     "target": 5,
+     "seconds": 0.527,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-06",
+     "client_ref": "BRI-9506",
+     "title": "IT Support Engineer",
+     "style": "reworded",
+     "status": "blocked_no_must_have",
+     "strong_people": 1,
+     "fit_people": 5,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": true,
+     "qualified": 0,
+     "target": 8,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-07",
+     "client_ref": "ROO-9601",
+     "title": "AI Engineer",
+     "style": "prose",
+     "status": "not_parsed",
+     "strong_people": 3,
+     "fit_people": 10,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-08",
+     "client_ref": "HAL-9702",
+     "title": "Product Owner",
+     "style": "prose",
+     "status": "not_parsed",
+     "strong_people": 0,
+     "fit_people": 4,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-09",
+     "client_ref": "PIN-9803",
+     "title": "Veeva Vault Consultant",
+     "style": "prose",
+     "status": "not_parsed",
+     "strong_people": 2,
+     "fit_people": 23,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-10",
+     "client_ref": "VOL-9904",
+     "title": "Cloud DevOps Engineer",
+     "style": "prose",
+     "status": "not_parsed",
+     "strong_people": 0,
+     "fit_people": 4,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-11",
+     "client_ref": "OSP-9111",
+     "title": "Data Platform Engineer",
+     "style": "other_layout",
+     "status": "not_parsed",
+     "strong_people": 1,
+     "fit_people": 13,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-12",
+     "client_ref": "OSP-9112",
+     "title": "Test Lead",
+     "style": "other_layout",
+     "status": "not_parsed",
+     "strong_people": 0,
+     "fit_people": 4,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-13",
+     "client_ref": "COR-9121",
+     "title": "Machine Learning Engineer",
+     "style": "other_layout",
+     "status": "not_parsed",
+     "strong_people": 0,
+     "fit_people": 6,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-14",
+     "client_ref": "COR-9122",
+     "title": "IT Support Engineer",
+     "style": "other_layout",
+     "status": "not_parsed",
+     "strong_people": 0,
+     "fit_people": 2,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-15",
+     "client_ref": "BRI-9131",
+     "title": "Salesforce Consultant",
+     "style": "other_layout",
+     "status": "not_parsed",
+     "strong_people": 2,
+     "fit_people": 10,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    },
+    {
+     "job_id": "HO-16",
+     "client_ref": "BRI-9132",
+     "title": "Technical Product Owner",
+     "style": "other_layout",
+     "status": "not_parsed",
+     "strong_people": 2,
+     "fit_people": 20,
+     "strong_found": 0,
+     "recall_at_20": 0.0,
+     "first_strong_rank": null,
+     "first_fit_rank": null,
+     "shortlist_rows": 0,
+     "shortlist_strong": 0,
+     "shortlist_fit": 0,
+     "rounds": 0,
+     "retries": 0,
+     "thin": null,
+     "qualified": 0,
+     "target": null,
+     "seconds": null,
+     "shortlist": []
+    }
+   ]
+  },
+  "heldout_true_requirements": {
+   "summary": {
+    "orders": 16,
+    "orders_with_a_strong_person": 11,
+    "strong_people": 26,
+    "strong_found": 26,
+    "max_strong_people_in_an_order": 7,
+    "recall_at_20_mean": 1.0,
+    "recall_at_20_pooled": 1.0,
+    "first_strong_ranked_first": 11,
+    "first_strong_missing": 0,
+    "first_strong_median_rank": 1,
+    "first_strong_worst_rank": 1,
+    "first_strong_mrr": 1.0,
+    "shortlist_rows": 149,
+    "shortlist_strong": 26,
+    "shortlist_fit": 91,
+    "shortlist_strong_possible": 26,
+    "shortlist_slots": 160,
+    "orders_without_a_shortlist": 0,
+    "precision_strong": 0.174497,
+    "precision_fit": 0.610738
+   },
+   "loop": {
+    "ran": 16,
+    "rounds": 40,
+    "retries": 24,
+    "orders_retried": 8,
+    "round_cap": 4,
+    "thin": 8,
+    "not_parsed": 0,
+    "blocked": 0,
+    "seconds": {
+     "n": 16,
+     "mean": 0.504062,
+     "p50": 0.359,
+     "p95": 0.843,
+     "max": 0.843,
+     "total": 8.065
+    }
+   },
+   "orders": [
+    {
+     "job_id": "HO-01",
+     "client_ref": "QUE-9101",
+     "title": "Site Reliability Engineer",
+     "style": "reworded",
+     "status": "matched",
+     "strong_people": 1,
+     "fit_people": 12,
+     "strong_found": 1,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 8,
+     "shortlist_strong": 1,
+     "shortlist_fit": 8,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 8,
+     "target": 5,
+     "seconds": 0.358,
+     "shortlist": [
+      "CAND-0188",
+      "CAND-0355",
+      "CAND-0600",
+      "CAND-0276",
+      "CAND-0118",
+      "CAND-0567",
+      "CAND-0249",
+      "CAND-0286"
+     ]
+    },
+    {
+     "job_id": "HO-02",
+     "client_ref": "MER-9202",
+     "title": "Data Engineer",
+     "style": "reworded",
+     "status": "matched",
+     "strong_people": 2,
+     "fit_people": 13,
+     "strong_found": 2,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 2,
+     "shortlist_fit": 9,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 9,
+     "target": 6,
+     "seconds": 0.311,
+     "shortlist": [
+      "CAND-0024",
+      "CAND-0599",
+      "CAND-0007",
+      "CAND-0054",
+      "CAND-0321",
+      "CAND-0428",
+      "CAND-0454",
+      "CAND-0470",
+      "CAND-0028",
+      "CAND-0251"
+     ]
+    },
+    {
+     "job_id": "HO-03",
+     "client_ref": "MER-9203",
+     "title": "Snowflake Developer",
+     "style": "reworded",
+     "status": "matched",
+     "strong_people": 4,
+     "fit_people": 11,
+     "strong_found": 4,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 8,
+     "shortlist_strong": 4,
+     "shortlist_fit": 7,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 7,
+     "target": 5,
+     "seconds": 0.339,
+     "shortlist": [
+      "CAND-0063",
+      "CAND-0001",
+      "CAND-0593",
+      "CAND-0275",
+      "CAND-0253",
+      "CAND-0391",
+      "CAND-0330",
+      "CAND-0247"
+     ]
+    },
+    {
+     "job_id": "HO-04",
+     "client_ref": "HAL-9304",
+     "title": "QA Lead",
+     "style": "reworded",
+     "status": "matched",
+     "strong_people": 1,
+     "fit_people": 4,
+     "strong_found": 1,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 1,
+     "shortlist_fit": 4,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 4,
+     "target": 5,
+     "seconds": 0.666,
+     "shortlist": [
+      "CAND-0185",
+      "CAND-0307",
+      "CAND-0410",
+      "CAND-0116",
+      "CAND-0266",
+      "CAND-0195",
+      "CAND-0494",
+      "CAND-0101",
+      "CAND-0173",
+      "CAND-0380"
+     ]
+    },
+    {
+     "job_id": "HO-05",
+     "client_ref": "TIN-9405",
+     "title": "Salesforce Developer",
+     "style": "reworded",
+     "status": "matched",
+     "strong_people": 7,
+     "fit_people": 27,
+     "strong_found": 7,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 7,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 20,
+     "target": 5,
+     "seconds": 0.297,
+     "shortlist": [
+      "CAND-0341",
+      "CAND-0563",
+      "CAND-0045",
+      "CAND-0076",
+      "CAND-0107",
+      "CAND-0295",
+      "CAND-0004",
+      "CAND-0179",
+      "CAND-0239",
+      "CAND-0300"
+     ]
+    },
+    {
+     "job_id": "HO-06",
+     "client_ref": "BRI-9506",
+     "title": "IT Support Engineer",
+     "style": "reworded",
+     "status": "matched",
+     "strong_people": 1,
+     "fit_people": 5,
+     "strong_found": 1,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 1,
+     "shortlist_fit": 4,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 4,
+     "target": 8,
+     "seconds": 0.556,
+     "shortlist": [
+      "CAND-0006",
+      "CAND-0465",
+      "CAND-0040",
+      "CAND-0226",
+      "CAND-0203",
+      "CAND-0080",
+      "CAND-0146",
+      "CAND-0390",
+      "CAND-0442",
+      "CAND-0279"
+     ]
+    },
+    {
+     "job_id": "HO-07",
+     "client_ref": "ROO-9601",
+     "title": "AI Engineer",
+     "style": "prose",
+     "status": "matched",
+     "strong_people": 3,
+     "fit_people": 10,
+     "strong_found": 3,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 6,
+     "shortlist_strong": 3,
+     "shortlist_fit": 6,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 6,
+     "target": 5,
+     "seconds": 0.344,
+     "shortlist": [
+      "CAND-0100",
+      "CAND-0243",
+      "CAND-0518",
+      "CAND-0175",
+      "CAND-0075",
+      "CAND-0439"
+     ]
+    },
+    {
+     "job_id": "HO-08",
+     "client_ref": "HAL-9702",
+     "title": "Product Owner",
+     "style": "prose",
+     "status": "matched",
+     "strong_people": 0,
+     "fit_people": 4,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 0,
+     "shortlist_fit": 3,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 3,
+     "target": 5,
+     "seconds": 0.843,
+     "shortlist": [
+      "CAND-0083",
+      "CAND-0120",
+      "CAND-0342",
+      "CAND-0127",
+      "CAND-0409",
+      "CAND-0553",
+      "CAND-0177",
+      "CAND-0261",
+      "CAND-0571",
+      "CAND-0271"
+     ]
+    },
+    {
+     "job_id": "HO-09",
+     "client_ref": "PIN-9803",
+     "title": "Veeva Vault Consultant",
+     "style": "prose",
+     "status": "matched",
+     "strong_people": 2,
+     "fit_people": 23,
+     "strong_found": 2,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 2,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 12,
+     "target": 5,
+     "seconds": 0.329,
+     "shortlist": [
+      "CAND-0017",
+      "CAND-0214",
+      "CAND-0119",
+      "CAND-0421",
+      "CAND-0450",
+      "CAND-0469",
+      "CAND-0536",
+      "CAND-0436",
+      "CAND-0498",
+      "CAND-0425"
+     ]
+    },
+    {
+     "job_id": "HO-10",
+     "client_ref": "VOL-9904",
+     "title": "Cloud DevOps Engineer",
+     "style": "prose",
+     "status": "matched",
+     "strong_people": 0,
+     "fit_people": 4,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 0,
+     "shortlist_fit": 2,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 2,
+     "target": 5,
+     "seconds": 0.62,
+     "shortlist": [
+      "CAND-0142",
+      "CAND-0180",
+      "CAND-0577",
+      "CAND-0329",
+      "CAND-0059",
+      "CAND-0167",
+      "CAND-0170",
+      "CAND-0190",
+      "CAND-0128",
+      "CAND-0051"
+     ]
+    },
+    {
+     "job_id": "HO-11",
+     "client_ref": "OSP-9111",
+     "title": "Data Platform Engineer",
+     "style": "other_layout",
+     "status": "matched",
+     "strong_people": 1,
+     "fit_people": 13,
+     "strong_found": 1,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 9,
+     "shortlist_strong": 1,
+     "shortlist_fit": 3,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 3,
+     "target": 5,
+     "seconds": 0.791,
+     "shortlist": [
+      "CAND-0599",
+      "CAND-0321",
+      "CAND-0308",
+      "CAND-0480",
+      "CAND-0576",
+      "CAND-0204",
+      "CAND-0389",
+      "CAND-0376",
+      "CAND-0298"
+     ]
+    },
+    {
+     "job_id": "HO-12",
+     "client_ref": "OSP-9112",
+     "title": "Test Lead",
+     "style": "other_layout",
+     "status": "matched",
+     "strong_people": 0,
+     "fit_people": 4,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 0,
+     "shortlist_fit": 3,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 3,
+     "target": 5,
+     "seconds": 0.649,
+     "shortlist": [
+      "CAND-0101",
+      "CAND-0362",
+      "CAND-0410",
+      "CAND-0528",
+      "CAND-0195",
+      "CAND-0216",
+      "CAND-0283",
+      "CAND-0398",
+      "CAND-0481",
+      "CAND-0508"
+     ]
+    },
+    {
+     "job_id": "HO-13",
+     "client_ref": "COR-9121",
+     "title": "Machine Learning Engineer",
+     "style": "other_layout",
+     "status": "matched",
+     "strong_people": 0,
+     "fit_people": 6,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": 1,
+     "shortlist_rows": 9,
+     "shortlist_strong": 0,
+     "shortlist_fit": 2,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 2,
+     "target": 5,
+     "seconds": 0.727,
+     "shortlist": [
+      "CAND-0223",
+      "CAND-0354",
+      "CAND-0020",
+      "CAND-0394",
+      "CAND-0433",
+      "CAND-0519",
+      "CAND-0546",
+      "CAND-0033",
+      "CAND-0531"
+     ]
+    },
+    {
+     "job_id": "HO-14",
+     "client_ref": "COR-9122",
+     "title": "IT Support Engineer",
+     "style": "other_layout",
+     "status": "matched",
+     "strong_people": 0,
+     "fit_people": 2,
+     "strong_found": 0,
+     "recall_at_20": null,
+     "first_strong_rank": null,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 0,
+     "shortlist_fit": 2,
+     "rounds": 4,
+     "retries": 3,
+     "thin": true,
+     "qualified": 2,
+     "target": 6,
+     "seconds": 0.536,
+     "shortlist": [
+      "CAND-0465",
+      "CAND-0074",
+      "CAND-0006",
+      "CAND-0040",
+      "CAND-0312",
+      "CAND-0203",
+      "CAND-0080",
+      "CAND-0165",
+      "CAND-0552",
+      "CAND-0091"
+     ]
+    },
+    {
+     "job_id": "HO-15",
+     "client_ref": "BRI-9131",
+     "title": "Salesforce Consultant",
+     "style": "other_layout",
+     "status": "matched",
+     "strong_people": 2,
+     "fit_people": 10,
+     "strong_found": 2,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 9,
+     "shortlist_strong": 2,
+     "shortlist_fit": 8,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 8,
+     "target": 5,
+     "seconds": 0.34,
+     "shortlist": [
+      "CAND-0579",
+      "CAND-0239",
+      "CAND-0069",
+      "CAND-0296",
+      "CAND-0395",
+      "CAND-0563",
+      "CAND-0267",
+      "CAND-0048",
+      "CAND-0447"
+     ]
+    },
+    {
+     "job_id": "HO-16",
+     "client_ref": "BRI-9132",
+     "title": "Technical Product Owner",
+     "style": "other_layout",
+     "status": "matched",
+     "strong_people": 2,
+     "fit_people": 20,
+     "strong_found": 2,
+     "recall_at_20": 1.0,
+     "first_strong_rank": 1,
+     "first_fit_rank": 1,
+     "shortlist_rows": 10,
+     "shortlist_strong": 2,
+     "shortlist_fit": 10,
+     "rounds": 1,
+     "retries": 0,
+     "thin": false,
+     "qualified": 14,
+     "target": 5,
+     "seconds": 0.359,
+     "shortlist": [
+      "CAND-0083",
+      "CAND-0409",
+      "CAND-0206",
+      "CAND-0306",
+      "CAND-0160",
+      "CAND-0325",
+      "CAND-0342",
+      "CAND-0570",
+      "CAND-0573",
+      "CAND-0458"
+     ]
+    }
+   ],
+   "search_baselines": {
+    "hybrid": {
+     "orders": 16,
+     "orders_with_a_strong_person": 11,
+     "strong_people": 26,
+     "strong_found": 10,
+     "max_strong_people_in_an_order": 7,
+     "recall_at_20_mean": 0.419913,
+     "recall_at_20_pooled": 0.384615,
+     "first_strong_ranked_first": 0,
+     "first_strong_missing": 3,
+     "first_strong_median_rank": 11.5,
+     "first_strong_worst_rank": 19,
+     "first_strong_mrr": 0.119101,
+     "shortlist_rows": 160,
+     "shortlist_strong": 4,
+     "shortlist_fit": 35,
+     "shortlist_strong_possible": 26,
+     "shortlist_slots": 160,
+     "orders_without_a_shortlist": 0,
+     "precision_strong": 0.025,
+     "precision_fit": 0.21875
+    },
+    "keyword": {
+     "orders": 16,
+     "orders_with_a_strong_person": 11,
+     "strong_people": 26,
+     "strong_found": 13,
+     "max_strong_people_in_an_order": 7,
+     "recall_at_20_mean": 0.569264,
+     "recall_at_20_pooled": 0.5,
+     "first_strong_ranked_first": 0,
+     "first_strong_missing": 1,
+     "first_strong_median_rank": 6.0,
+     "first_strong_worst_rank": 18,
+     "first_strong_mrr": 0.15965,
+     "shortlist_rows": 160,
+     "shortlist_strong": 6,
+     "shortlist_fit": 36,
+     "shortlist_strong_possible": 26,
+     "shortlist_slots": 160,
+     "orders_without_a_shortlist": 0,
+     "precision_strong": 0.0375,
+     "precision_fit": 0.225
+    },
+    "semantic": {
+     "orders": 16,
+     "orders_with_a_strong_person": 11,
+     "strong_people": 26,
+     "strong_found": 6,
+     "max_strong_people_in_an_order": 7,
+     "recall_at_20_mean": 0.175325,
+     "recall_at_20_pooled": 0.230769,
+     "first_strong_ranked_first": 0,
+     "first_strong_missing": 7,
+     "first_strong_median_rank": 11.0,
+     "first_strong_worst_rank": 15,
+     "first_strong_mrr": 0.036142,
+     "shortlist_rows": 160,
+     "shortlist_strong": 2,
+     "shortlist_fit": 29,
+     "shortlist_strong_possible": 26,
+     "shortlist_slots": 160,
+     "orders_without_a_shortlist": 0,
+     "precision_strong": 0.0125,
+     "precision_fit": 0.18125
+    }
+   }
+  }
+ },
+ "queries": {
+  "summary": {
+   "all": {
+    "queries": 32,
+    "chance": 0.099452,
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.55,
+      "family_precision_at_10": 0.5625,
+      "recall_at_20": 0.179925,
+      "capped_recall_at_20": 0.523214,
+      "reciprocal_rank": 0.679204,
+      "nothing_relevant_in_top_10": 6
+     },
+     "keyword": {
+      "precision_at_10": 0.221875,
+      "family_precision_at_10": 0.24375,
+      "recall_at_20": 0.077343,
+      "capped_recall_at_20": 0.214732,
+      "reciprocal_rank": 0.275174,
+      "nothing_relevant_in_top_10": 22
+     },
+     "semantic": {
+      "precision_at_10": 0.59375,
+      "family_precision_at_10": 0.61875,
+      "recall_at_20": 0.202253,
+      "capped_recall_at_20": 0.56942,
+      "reciprocal_rank": 0.727381,
+      "nothing_relevant_in_top_10": 5
+     }
+    },
+    "differences": {
+     "hybrid - keyword": {
+      "difference": 0.328125,
+      "low": 0.19375,
+      "high": 0.471875,
+      "n": 32,
+      "better": 21,
+      "worse": 2
+     },
+     "hybrid - semantic": {
+      "difference": -0.04375,
+      "low": -0.140625,
+      "high": 0.053125,
+      "n": 32,
+      "better": 6,
+      "worse": 7
+     },
+     "semantic - keyword": {
+      "difference": 0.371875,
+      "low": 0.203125,
+      "high": 0.53125,
+      "n": 32,
+      "better": 23,
+      "worse": 4
+     }
+    }
+   },
+   "paraphrase": {
+    "queries": 24,
+    "chance": 0.094298,
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.458333,
+      "family_precision_at_10": 0.466667,
+      "recall_at_20": 0.159704,
+      "capped_recall_at_20": 0.439286,
+      "reciprocal_rank": 0.611334,
+      "nothing_relevant_in_top_10": 5
+     },
+     "keyword": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.120833,
+      "recall_at_20": 0.04268,
+      "capped_recall_at_20": 0.090476,
+      "reciprocal_rank": 0.179398,
+      "nothing_relevant_in_top_10": 19
+     },
+     "semantic": {
+      "precision_at_10": 0.5625,
+      "family_precision_at_10": 0.579167,
+      "recall_at_20": 0.20138,
+      "capped_recall_at_20": 0.54256,
+      "reciprocal_rank": 0.678175,
+      "nothing_relevant_in_top_10": 4
+     }
+    },
+    "differences": {
+     "hybrid - keyword": {
+      "difference": 0.358333,
+      "low": 0.195833,
+      "high": 0.520833,
+      "n": 24,
+      "better": 17,
+      "worse": 1
+     },
+     "hybrid - semantic": {
+      "difference": -0.104167,
+      "low": -0.216667,
+      "high": -0.0125,
+      "n": 24,
+      "better": 3,
+      "worse": 6
+     },
+     "semantic - keyword": {
+      "difference": 0.4625,
+      "low": 0.295833,
+      "high": 0.620833,
+      "n": 24,
+      "better": 19,
+      "worse": 2
+     }
+    }
+   },
+   "vague": {
+    "queries": 8,
+    "chance": 0.114912,
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.825,
+      "family_precision_at_10": 0.85,
+      "recall_at_20": 0.240589,
+      "capped_recall_at_20": 0.775,
+      "reciprocal_rank": 0.882812,
+      "nothing_relevant_in_top_10": 1
+     },
+     "keyword": {
+      "precision_at_10": 0.5875,
+      "family_precision_at_10": 0.6125,
+      "recall_at_20": 0.18133,
+      "capped_recall_at_20": 0.5875,
+      "reciprocal_rank": 0.5625,
+      "nothing_relevant_in_top_10": 3
+     },
+     "semantic": {
+      "precision_at_10": 0.6875,
+      "family_precision_at_10": 0.7375,
+      "recall_at_20": 0.20487,
+      "capped_recall_at_20": 0.65,
+      "reciprocal_rank": 0.875,
+      "nothing_relevant_in_top_10": 1
+     }
+    },
+    "differences": {
+     "hybrid - keyword": {
+      "difference": 0.2375,
+      "low": 0.0,
+      "high": 0.525,
+      "n": 8,
+      "better": 4,
+      "worse": 1
+     },
+     "hybrid - semantic": {
+      "difference": 0.1375,
+      "low": -0.0125,
+      "high": 0.375,
+      "n": 8,
+      "better": 3,
+      "worse": 1
+     },
+     "semantic - keyword": {
+      "difference": 0.1,
+      "low": -0.2875,
+      "high": 0.4875,
+      "n": 8,
+      "better": 4,
+      "worse": 2
+     }
+    }
+   }
+  },
+  "queries": [
+   {
+    "query_id": "HQ-01",
+    "kind": "paraphrase",
+    "query": "someone who keeps our container clusters healthy in production",
+    "role_family": "devops",
+    "relevant_skills": [
+     "Kubernetes"
+    ],
+    "relevant_people": 50,
+    "chance": 0.087719,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.7,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.22,
+      "capped_recall_at_20": 0.55,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0578",
+       "CAND-0142",
+       "CAND-0170",
+       "CAND-0592",
+       "CAND-0129",
+       "CAND-0167",
+       "CAND-0597",
+       "CAND-0213",
+       "CAND-0351",
+       "CAND-0190"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.7,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.22,
+      "capped_recall_at_20": 0.55,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0578",
+       "CAND-0142",
+       "CAND-0170",
+       "CAND-0592",
+       "CAND-0129",
+       "CAND-0167",
+       "CAND-0597",
+       "CAND-0213",
+       "CAND-0351",
+       "CAND-0190"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-02",
+    "kind": "paraphrase",
+    "query": "engineer who provisions cloud infrastructure from version-controlled code",
+    "role_family": "devops",
+    "relevant_skills": [
+     "Terraform"
+    ],
+    "relevant_people": 55,
+    "chance": 0.096491,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.272727,
+      "capped_recall_at_20": 0.75,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0066",
+       "CAND-0355",
+       "CAND-0248",
+       "CAND-0191",
+       "CAND-0258",
+       "CAND-0029",
+       "CAND-0504",
+       "CAND-0030",
+       "CAND-0240",
+       "CAND-0188"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0255",
+       "CAND-0587",
+       "CAND-0193",
+       "CAND-0048",
+       "CAND-0215",
+       "CAND-0267",
+       "CAND-0369",
+       "CAND-0358",
+       "CAND-0466",
+       "CAND-0295"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.8,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.290909,
+      "capped_recall_at_20": 0.8,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0066",
+       "CAND-0030",
+       "CAND-0258",
+       "CAND-0355",
+       "CAND-0188",
+       "CAND-0134",
+       "CAND-0248",
+       "CAND-0191",
+       "CAND-0086",
+       "CAND-0152"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-03",
+    "kind": "paraphrase",
+    "query": "person who automates how software gets built, tested and shipped",
+    "role_family": "devops",
+    "relevant_skills": [
+     "CI/CD"
+    ],
+    "relevant_people": 97,
+    "chance": 0.170175,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.8,
+      "family_precision_at_10": 0.8,
+      "recall_at_20": 0.14433,
+      "capped_recall_at_20": 0.7,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0516",
+       "CAND-0596",
+       "CAND-0019",
+       "CAND-0066",
+       "CAND-0117",
+       "CAND-0524",
+       "CAND-0441",
+       "CAND-0199",
+       "CAND-0424",
+       "CAND-0598"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.8,
+      "family_precision_at_10": 0.8,
+      "recall_at_20": 0.14433,
+      "capped_recall_at_20": 0.7,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0516",
+       "CAND-0596",
+       "CAND-0019",
+       "CAND-0066",
+       "CAND-0117",
+       "CAND-0524",
+       "CAND-0441",
+       "CAND-0199",
+       "CAND-0424",
+       "CAND-0598"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-04",
+    "kind": "paraphrase",
+    "query": "specialist in dashboards and alerting for server health",
+    "role_family": "devops",
+    "relevant_skills": [
+     "Monitoring"
+    ],
+    "relevant_people": 26,
+    "chance": 0.045614,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0301",
+       "CAND-0279",
+       "CAND-0187",
+       "CAND-0346",
+       "CAND-0366",
+       "CAND-0226",
+       "CAND-0260",
+       "CAND-0022",
+       "CAND-0138",
+       "CAND-0407"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0301",
+       "CAND-0279",
+       "CAND-0187",
+       "CAND-0346",
+       "CAND-0366",
+       "CAND-0226",
+       "CAND-0260",
+       "CAND-0022",
+       "CAND-0138",
+       "CAND-0407"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-05",
+    "kind": "paraphrase",
+    "query": "developer who makes chatbots answer from our own company documents",
+    "role_family": "ai_ml",
+    "relevant_skills": [
+     "RAG"
+    ],
+    "relevant_people": 42,
+    "chance": 0.073684,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0273",
+       "CAND-0252",
+       "CAND-0364",
+       "CAND-0333",
+       "CAND-0474",
+       "CAND-0530",
+       "CAND-0429",
+       "CAND-0569",
+       "CAND-0327",
+       "CAND-0400"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0273",
+       "CAND-0474",
+       "CAND-0429",
+       "CAND-0569",
+       "CAND-0252",
+       "CAND-0010",
+       "CAND-0400",
+       "CAND-0447",
+       "CAND-0267",
+       "CAND-0069"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.6,
+      "family_precision_at_10": 0.8,
+      "recall_at_20": 0.261905,
+      "capped_recall_at_20": 0.55,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0035",
+       "CAND-0200",
+       "CAND-0572",
+       "CAND-0519",
+       "CAND-0208",
+       "CAND-0437",
+       "CAND-0408",
+       "CAND-0364",
+       "CAND-0363",
+       "CAND-0482"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-06",
+    "kind": "paraphrase",
+    "query": "someone who trains neural nets for predictive models",
+    "role_family": "ai_ml",
+    "relevant_skills": [
+     "Deep Learning"
+    ],
+    "relevant_people": 43,
+    "chance": 0.075439,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.44186,
+      "capped_recall_at_20": 0.95,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0254",
+       "CAND-0575",
+       "CAND-0393",
+       "CAND-0082",
+       "CAND-0531",
+       "CAND-0020",
+       "CAND-0223",
+       "CAND-0123",
+       "CAND-0431",
+       "CAND-0479"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.395349,
+      "capped_recall_at_20": 0.85,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0254",
+       "CAND-0082",
+       "CAND-0123",
+       "CAND-0575",
+       "CAND-0393",
+       "CAND-0130",
+       "CAND-0157",
+       "CAND-0519",
+       "CAND-0518",
+       "CAND-0043"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.395349,
+      "capped_recall_at_20": 0.85,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0254",
+       "CAND-0460",
+       "CAND-0575",
+       "CAND-0531",
+       "CAND-0020",
+       "CAND-0393",
+       "CAND-0495",
+       "CAND-0302",
+       "CAND-0479",
+       "CAND-0082"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-07",
+    "kind": "paraphrase",
+    "query": "scientist who teaches computers to understand written text",
+    "role_family": "ai_ml",
+    "relevant_skills": [
+     "NLP"
+    ],
+    "relevant_people": 48,
+    "chance": 0.084211,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.333333,
+      "capped_recall_at_20": 0.8,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0254",
+       "CAND-0411",
+       "CAND-0580",
+       "CAND-0572",
+       "CAND-0243",
+       "CAND-0353",
+       "CAND-0100",
+       "CAND-0575",
+       "CAND-0531",
+       "CAND-0123"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.333333,
+      "capped_recall_at_20": 0.8,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0254",
+       "CAND-0411",
+       "CAND-0580",
+       "CAND-0572",
+       "CAND-0243",
+       "CAND-0353",
+       "CAND-0100",
+       "CAND-0575",
+       "CAND-0531",
+       "CAND-0123"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-08",
+    "kind": "paraphrase",
+    "query": "builds the nightly jobs that move and reshape records into the warehouse",
+    "role_family": "data_eng",
+    "relevant_skills": [
+     "ETL"
+    ],
+    "relevant_people": 110,
+    "chance": 0.192982,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.3,
+      "family_precision_at_10": 0.3,
+      "recall_at_20": 0.072727,
+      "capped_recall_at_20": 0.4,
+      "first_relevant_rank": 3,
+      "reciprocal_rank": 0.333333,
+      "top": [
+       "CAND-0534",
+       "CAND-0090",
+       "CAND-0448",
+       "CAND-0131",
+       "CAND-0318",
+       "CAND-0205",
+       "CAND-0458",
+       "CAND-0081",
+       "CAND-0025",
+       "CAND-0007"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.3,
+      "family_precision_at_10": 0.3,
+      "recall_at_20": 0.072727,
+      "capped_recall_at_20": 0.4,
+      "first_relevant_rank": 3,
+      "reciprocal_rank": 0.333333,
+      "top": [
+       "CAND-0534",
+       "CAND-0090",
+       "CAND-0448",
+       "CAND-0131",
+       "CAND-0318",
+       "CAND-0205",
+       "CAND-0458",
+       "CAND-0081",
+       "CAND-0025",
+       "CAND-0007"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-09",
+    "kind": "paraphrase",
+    "query": "expert in processing huge datasets across a cluster of machines",
+    "role_family": "data_eng",
+    "relevant_skills": [
+     "Spark"
+    ],
+    "relevant_people": 48,
+    "chance": 0.084211,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.2,
+      "family_precision_at_10": 0.2,
+      "recall_at_20": 0.041667,
+      "capped_recall_at_20": 0.1,
+      "first_relevant_rank": 7,
+      "reciprocal_rank": 0.142857,
+      "top": [
+       "CAND-0393",
+       "CAND-0319",
+       "CAND-0411",
+       "CAND-0558",
+       "CAND-0572",
+       "CAND-0254",
+       "CAND-0360",
+       "CAND-0485",
+       "CAND-0020",
+       "CAND-0518"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0558",
+       "CAND-0319",
+       "CAND-0411",
+       "CAND-0478",
+       "CAND-0100",
+       "CAND-0572",
+       "CAND-0533",
+       "CAND-0243",
+       "CAND-0223",
+       "CAND-0393"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.7,
+      "family_precision_at_10": 0.7,
+      "recall_at_20": 0.25,
+      "capped_recall_at_20": 0.6,
+      "first_relevant_rank": 2,
+      "reciprocal_rank": 0.5,
+      "top": [
+       "CAND-0459",
+       "CAND-0454",
+       "CAND-0485",
+       "CAND-0054",
+       "CAND-0070",
+       "CAND-0321",
+       "CAND-0575",
+       "CAND-0393",
+       "CAND-0360",
+       "CAND-0324"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-10",
+    "kind": "paraphrase",
+    "query": "someone to schedule and orchestrate dependent batch workflows",
+    "role_family": "data_eng",
+    "relevant_skills": [
+     "Airflow"
+    ],
+    "relevant_people": 71,
+    "chance": 0.124561,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.6,
+      "family_precision_at_10": 0.6,
+      "recall_at_20": 0.183099,
+      "capped_recall_at_20": 0.65,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0028",
+       "CAND-0190",
+       "CAND-0129",
+       "CAND-0321",
+       "CAND-0054",
+       "CAND-0417",
+       "CAND-0097",
+       "CAND-0227",
+       "CAND-0308",
+       "CAND-0598"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.6,
+      "family_precision_at_10": 0.6,
+      "recall_at_20": 0.183099,
+      "capped_recall_at_20": 0.65,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0028",
+       "CAND-0190",
+       "CAND-0129",
+       "CAND-0321",
+       "CAND-0054",
+       "CAND-0417",
+       "CAND-0097",
+       "CAND-0227",
+       "CAND-0308",
+       "CAND-0598"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-11",
+    "kind": "paraphrase",
+    "query": "engineer for real-time event streaming between systems",
+    "role_family": "data_eng",
+    "relevant_skills": [
+     "Kafka"
+    ],
+    "relevant_people": 14,
+    "chance": 0.024561,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.1,
+      "recall_at_20": 0.142857,
+      "capped_recall_at_20": 0.142857,
+      "first_relevant_rank": 4,
+      "reciprocal_rank": 0.25,
+      "top": [
+       "CAND-0354",
+       "CAND-0086",
+       "CAND-0117",
+       "CAND-0468",
+       "CAND-0304",
+       "CAND-0441",
+       "CAND-0439",
+       "CAND-0213",
+       "CAND-0291",
+       "CAND-0600"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.1,
+      "recall_at_20": 0.071429,
+      "capped_recall_at_20": 0.071429,
+      "first_relevant_rank": 18,
+      "reciprocal_rank": 0.055556,
+      "top": [
+       "CAND-0213",
+       "CAND-0202",
+       "CAND-0371",
+       "CAND-0439",
+       "CAND-0272",
+       "CAND-0042",
+       "CAND-0117",
+       "CAND-0387",
+       "CAND-0320",
+       "CAND-0033"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.1,
+      "recall_at_20": 0.071429,
+      "capped_recall_at_20": 0.071429,
+      "first_relevant_rank": 20,
+      "reciprocal_rank": 0.05,
+      "top": [
+       "CAND-0596",
+       "CAND-0441",
+       "CAND-0516",
+       "CAND-0190",
+       "CAND-0292",
+       "CAND-0291",
+       "CAND-0547",
+       "CAND-0597",
+       "CAND-0086",
+       "CAND-0415"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-12",
+    "kind": "paraphrase",
+    "query": "person who designs fact and dimension tables for reporting",
+    "role_family": "data_eng",
+    "relevant_skills": [
+     "Data Modelling"
+    ],
+    "relevant_people": 108,
+    "chance": 0.189474,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.8,
+      "family_precision_at_10": 0.1,
+      "recall_at_20": 0.148148,
+      "capped_recall_at_20": 0.8,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0361",
+       "CAND-0299",
+       "CAND-0011",
+       "CAND-0584",
+       "CAND-0113",
+       "CAND-0039",
+       "CAND-0493",
+       "CAND-0386",
+       "CAND-0218",
+       "CAND-0599"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.8,
+      "family_precision_at_10": 0.1,
+      "recall_at_20": 0.148148,
+      "capped_recall_at_20": 0.8,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0361",
+       "CAND-0299",
+       "CAND-0011",
+       "CAND-0584",
+       "CAND-0113",
+       "CAND-0039",
+       "CAND-0493",
+       "CAND-0386",
+       "CAND-0218",
+       "CAND-0599"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-13",
+    "kind": "paraphrase",
+    "query": "someone who can make slow warehouse queries run much faster",
+    "role_family": "snowflake",
+    "relevant_skills": [
+     "Performance Tuning"
+    ],
+    "relevant_people": 47,
+    "chance": 0.082456,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.1,
+      "recall_at_20": 0.06383,
+      "capped_recall_at_20": 0.15,
+      "first_relevant_rank": 4,
+      "reciprocal_rank": 0.25,
+      "top": [
+       "CAND-0360",
+       "CAND-0576",
+       "CAND-0443",
+       "CAND-0357",
+       "CAND-0282",
+       "CAND-0461",
+       "CAND-0297",
+       "CAND-0389",
+       "CAND-0599",
+       "CAND-0236"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.1,
+      "recall_at_20": 0.06383,
+      "capped_recall_at_20": 0.15,
+      "first_relevant_rank": 4,
+      "reciprocal_rank": 0.25,
+      "top": [
+       "CAND-0360",
+       "CAND-0576",
+       "CAND-0443",
+       "CAND-0357",
+       "CAND-0282",
+       "CAND-0461",
+       "CAND-0297",
+       "CAND-0389",
+       "CAND-0599",
+       "CAND-0236"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-14",
+    "kind": "paraphrase",
+    "query": "tester who writes scripts that click through the web app in a browser",
+    "role_family": "qa_lead",
+    "relevant_skills": [
+     "Selenium"
+    ],
+    "relevant_people": 46,
+    "chance": 0.080702,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.1,
+      "recall_at_20": 0.043478,
+      "capped_recall_at_20": 0.1,
+      "first_relevant_rank": 3,
+      "reciprocal_rank": 0.333333,
+      "top": [
+       "CAND-0169",
+       "CAND-0199",
+       "CAND-0104",
+       "CAND-0095",
+       "CAND-0395",
+       "CAND-0280",
+       "CAND-0180",
+       "CAND-0170",
+       "CAND-0300",
+       "CAND-0520"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0095",
+       "CAND-0395",
+       "CAND-0520",
+       "CAND-0169",
+       "CAND-0280",
+       "CAND-0056",
+       "CAND-0358",
+       "CAND-0139",
+       "CAND-0563",
+       "CAND-0180"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.413043,
+      "capped_recall_at_20": 0.95,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0307",
+       "CAND-0583",
+       "CAND-0060",
+       "CAND-0104",
+       "CAND-0049",
+       "CAND-0481",
+       "CAND-0216",
+       "CAND-0494",
+       "CAND-0116",
+       "CAND-0154"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-15",
+    "kind": "paraphrase",
+    "query": "someone who checks that our service endpoints return the right responses",
+    "role_family": "qa_lead",
+    "relevant_skills": [
+     "API Testing"
+    ],
+    "relevant_people": 48,
+    "chance": 0.084211,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0291",
+       "CAND-0182",
+       "CAND-0346",
+       "CAND-0021",
+       "CAND-0407",
+       "CAND-0263",
+       "CAND-0052",
+       "CAND-0146",
+       "CAND-0301",
+       "CAND-0226"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0263",
+       "CAND-0446",
+       "CAND-0146",
+       "CAND-0021",
+       "CAND-0182",
+       "CAND-0486",
+       "CAND-0052",
+       "CAND-0442",
+       "CAND-0532",
+       "CAND-0022"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.6,
+      "family_precision_at_10": 0.6,
+      "recall_at_20": 0.229167,
+      "capped_recall_at_20": 0.55,
+      "first_relevant_rank": 2,
+      "reciprocal_rank": 0.5,
+      "top": [
+       "CAND-0291",
+       "CAND-0383",
+       "CAND-0301",
+       "CAND-0226",
+       "CAND-0491",
+       "CAND-0477",
+       "CAND-0407",
+       "CAND-0092",
+       "CAND-0153",
+       "CAND-0337"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-16",
+    "kind": "paraphrase",
+    "query": "person to find out how the system behaves under heavy traffic",
+    "role_family": "qa_lead",
+    "relevant_skills": [
+     "Performance Testing"
+    ],
+    "relevant_people": 20,
+    "chance": 0.035088,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.05,
+      "capped_recall_at_20": 0.05,
+      "first_relevant_rank": 20,
+      "reciprocal_rank": 0.05,
+      "top": [
+       "CAND-0561",
+       "CAND-0421",
+       "CAND-0506",
+       "CAND-0288",
+       "CAND-0444",
+       "CAND-0289",
+       "CAND-0303",
+       "CAND-0102",
+       "CAND-0555",
+       "CAND-0041"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0425",
+       "CAND-0537",
+       "CAND-0421",
+       "CAND-0057",
+       "CAND-0506",
+       "CAND-0072",
+       "CAND-0041",
+       "CAND-0522",
+       "CAND-0392",
+       "CAND-0561"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.05,
+      "capped_recall_at_20": 0.05,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0291",
+       "CAND-0488",
+       "CAND-0118",
+       "CAND-0335",
+       "CAND-0599",
+       "CAND-0149",
+       "CAND-0249",
+       "CAND-0286",
+       "CAND-0574",
+       "CAND-0543"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-17",
+    "kind": "paraphrase",
+    "query": "someone who decides what the team builds next and keeps the to-do list in order",
+    "role_family": "product_owner",
+    "relevant_skills": [
+     "Backlog Management"
+    ],
+    "relevant_people": 66,
+    "chance": 0.115789,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.7,
+      "family_precision_at_10": 0.7,
+      "recall_at_20": 0.19697,
+      "capped_recall_at_20": 0.65,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0271",
+       "CAND-0245",
+       "CAND-0458",
+       "CAND-0566",
+       "CAND-0355",
+       "CAND-0422",
+       "CAND-0127",
+       "CAND-0342",
+       "CAND-0083",
+       "CAND-0331"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.1,
+      "recall_at_20": 0.045455,
+      "capped_recall_at_20": 0.15,
+      "first_relevant_rank": 4,
+      "reciprocal_rank": 0.25,
+      "top": [
+       "CAND-0088",
+       "CAND-0510",
+       "CAND-0355",
+       "CAND-0271",
+       "CAND-0253",
+       "CAND-0457",
+       "CAND-0301",
+       "CAND-0220",
+       "CAND-0156",
+       "CAND-0578"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.7,
+      "family_precision_at_10": 0.7,
+      "recall_at_20": 0.227273,
+      "capped_recall_at_20": 0.75,
+      "first_relevant_rank": 2,
+      "reciprocal_rank": 0.5,
+      "top": [
+       "CAND-0240",
+       "CAND-0499",
+       "CAND-0083",
+       "CAND-0337",
+       "CAND-0326",
+       "CAND-0458",
+       "CAND-0495",
+       "CAND-0127",
+       "CAND-0497",
+       "CAND-0318"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-18",
+    "kind": "paraphrase",
+    "query": "good at managing expectations of executives and business sponsors",
+    "role_family": "product_owner",
+    "relevant_skills": [
+     "Stakeholder Management"
+    ],
+    "relevant_people": 46,
+    "chance": 0.080702,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.369565,
+      "capped_recall_at_20": 0.85,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0326",
+       "CAND-0137",
+       "CAND-0556",
+       "CAND-0499",
+       "CAND-0106",
+       "CAND-0497",
+       "CAND-0544",
+       "CAND-0482",
+       "CAND-0573",
+       "CAND-0207"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.369565,
+      "capped_recall_at_20": 0.85,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0326",
+       "CAND-0137",
+       "CAND-0556",
+       "CAND-0499",
+       "CAND-0106",
+       "CAND-0497",
+       "CAND-0544",
+       "CAND-0482",
+       "CAND-0573",
+       "CAND-0207"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-19",
+    "kind": "paraphrase",
+    "query": "technician who fixes staff laptops and printers",
+    "role_family": "service_desk",
+    "relevant_skills": [
+     "Desktop Support"
+    ],
+    "relevant_people": 65,
+    "chance": 0.114035,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.307692,
+      "capped_recall_at_20": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0314",
+       "CAND-0455",
+       "CAND-0006",
+       "CAND-0390",
+       "CAND-0338",
+       "CAND-0021",
+       "CAND-0344",
+       "CAND-0036",
+       "CAND-0277",
+       "CAND-0405"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.307692,
+      "capped_recall_at_20": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0314",
+       "CAND-0455",
+       "CAND-0006",
+       "CAND-0390",
+       "CAND-0338",
+       "CAND-0021",
+       "CAND-0344",
+       "CAND-0036",
+       "CAND-0277",
+       "CAND-0405"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-20",
+    "kind": "paraphrase",
+    "query": "someone who manages employee logins, groups and password resets on the Windows domain",
+    "role_family": "service_desk",
+    "relevant_skills": [
+     "Active Directory"
+    ],
+    "relevant_people": 51,
+    "chance": 0.089474,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.8,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.352941,
+      "capped_recall_at_20": 0.9,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0031",
+       "CAND-0002",
+       "CAND-0026",
+       "CAND-0085",
+       "CAND-0269",
+       "CAND-0149",
+       "CAND-0021",
+       "CAND-0345",
+       "CAND-0446",
+       "CAND-0091"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.8,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.352941,
+      "capped_recall_at_20": 0.9,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0031",
+       "CAND-0002",
+       "CAND-0026",
+       "CAND-0085",
+       "CAND-0269",
+       "CAND-0149",
+       "CAND-0021",
+       "CAND-0345",
+       "CAND-0446",
+       "CAND-0091"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-21",
+    "kind": "paraphrase",
+    "query": "consultant for the life-sciences document system used for quality paperwork",
+    "role_family": "veeva",
+    "relevant_skills": [
+     "Vault QualityDocs"
+    ],
+    "relevant_people": 42,
+    "chance": 0.073684,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.071429,
+      "capped_recall_at_20": 0.15,
+      "first_relevant_rank": 16,
+      "reciprocal_rank": 0.0625,
+      "top": [
+       "CAND-0185",
+       "CAND-0109",
+       "CAND-0266",
+       "CAND-0250",
+       "CAND-0136",
+       "CAND-0153",
+       "CAND-0481",
+       "CAND-0293",
+       "CAND-0423",
+       "CAND-0054"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.5,
+      "family_precision_at_10": 0.8,
+      "recall_at_20": 0.190476,
+      "capped_recall_at_20": 0.4,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0588",
+       "CAND-0102",
+       "CAND-0399",
+       "CAND-0421",
+       "CAND-0555",
+       "CAND-0037",
+       "CAND-0192",
+       "CAND-0185",
+       "CAND-0044",
+       "CAND-0109"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0185",
+       "CAND-0293",
+       "CAND-0136",
+       "CAND-0054",
+       "CAND-0481",
+       "CAND-0153",
+       "CAND-0491",
+       "CAND-0109",
+       "CAND-0424",
+       "CAND-0305"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-22",
+    "kind": "paraphrase",
+    "query": "someone who proves regulated software is fit for use before audits",
+    "role_family": "veeva",
+    "relevant_skills": [
+     "Computer System Validation"
+    ],
+    "relevant_people": 47,
+    "chance": 0.082456,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.021277,
+      "capped_recall_at_20": 0.05,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0035",
+       "CAND-0042",
+       "CAND-0095",
+       "CAND-0101",
+       "CAND-0482",
+       "CAND-0385",
+       "CAND-0025",
+       "CAND-0430",
+       "CAND-0563",
+       "CAND-0115"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.042553,
+      "capped_recall_at_20": 0.1,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0035",
+       "CAND-0095",
+       "CAND-0385",
+       "CAND-0115",
+       "CAND-0183",
+       "CAND-0213",
+       "CAND-0202",
+       "CAND-0338",
+       "CAND-0042",
+       "CAND-0129"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0491",
+       "CAND-0136",
+       "CAND-0523",
+       "CAND-0582",
+       "CAND-0481",
+       "CAND-0147",
+       "CAND-0096",
+       "CAND-0141",
+       "CAND-0008",
+       "CAND-0101"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-23",
+    "kind": "paraphrase",
+    "query": "programmer who writes custom server-side logic for our customer relationship platform",
+    "role_family": "salesforce",
+    "relevant_skills": [
+     "Apex"
+    ],
+    "relevant_people": 57,
+    "chance": 0.1,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.2,
+      "recall_at_20": 0.052632,
+      "capped_recall_at_20": 0.15,
+      "first_relevant_rank": 4,
+      "reciprocal_rank": 0.25,
+      "top": [
+       "CAND-0227",
+       "CAND-0456",
+       "CAND-0126",
+       "CAND-0076",
+       "CAND-0382",
+       "CAND-0485",
+       "CAND-0054",
+       "CAND-0163",
+       "CAND-0024",
+       "CAND-0470"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0163",
+       "CAND-0227",
+       "CAND-0089",
+       "CAND-0292",
+       "CAND-0448",
+       "CAND-0046",
+       "CAND-0454",
+       "CAND-0382",
+       "CAND-0024",
+       "CAND-0015"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.2,
+      "family_precision_at_10": 0.2,
+      "recall_at_20": 0.122807,
+      "capped_recall_at_20": 0.35,
+      "first_relevant_rank": 7,
+      "reciprocal_rank": 0.142857,
+      "top": [
+       "CAND-0502",
+       "CAND-0126",
+       "CAND-0306",
+       "CAND-0003",
+       "CAND-0207",
+       "CAND-0428",
+       "CAND-0069",
+       "CAND-0482",
+       "CAND-0008",
+       "CAND-0497"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-24",
+    "kind": "paraphrase",
+    "query": "front-end developer for reusable screens inside our CRM",
+    "role_family": "salesforce",
+    "relevant_skills": [
+     "Lightning Web Components"
+    ],
+    "relevant_people": 43,
+    "chance": 0.075439,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.302326,
+      "capped_recall_at_20": 0.65,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0069",
+       "CAND-0056",
+       "CAND-0569",
+       "CAND-0464",
+       "CAND-0369",
+       "CAND-0095",
+       "CAND-0521",
+       "CAND-0395",
+       "CAND-0267",
+       "CAND-0358"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.7,
+      "family_precision_at_10": 0.9,
+      "recall_at_20": 0.27907,
+      "capped_recall_at_20": 0.6,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0569",
+       "CAND-0056",
+       "CAND-0267",
+       "CAND-0069",
+       "CAND-0464",
+       "CAND-0521",
+       "CAND-0078",
+       "CAND-0331",
+       "CAND-0369",
+       "CAND-0358"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 0.9,
+      "recall_at_20": 0.325581,
+      "capped_recall_at_20": 0.7,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0095",
+       "CAND-0069",
+       "CAND-0369",
+       "CAND-0464",
+       "CAND-0056",
+       "CAND-0395",
+       "CAND-0168",
+       "CAND-0569",
+       "CAND-0520",
+       "CAND-0521"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-25",
+    "kind": "vague",
+    "query": "need a reliability person for our cloud setup",
+    "role_family": "devops",
+    "relevant_skills": [
+     "CI/CD",
+     "Linux"
+    ],
+    "relevant_people": 63,
+    "chance": 0.110526,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.269841,
+      "capped_recall_at_20": 0.85,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0240",
+       "CAND-0441",
+       "CAND-0030",
+       "CAND-0066",
+       "CAND-0087",
+       "CAND-0191",
+       "CAND-0340",
+       "CAND-0118",
+       "CAND-0188",
+       "CAND-0189"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.301587,
+      "capped_recall_at_20": 0.95,
+      "first_relevant_rank": 2,
+      "reciprocal_rank": 0.5,
+      "top": [
+       "CAND-0413",
+       "CAND-0087",
+       "CAND-0118",
+       "CAND-0516",
+       "CAND-0451",
+       "CAND-0240",
+       "CAND-0543",
+       "CAND-0441",
+       "CAND-0589",
+       "CAND-0189"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.269841,
+      "capped_recall_at_20": 0.85,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0030",
+       "CAND-0029",
+       "CAND-0086",
+       "CAND-0441",
+       "CAND-0240",
+       "CAND-0027",
+       "CAND-0205",
+       "CAND-0258",
+       "CAND-0066",
+       "CAND-0188"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-26",
+    "kind": "vague",
+    "query": "somebody good with AI stuff",
+    "role_family": "ai_ml",
+    "relevant_skills": [
+     "Python",
+     "Machine Learning"
+    ],
+    "relevant_people": 55,
+    "chance": 0.096491,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.327273,
+      "capped_recall_at_20": 0.9,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0363",
+       "CAND-0572",
+       "CAND-0432",
+       "CAND-0519",
+       "CAND-0319",
+       "CAND-0503",
+       "CAND-0171",
+       "CAND-0197",
+       "CAND-0347",
+       "CAND-0035"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.327273,
+      "capped_recall_at_20": 0.9,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0171",
+       "CAND-0503",
+       "CAND-0157",
+       "CAND-0572",
+       "CAND-0363",
+       "CAND-0432",
+       "CAND-0319",
+       "CAND-0184",
+       "CAND-0033",
+       "CAND-0437"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.345455,
+      "capped_recall_at_20": 0.95,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0347",
+       "CAND-0035",
+       "CAND-0200",
+       "CAND-0519",
+       "CAND-0197",
+       "CAND-0123",
+       "CAND-0363",
+       "CAND-0432",
+       "CAND-0572",
+       "CAND-0419"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-27",
+    "kind": "vague",
+    "query": "help us get our data in order",
+    "role_family": "data_eng",
+    "relevant_skills": [
+     "SQL",
+     "ETL"
+    ],
+    "relevant_people": 109,
+    "chance": 0.191228,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 0.9,
+      "recall_at_20": 0.174312,
+      "capped_recall_at_20": 0.95,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0140",
+       "CAND-0133",
+       "CAND-0015",
+       "CAND-0088",
+       "CAND-0334",
+       "CAND-0324",
+       "CAND-0454",
+       "CAND-0011",
+       "CAND-0576",
+       "CAND-0339"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 0.9,
+      "recall_at_20": 0.174312,
+      "capped_recall_at_20": 0.95,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0539",
+       "CAND-0140",
+       "CAND-0454",
+       "CAND-0001",
+       "CAND-0334",
+       "CAND-0133",
+       "CAND-0065",
+       "CAND-0234",
+       "CAND-0089",
+       "CAND-0406"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.7,
+      "family_precision_at_10": 0.8,
+      "recall_at_20": 0.12844,
+      "capped_recall_at_20": 0.7,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0382",
+       "CAND-0576",
+       "CAND-0088",
+       "CAND-0015",
+       "CAND-0392",
+       "CAND-0368",
+       "CAND-0389",
+       "CAND-0574",
+       "CAND-0360",
+       "CAND-0339"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-28",
+    "kind": "vague",
+    "query": "we keep shipping bugs and need someone to own quality",
+    "role_family": "qa_lead",
+    "relevant_skills": [
+     "Test Management",
+     "Test Automation"
+    ],
+    "relevant_people": 62,
+    "chance": 0.108772,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.258065,
+      "capped_recall_at_20": 0.8,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0153",
+       "CAND-0477",
+       "CAND-0173",
+       "CAND-0155",
+       "CAND-0266",
+       "CAND-0481",
+       "CAND-0136",
+       "CAND-0122",
+       "CAND-0060",
+       "CAND-0109"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.9,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.290323,
+      "capped_recall_at_20": 0.9,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0153",
+       "CAND-0173",
+       "CAND-0155",
+       "CAND-0136",
+       "CAND-0481",
+       "CAND-0109",
+       "CAND-0122",
+       "CAND-0316",
+       "CAND-0042",
+       "CAND-0144"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0368",
+       "CAND-0534",
+       "CAND-0078",
+       "CAND-0289",
+       "CAND-0099",
+       "CAND-0189",
+       "CAND-0482",
+       "CAND-0271",
+       "CAND-0342",
+       "CAND-0359"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-29",
+    "kind": "vague",
+    "query": "someone to handle the helpdesk tickets",
+    "role_family": "service_desk",
+    "relevant_skills": [
+     "Desktop Support",
+     "Incident Management"
+    ],
+    "relevant_people": 64,
+    "chance": 0.112281,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.3125,
+      "capped_recall_at_20": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0021",
+       "CAND-0486",
+       "CAND-0291",
+       "CAND-0194",
+       "CAND-0149",
+       "CAND-0379",
+       "CAND-0560",
+       "CAND-0026",
+       "CAND-0442",
+       "CAND-0052"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.3125,
+      "capped_recall_at_20": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0021",
+       "CAND-0486",
+       "CAND-0291",
+       "CAND-0194",
+       "CAND-0149",
+       "CAND-0379",
+       "CAND-0560",
+       "CAND-0026",
+       "CAND-0442",
+       "CAND-0052"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-30",
+    "kind": "vague",
+    "query": "a person to sit between the business and the developers",
+    "role_family": "product_owner",
+    "relevant_skills": [
+     "Backlog Management",
+     "Agile"
+    ],
+    "relevant_people": 63,
+    "chance": 0.110526,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.8,
+      "family_precision_at_10": 0.9,
+      "recall_at_20": 0.206349,
+      "capped_recall_at_20": 0.65,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0132",
+       "CAND-0207",
+       "CAND-0553",
+       "CAND-0093",
+       "CAND-0424",
+       "CAND-0326",
+       "CAND-0492",
+       "CAND-0179",
+       "CAND-0073",
+       "CAND-0008"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": []
+     },
+     "semantic": {
+      "precision_at_10": 0.8,
+      "family_precision_at_10": 0.9,
+      "recall_at_20": 0.206349,
+      "capped_recall_at_20": 0.65,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0132",
+       "CAND-0207",
+       "CAND-0553",
+       "CAND-0093",
+       "CAND-0424",
+       "CAND-0326",
+       "CAND-0492",
+       "CAND-0179",
+       "CAND-0073",
+       "CAND-0008"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-31",
+    "kind": "vague",
+    "query": "our sales team's CRM needs a developer",
+    "role_family": "salesforce",
+    "relevant_skills": [
+     "Salesforce",
+     "Apex"
+    ],
+    "relevant_people": 56,
+    "chance": 0.098246,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.357143,
+      "capped_recall_at_20": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0521",
+       "CAND-0395",
+       "CAND-0464",
+       "CAND-0358",
+       "CAND-0369",
+       "CAND-0569",
+       "CAND-0520",
+       "CAND-0069",
+       "CAND-0296",
+       "CAND-0056"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.357143,
+      "capped_recall_at_20": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0569",
+       "CAND-0056",
+       "CAND-0267",
+       "CAND-0069",
+       "CAND-0521",
+       "CAND-0464",
+       "CAND-0369",
+       "CAND-0358",
+       "CAND-0395",
+       "CAND-0239"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 1.0,
+      "family_precision_at_10": 1.0,
+      "recall_at_20": 0.357143,
+      "capped_recall_at_20": 1.0,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0395",
+       "CAND-0521",
+       "CAND-0331",
+       "CAND-0464",
+       "CAND-0358",
+       "CAND-0369",
+       "CAND-0300",
+       "CAND-0296",
+       "CAND-0520",
+       "CAND-0587"
+      ]
+     }
+    }
+   },
+   {
+    "query_id": "HQ-32",
+    "kind": "vague",
+    "query": "pharma content platform admin",
+    "role_family": "veeva",
+    "relevant_skills": [
+     "Veeva Vault",
+     "Vault Configuration"
+    ],
+    "relevant_people": 52,
+    "chance": 0.091228,
+    "skill_aliases_named": [],
+    "modes": {
+     "hybrid": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.019231,
+      "capped_recall_at_20": 0.05,
+      "first_relevant_rank": 16,
+      "reciprocal_rank": 0.0625,
+      "top": [
+       "CAND-0024",
+       "CAND-0490",
+       "CAND-0227",
+       "CAND-0292",
+       "CAND-0163",
+       "CAND-0015",
+       "CAND-0233",
+       "CAND-0161",
+       "CAND-0089",
+       "CAND-0382"
+      ]
+     },
+     "keyword": {
+      "precision_at_10": 0.0,
+      "family_precision_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "capped_recall_at_20": 0.0,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "top": [
+       "CAND-0024",
+       "CAND-0227",
+       "CAND-0163",
+       "CAND-0292",
+       "CAND-0015",
+       "CAND-0089",
+       "CAND-0233",
+       "CAND-0470",
+       "CAND-0485",
+       "CAND-0161"
+      ]
+     },
+     "semantic": {
+      "precision_at_10": 0.1,
+      "family_precision_at_10": 0.2,
+      "recall_at_20": 0.019231,
+      "capped_recall_at_20": 0.05,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top": [
+       "CAND-0483",
+       "CAND-0368",
+       "CAND-0127",
+       "CAND-0045",
+       "CAND-0095",
+       "CAND-0151",
+       "CAND-0193",
+       "CAND-0206",
+       "CAND-0219",
+       "CAND-0225"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "timings": {
+  "parse_synthetic_seconds": 0.280753,
+  "parsed_synthetic_orders": 42,
+  "parse_heldout_seconds": 0.062545,
+  "embedder_load_seconds": 0.357606,
+  "ingest_seconds": 86.118122,
+  "resumes_added": 600,
+  "resumes_failed": 0,
+  "people": 570
+ },
+ "usage": {
+  "backend": "rules",
+  "model": null,
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "cost_per_order_usd": 0.0,
+  "note": "zero because this is the offline rule backend: no language model is called. The embedding model runs locally on the CPU and is not billed."
+ },
+ "claude": {
+  "status": "unverified",
+  "command": "ANTHROPIC_API_KEY=your-key python -m recruit_ai.evaluation --claude",
+  "reason": "this run was made without --claude, so no job order was sent to a model. It needs CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY in the environment."
+ }
+}

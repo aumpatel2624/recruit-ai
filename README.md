@@ -5,8 +5,39 @@ arrive by email, Excel sheet or vendor-management-system (VMS) export, a parser 
 candidates are retrieved from a resume pool, and a recruiter reviews a ranked shortlist.
 
 **Current state:** the synthetic dataset with its seeded generator, the rule-based job-order parser,
-resume ingestion with de-duplication, ranking and search, and the query-score-retry matching loop
-with a recruiter decision gate. The UI is not built yet.
+resume ingestion with de-duplication, ranking and search, the query-score-retry matching loop with a
+recruiter decision gate, and an evaluation report with a hand-written held-out set. The UI is not
+built yet.
+
+## Evaluation
+
+<!-- evaluation:start -->
+Run of 2026-12-02, offline rule backend, 600 synthetic resumes. The held-out set (16 job orders, 32 search queries) was written by hand and never tuned against; its author had read parts of the code, and all of it is synthetic.
+
+| Job orders | n | Recall@20 | First strong: median rank where found / MRR | No strong in top 20 | Top-10 rows strong | Strong in top 10, of those that could fit | Top-10 rows strong or partial | Loop retries | Matching time (p50) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| synthetic orders (same author as the rules) | 42 | 98.6% | 1 / 1.00 | 0 of 42 | 270/406 (66.5%) | 270/274 (98.5%) | 401/406 (98.8%) | 3 on 1 of 42 | 302 ms |
+| held-out orders, parsed by the pipeline | 16 | 9.1% | 1 / 0.09 | 10 of 11 | 4/10 (40.0%) | 4/26 (15.4%) | 7/10 (70.0%) | 6 on 2 of 3 | 466 ms |
+| held-out orders, requirements typed in by hand | 16 | 100.0% | 1 / 1.00 | 0 of 11 | 26/149 (17.4%) | 26/26 (100.0%) | 91/149 (61.1%) | 24 on 8 of 16 | 359 ms |
+
+Read the recall figures narrowly: the matching checks use the thresholds of the rule that labels who is strong, so they do not test hiring judgement, and the typed-requirements row rests on only 26 strong people.
+
+Parser, synthetic: 42 of 42 orders found, 645/645 (100.0%) of stated values read correctly; held-out: 6 of 16 orders found, 55/242 (22.7%) of stated values read correctly.
+
+Search on the held-out queries, `fastembed` embeddings:
+
+| Mode | Precision@10 | Same role family@10 | Recall@20 | Capped recall@20 | MRR | Nothing relevant in top 10 |
+| --- | --- | --- | --- | --- | --- | --- |
+| hybrid (default) | 0.550 | 0.562 | 0.180 | 0.523 | 0.679 | 6 of 32 |
+| keywords only | 0.222 | 0.244 | 0.077 | 0.215 | 0.275 | 22 of 32 |
+| embeddings only | 0.594 | 0.619 | 0.202 | 0.569 | 0.727 | 5 of 32 |
+
+Precision@10 on the 24 paraphrased queries: hybrid (default) 0.458, keywords only 0.100, embeddings only 0.562. Hybrid minus embeddings only is -0.104 (95% bootstrap interval -0.217 to -0.013).
+
+Offline backend: 0 model calls, 0 tokens, $0.00, because no language model is called. Claude backend: **unverified**, no job order was sent to a model.
+
+Full report, failures included: [docs/evaluation.md](docs/evaluation.md). The same numbers as JSON: `data/evaluation/report.json`.
+<!-- evaluation:end -->
 
 ## Privacy statement
 
@@ -31,6 +62,7 @@ python -m recruit_ai.parser               # parses job orders into data/parsed/
 python -m recruit_ai.ingest --rebuild     # builds the candidate database in data/index/
 python -m recruit_ai.search "devops engineer with kubernetes" --city Hyderabad
 python -m recruit_ai.match run             # shortlists into data/match/rules/
+python -m recruit_ai.evaluation            # rewrites the evaluation report
 pytest
 ```
 
@@ -62,9 +94,11 @@ recruit_ai/ingest/       resume ingestion, de-duplication, database and ranking
 recruit_ai/search/       search over the candidate database
 recruit_ai/match/        matching loop and recruiter decisions
 recruit_ai/llm.py        Claude Agent SDK request and response cache
-recruit_ai/evaluation/   accuracy scripts; these read the answer key
+recruit_ai/evaluation/   evaluation report and accuracy scripts; these read the answer key
 data/parsed/             parser output: orders, queue and trace
 data/match/rules/        one committed matching run: results, trace and summary
+data/evaluation/         the evaluation report as JSON
+data/heldout/            hand-written job orders, their truth and search queries
 data/synthetic/
   resumes/               600 resumes (PDF, DOCX, TXT)             pipeline input
   job_orders/email/      12 forwarded .eml chains, JD attached    pipeline input
@@ -137,9 +171,9 @@ It writes typed records, a priority queue (VMS orders first) and a step-by-step 
 | `source_format` | 42/42 (100.0%) | 42/42 (100.0%) |
 
 **Read these numbers narrowly.** The same project wrote the documents and the rules, and the rules
-and skill aliases were written with the generator's templates and vocabulary in view. There is no
-held-out set. The scores show that the parser covers the formats in this dataset; they say nothing
-about accuracy on real job orders. Specifically:
+and skill aliases were written with the generator's templates and vocabulary in view. The scores show
+that the parser covers the formats in this dataset; they say nothing about accuracy on real job
+orders. For differently worded orders see [Evaluation](#evaluation). Specifically:
 
 - A skill wording missing from `recruit_ai/parser/skills.py` is kept as written, not normalised.
 - Email roles must be numbered lines of the form `1) Title [Ref ABC-1]` with indented details.
@@ -212,7 +246,7 @@ whose true skills include every must-have:
 **Read these numbers narrowly.**
 
 - The same project wrote the generator and the extraction rules, and the rules were written with the
-  templates and layouts in view. There is no held-out set. A perfect extraction score shows coverage
+  templates and layouts in view. There is no held-out resume set. A perfect extraction score shows coverage
   of these layouts and says nothing about real resumes.
 - Duplicates in this set keep an identical employment history, which makes them much easier to find
   than real re-registrations. Identical-file duplicates do not occur in it; only tests cover them.
@@ -220,7 +254,7 @@ whose true skills include every must-have:
   therefore measures extraction accuracy, not whether these are good criteria for hiring. The recall
   gap comes from resumes that omit a field: the label knows the value and the pipeline does not.
 - Keyword search beats the hybrid on this measure, which counts exact skill coverage for queries
-  made of skill names. It does not test paraphrased or vague queries, where embeddings should matter.
+  made of skill names. Paraphrased and vague queries are measured in [Evaluation](#evaluation).
 
 ## Matching loop
 
@@ -274,7 +308,8 @@ calls and no cost.
 
 - The same project wrote the data, the extraction rules, the checks and the labelling rule. The
   checks use the label's thresholds, so these figures mostly measure extraction and retrieval, not
-  whether the shortlist is a good hiring judgement. There is no held-out set.
+  whether the shortlist is a good hiring judgement. Held-out job orders are measured in
+  [Evaluation](#evaluation).
 - The rule backend's score weights and shortlist order were adjusted once after a first comparison
   with the answer key (strong people on the shortlists went from 256 to 270).
 - The retry loop is barely exercised: the generator builds enough strong fits for nearly every
@@ -321,5 +356,4 @@ Match rates are therefore higher than chance and say nothing about a real labour
 
 ## Not built yet
 
-Recruiter UI, OCR for image-only files, and a full evaluation report beyond the three accuracy
-scripts.
+Recruiter UI and OCR for image-only files.
