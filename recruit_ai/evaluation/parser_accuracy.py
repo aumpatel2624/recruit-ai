@@ -18,7 +18,8 @@ SETS = ("must_have", "good_to_have")
 def evaluate(dataset):
     """Compare a fresh parse of `dataset`/job_orders with `dataset`/job_profiles.jsonl.
 
-    A missed order counts as wrong for every field. `stated` restricts a field to
+    A missed order counts as wrong for every field. `missed` names them, and each
+    field's `failures` holds the wanted and the read value. `stated` restricts a field to
     the orders whose true value is not null, so that "absent on both sides" does
     not inflate the score of optional fields.
     """
@@ -28,12 +29,12 @@ def evaluate(dataset):
     truth = read_jsonl(dataset / "job_profiles.jsonl")
     keys = [(t["source_file"], t["client_ref"]) for t in truth]
     fields = {name: {"correct": 0, "total": 0, "stated_correct": 0, "stated_total": 0,
-                     "wrong": []} for name in (*FIELDS, "source_format")}
+                     "wrong": [], "failures": []} for name in (*FIELDS, "source_format")}
     for key, expected in zip(keys, truth):
         order = parsed.get(key)
         for name, score in fields.items():
             want = expected[FIELDS.get(name, name)]
-            right = False
+            right, got = False, None
             if order is not None:
                 got = order.source.format if name == "source_format" else order.value(name)
                 if name in SETS:
@@ -48,11 +49,13 @@ def evaluate(dataset):
                 score["stated_correct"] += right
             if not right:
                 score["wrong"].append(key[1])
+                score["failures"].append({"client_ref": key[1], "want": want, "got": got})
     return {
         "truth": len(truth),
         "parsed": len(orders),
         "matched": sum(k in parsed for k in keys),
         "extra": len(orders) - sum(k in parsed for k in keys),
+        "missed": [k[1] for k in keys if k not in parsed],
         "fields": fields,
     }
 
