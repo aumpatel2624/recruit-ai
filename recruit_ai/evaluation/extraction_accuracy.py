@@ -23,7 +23,7 @@ FIELDS = {
 }
 
 
-def _read(name, value):
+def read_value(name, value):
     """A stored value in the form the answer key is compared in."""
     if name == "open_to_relocate":
         return bool(value)
@@ -42,6 +42,20 @@ def _read(name, value):
     return value
 
 
+def judge(name, record, expected):
+    """(stated, got, right) of one field of one record. A field the resume leaves out is
+    not stated; reporting a value for it is not right."""
+    want, omit = FIELDS[name]
+    got = read_value(name, record["profile"].value(name)) if record else None
+    if omit in expected["resume_omits"]:
+        return False, got, not got
+    if name == "experience_years":
+        right = got is not None and abs(got - want(expected)) <= YEARS_TOLERANCE
+    else:
+        right = record is not None and got == want(expected)
+    return True, got, right
+
+
 def extraction(records, truth):
     """Per field: correct out of the resumes that state it, over all and messy records.
     `invented` counts values reported for fields the resume leaves out."""
@@ -49,16 +63,11 @@ def extraction(records, truth):
               for n in FIELDS}
     for candidate_id, expected in truth.items():
         record = records.get(candidate_id)
-        for name, (want, omit) in FIELDS.items():
-            score = report[name]
-            got = _read(name, record["profile"].value(name)) if record else None
-            if omit in expected["resume_omits"]:
+        for name, score in report.items():
+            stated, got, right = judge(name, record, expected)
+            if not stated:
                 score["invented"] += bool(got)
                 continue
-            if name == "experience_years":
-                right = got is not None and abs(got - want(expected)) <= YEARS_TOLERANCE
-            else:
-                right = record is not None and got == want(expected)
             for prefix in ("", "messy_") if expected["messy"] else ("",):
                 score[prefix + "total"] += 1
                 score[prefix + "correct"] += right

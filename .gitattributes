@@ -4,5 +4,6 @@ data/synthetic/** -text
 data/parsed/** -text
 # Committed matching runs are replayed as written.
 data/match/** -text
+data/evaluation/claude_traces/** -text
 # Hand-written held-out inputs are kept as written.
 data/heldout/** -text

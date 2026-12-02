@@ -171,7 +171,11 @@ Only `synth` and `evaluation` know the answer key.
 | `ranking_metrics.py` | Pure metrics: ranks, percentiles, bootstrap differences |
 | `true_fit_labels.py` | Saved or derived true fit labels |
 | `truth_order_records.py` | Join parsed and true orders; a true order as matcher input |
-| `claude_trial.py` | The optional Claude run on at most three orders |
+| `claude_matching_trial.py` | The optional Claude run on at most three orders |
+| `claude_extraction_trial.py` | The optional Claude extraction of at most twenty resumes, beside the rules |
+| `claude_matching_comparison.py` | Where the two matching backends disagree, against the true labels |
+| `claude_model_calls.py` | Calls, latency and failures read from a Claude run's trace |
+| `rounded_numbers.py` | Cut the floats of committed output to fixed decimals |
 | `offline_model_usage.py` | Usage figures of the offline backend |
 | `report/report_document.py` | The whole Markdown report |
 | `report/report_files.py` | Write JSON, Markdown and the README summary |
@@ -181,5 +185,6 @@ Only `synth` and `evaluation` know the answer key.
 | `report/search_markdown.py` | Search section |
 | `report/parsing_markdown.py` | Parser section |
 | `report/ingestion_markdown.py` | Ingestion section |
-| `report/usage_markdown.py` | Latency, cost and Claude sections |
+| `report/usage_markdown.py` | Latency and cost section of the offline pipeline |
+| `report/claude_markdown.py` | Claude section: extraction and matching beside the rules |
 | `report/markdown_cells.py` | Format values and tables |

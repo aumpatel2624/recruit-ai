@@ -64,7 +64,7 @@ def main(argv=None):
         print(f"model {extractor.model}: {stats['calls']} calls, {stats['cache_hits']} cached, "
               f"{stats['failures']} failed, {stats['fallbacks']} fell back to rules, "
               f"{stats['input_tokens']} input and {stats['output_tokens']} output tokens, "
-              f"{stats['seconds']:.1f}s")
+              f"${stats['cost_usd']:.4f}, {stats['seconds']:.1f}s")
     return 1 if counts["failed"] or (stats and stats["fallbacks"]) else 0
 
 

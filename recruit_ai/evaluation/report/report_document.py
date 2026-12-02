@@ -1,9 +1,10 @@
 """The whole evaluation report as Markdown, built only from the report data."""
 
-from . import ingestion_markdown, matching_markdown, parsing_markdown, search_markdown
+from . import (
+    claude_markdown, ingestion_markdown, matching_markdown, parsing_markdown, search_markdown)
 from .headline_markdown import (
     claude_line, matching_table, paraphrase_line, parser_line, query_table)
-from .usage_markdown import claude, latency_and_cost
+from .usage_markdown import latency_and_cost
 
 LIMITS = """## What these numbers can and cannot say
 
@@ -30,8 +31,8 @@ python -m recruit_ai.evaluation
 It parses both job-order sets and ingests the resumes into a temporary directory, then rewrites
 this file, `data/evaluation/report.json` (the same numbers for programs, with every order and
 query) and the summary in the README. The first run downloads the embedding model. Timings change
-between runs. The held-out set is described in
-[data/heldout/README.md](../data/heldout/README.md)."""
+between runs. A run without `--claude` keeps the Claude section of the last live run. The held-out
+set is described in [data/heldout/README.md](../data/heldout/README.md)."""
 
 
 def render(report):
@@ -55,6 +56,6 @@ def render(report):
         parsing_markdown.section(report),
         ingestion_markdown.section(report),
         latency_and_cost(report),
-        claude(report),
+        claude_markdown.section(report),
         REPRODUCE,
     ]) + "\n"
