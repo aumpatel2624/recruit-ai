@@ -85,7 +85,27 @@ RECRUIT_AI_DENYLIST=/path/to/denylist.txt python -m recruit_ai.synth.safety
 
 When the variable is unset, that part is skipped and the command says so.
 
+## Claude credentials
+
+The default backends need no credential. The Claude backends read one from the environment.
+
+The repository owner runs them locally with an OAuth token:
+
+```sh
+claude setup-token                    # creates the token
+export CLAUDE_CODE_OAUTH_TOKEN=...    # the token it printed
+```
+
+Everyone else should use their own API key, as Anthropic directs developers building products to
+API keys:
+
+```sh
+export ANTHROPIC_API_KEY=...
+```
+
 ## Layout
+
+Every module and its logic is listed in [docs/code-map.md](docs/code-map.md).
 
 ```
 recruit_ai/synth/        generator and safety check
@@ -93,7 +113,9 @@ recruit_ai/parser/       rule-based job-order parser
 recruit_ai/ingest/       resume ingestion, de-duplication, database and ranking
 recruit_ai/search/       search over the candidate database
 recruit_ai/match/        matching loop and recruiter decisions
-recruit_ai/llm.py        Claude Agent SDK request and response cache
+recruit_ai/claude_sdk/   Claude credential, Agent SDK request and answer cache
+recruit_ai/tracing/      the trace each stage writes
+recruit_ai/vocabulary/   skill and city aliases
 recruit_ai/evaluation/   evaluation report and accuracy scripts; these read the answer key
 data/parsed/             parser output: orders, queue and trace
 data/match/rules/        one committed matching run: results, trace and summary
@@ -175,7 +197,7 @@ and skill aliases were written with the generator's templates and vocabulary in 
 that the parser covers the formats in this dataset; they say nothing about accuracy on real job
 orders. For differently worded orders see [Evaluation](#evaluation). Specifically:
 
-- A skill wording missing from `recruit_ai/parser/skills.py` is kept as written, not normalised.
+- A skill wording missing from `recruit_ai/vocabulary/skill_aliases.py` is kept as written, not normalised.
 - Email roles must be numbered lines of the form `1) Title [Ref ABC-1]` with indented details.
 - Joining constraints are recognised from a few sentence patterns. "Up to 90 days acceptable" is
   read as no maximum, because 90 days is the general ceiling.
@@ -199,8 +221,8 @@ orders and saved to a SQLite database. Each step is written to a JSON-lines trac
 reads `resumes/` and `data/parsed/`, never the answer key.
 
 Extraction has two backends. The default uses fixed rules: no model, no network. `--extractor
-claude` uses Claude Sonnet through the Claude Agent SDK with credentials from your environment; use
-your own `ANTHROPIC_API_KEY`, as Anthropic directs developers building products to API keys.
+claude` uses Claude Sonnet through the Claude Agent SDK with credentials from your environment (see
+[Claude credentials](#claude-credentials)).
 Details, search filters, de-duplication rules and the trace schema are in
 [docs/ingest.md](docs/ingest.md).
 
@@ -325,7 +347,7 @@ calls and no cost.
 
 ## Labelling rule
 
-Each of the 42 x 600 pairs is labelled by `recruit_ai/synth/labels.py` from the true profile and the
+Each of the 42 x 600 pairs is labelled by `recruit_ai/synth/fit_labelling.py` from the true profile and the
 true requirements. Each criterion is `pass`, `near` or `fail`:
 
 | Criterion | pass | near | fail |

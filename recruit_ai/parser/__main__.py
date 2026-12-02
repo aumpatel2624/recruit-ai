@@ -4,9 +4,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from .pipeline import parse_directory, write_outputs
-
-DATA = Path(__file__).resolve().parents[2] / "data"
+from ..project_paths import DATA
+from .directory_parsing import parse_directory
+from .parsed_output_files import write_outputs
 
 
 def main(argv=None):

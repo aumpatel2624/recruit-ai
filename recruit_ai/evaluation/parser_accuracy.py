@@ -3,8 +3,9 @@
 import argparse
 from pathlib import Path
 
-from recruit_ai.parser import parse_directory
-from recruit_ai.synth.files import DEFAULT_OUT, read_jsonl
+from ..parser.directory_parsing import parse_directory
+from ..project_paths import SYNTHETIC_DATA
+from ..synth.jsonl_files import read_jsonl
 
 # parser field -> answer-key field
 FIELDS = {name: name for name in (
@@ -74,7 +75,7 @@ def table(report):
 def main():
     parser = argparse.ArgumentParser(prog="python -m recruit_ai.evaluation.parser_accuracy",
                                      description=__doc__)
-    parser.add_argument("dataset", nargs="?", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("dataset", nargs="?", type=Path, default=SYNTHETIC_DATA)
     report = evaluate(parser.parse_args().dataset)
     print(f"orders: {report['truth']} true, {report['parsed']} parsed, "
           f"{report['matched']} matched, {report['extra']} extra\n")

@@ -3,21 +3,22 @@ when the environment already holds a credential."""
 
 import json
 
-from recruit_ai import llm
-from recruit_ai.match.backends import ClaudeMatcher
-from recruit_ai.match.loop import TRACE
-
-from .job_order_matching import aggregate, loop_totals, match_orders
-from .truth_briefs import parsed_key, truth_key
+from ..claude_sdk import credentials
+from ..claude_sdk.credentials import CREDENTIAL_ENV
+from ..match.backends.claude_matcher import ClaudeMatcher
+from ..match.run_files import TRACE
+from .job_order_matching import loop_totals, match_orders
+from .ranking_scores import aggregate
+from .truth_order_records import parsed_key, truth_key
 
 MAX_ORDERS = 3
-VARIABLES = " or ".join(llm.CREDENTIAL_ENV)
+VARIABLES = " or ".join(CREDENTIAL_ENV)
 COMMAND = "ANTHROPIC_API_KEY=your-key python -m recruit_ai.evaluation --claude"
 MEASURED, INCOMPLETE, UNVERIFIED = "measured", "incomplete", "unverified"
 
 
 def require_credential():
-    llm.require_credential("--claude")
+    credentials.require_credential("--claude")
 
 
 def unverified():

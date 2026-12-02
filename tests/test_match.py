@@ -5,20 +5,28 @@ from pathlib import Path
 
 import pytest
 
+from recruit_ai.claude_sdk.credentials import CREDENTIAL_ENV, CredentialError
 from recruit_ai.evaluation.match_accuracy import evaluate
-from recruit_ai.ingest import ORDERS
-from recruit_ai.ingest.embed import HashingEmbedder
-from recruit_ai.ingest.extractors import RuleExtractor
-from recruit_ai.ingest.pipeline import ingest
-from recruit_ai.ingest.records import Profile
-from recruit_ai.ingest.store import Store
-from recruit_ai.llm import CREDENTIAL_ENV
-from recruit_ai.match import decisions, evidence, external, quality
+from recruit_ai.ingest.candidate_database import Store
+from recruit_ai.ingest.candidate_profile import Profile
+from recruit_ai.ingest.extractors.rule_extractor import RuleExtractor
+from recruit_ai.ingest.ingestion_run import ingest
+from recruit_ai.ingest.text_embedding import HashingEmbedder
 from recruit_ai.match.__main__ import main
-from recruit_ai.match.backends import ClaudeMatcher, CredentialError, RuleMatcher
-from recruit_ai.match.brief import load_queue, select
-from recruit_ai.match.loop import BLOCKED, RUN, TRACE, Pool, read_results, run
-from recruit_ai.synth.files import DEFAULT_OUT
+from recruit_ai.match.backends.claude_matcher import ClaudeMatcher
+from recruit_ai.match.backends.rule_matcher import RuleMatcher
+from recruit_ai.match.candidate_pool import Pool
+from recruit_ai.match.external_search_strings import problems
+from recruit_ai.match.matching_run import run
+from recruit_ai.match.order_matching import BLOCKED
+from recruit_ai.match.order_queue import load_queue, select
+from recruit_ai.match.qualification_rule import (
+    CHECKS, MAX_ROUNDS, RETRIEVE, SCORE_THRESHOLD, qualifies, target)
+from recruit_ai.match.recruiter_decisions import FORWARDED, STALE, DecisionError, record, status
+from recruit_ai.match.run_files import RUN, TRACE, read_results
+from recruit_ai.match.shortlist_forwarding import forward
+from recruit_ai.match.skill_evidence import USED, find
+from recruit_ai.project_paths import PARSED_ORDERS, SYNTHETIC_DATA
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENT_KEYS = {"v", "seq", "step", "level", "source_file", "order_id", "message", "data"}
@@ -75,7 +83,7 @@ def small(tmp_path_factory):
     (root / "in").mkdir()
     for stem, fields in PEOPLE.items():
         (root / "in" / f"{stem}.txt").write_text(resume(*fields), encoding="utf-8")
-    ingest([root / "in"], root / "index", RuleExtractor(), HashingEmbedder(), ORDERS)
+    ingest([root / "in"], root / "index", RuleExtractor(), HashingEmbedder(), PARSED_ORDERS)
     store = Store(root / "index")
     yield Pool(store, HashingEmbedder())
     store.close()
@@ -84,17 +92,17 @@ def small(tmp_path_factory):
 @pytest.fixture(scope="module")
 def order():
     """The first order of the queue: a VMS Snowflake role in Bengaluru."""
-    return select(load_queue(ORDERS), ["BRI-7594"])
+    return select(load_queue(PARSED_ORDERS), ["BRI-7594"])
 
 
 @pytest.fixture(scope="module")
 def full(tmp_path_factory):
     """The whole queue against all 600 resumes, rule backend."""
     root = tmp_path_factory.mktemp("full")
-    shutil.copytree(DEFAULT_OUT / "resumes", root / "resumes")
-    ingest([root / "resumes"], root / "index", RuleExtractor(), HashingEmbedder(), ORDERS)
+    shutil.copytree(SYNTHETIC_DATA / "resumes", root / "resumes")
+    ingest([root / "resumes"], root / "index", RuleExtractor(), HashingEmbedder(), PARSED_ORDERS)
     store = Store(root / "index")
-    run(load_queue(ORDERS), Pool(store, HashingEmbedder()), RuleMatcher(), root / "run")
+    run(load_queue(PARSED_ORDERS), Pool(store, HashingEmbedder()), RuleMatcher(), root / "run")
     store.close()
     return root
 
@@ -114,7 +122,7 @@ def test_vms_orders_are_processed_first(full):
 
 def test_shortlists_follow_the_rule(full):
     for result in read_results(full / "run"):
-        assert 1 <= len(result["rounds"]) <= quality.MAX_ROUNDS
+        assert 1 <= len(result["rounds"]) <= MAX_ROUNDS
         assert result["thin"] == (result["qualified"] < result["target"])
         assert (result["external"] is not None) == result["thin"]
         assert result["status"] == "awaiting_recruiter"
@@ -123,16 +131,16 @@ def test_shortlists_follow_the_rule(full):
             assert set(entry["evidence"]) == set(result["brief"]["must_have"])
             assert entry["reasons"]
             if entry["qualifies"]:
-                assert entry["score"] >= quality.SCORE_THRESHOLD
+                assert entry["score"] >= SCORE_THRESHOLD
                 assert "fail" not in entry["checks"].values()
         for earlier in result["rounds"][:-1]:
             assert earlier["retry_reason"] and earlier["qualified"] < result["target"]
         assert result["rounds"][-1]["retry_reason"] is None
-        assert all(r["retrieved"] <= quality.RETRIEVE for r in result["rounds"])
+        assert all(r["retrieved"] <= RETRIEVE for r in result["rounds"])
 
 
 def test_accuracy_on_the_synthetic_set(full):
-    report = evaluate(DEFAULT_OUT, full / "run")
+    report = evaluate(SYNTHETIC_DATA, full / "run")
     assert report["qualified_fit"] >= 0.97 * report["qualified"]
     assert report["strong_scored"] >= 0.9 * report["strong_people"]
 
@@ -152,7 +160,10 @@ def test_trace_replays_the_loop_and_holds_no_contact_details(full):
 
 
 def test_pipeline_never_reads_the_answer_key():
-    paths = [*(ROOT / "recruit_ai" / "match").rglob("*.py"), ROOT / "recruit_ai" / "llm.py"]
+    package = ROOT / "recruit_ai"
+    shared = ("claude_sdk", "tracing", "vocabulary")
+    paths = [p for folder in ("match", *shared) for p in (package / folder).rglob("*.py")]
+    paths += [package / name for name in ("call_timing.py", "typed_field.py", "project_paths.py")]
     for path in paths:
         source = path.read_text(encoding="utf-8")
         for word in ("profiles.jsonl", "ground_truth", "job_profiles"):
@@ -171,13 +182,13 @@ def test_only_candidates_with_every_must_have_are_scored(small, order, tmp_path)
     assert {"candidate_id": "meena-torvi", "missing": ["ETL"]} in gate["data"]["excluded"]
     first, second = result["shortlist"]
     assert first["candidate_id"] == "asha-velwani" and first["qualifies"]
-    assert first["evidence"]["ETL"]["how"] == evidence.USED
+    assert first["evidence"]["ETL"]["how"] == USED
     assert not second["qualifies"] and second["checks"]["budget"] == "fail"
     assert any("budget" in gap for gap in second["gaps"])
     # too few people: the loop retries, then hands the recruiter searches to run
-    assert result["thin"] and len(result["rounds"]) == quality.MAX_ROUNDS
+    assert result["thin"] and len(result["rounds"]) == MAX_ROUNDS
     boolean = result["external"]["linkedin"]["boolean"]
-    assert not external.problems(boolean, result["brief"])
+    assert not problems(boolean, result["brief"])
     assert "Brightquay" not in json.dumps(result["external"])
 
 
@@ -185,7 +196,7 @@ def test_job_titles_are_not_evidence():
     profile = Profile()
     profile.set("headline", "Snowflake Developer", "test")
     chunks = ["summary", "## experience\nSnowflake Developer, Quillora Systems\n- Wrote SQL."]
-    assert list(evidence.find(profile, chunks, ["Snowflake", "SQL"])) == ["SQL"]
+    assert list(find(profile, chunks, ["Snowflake", "SQL"])) == ["SQL"]
 
 
 def test_order_without_must_haves_is_not_scored(small, order, tmp_path):
@@ -197,46 +208,46 @@ def test_order_without_must_haves_is_not_scored(small, order, tmp_path):
 
 def test_quality_rule():
     brief = {"positions": 1}
-    assert quality.target(brief) == 5 and quality.target({"positions": 9}) == 10
-    checks = dict.fromkeys(quality.CHECKS, "pass")
-    assert quality.qualifies(70, checks) and not quality.qualifies(69, checks)
-    assert quality.qualifies(90, checks | {"notice": "near", "budget": "unknown"})
-    assert not quality.qualifies(90, checks | {"notice": "near", "budget": "unknown",
-                                               "location": "near"})
-    assert not quality.qualifies(99, checks | {"budget": "fail"})
-    assert not quality.qualifies(99, checks, ["SQL"])
+    assert target(brief) == 5 and target({"positions": 9}) == 10
+    checks = dict.fromkeys(CHECKS, "pass")
+    assert qualifies(70, checks) and not qualifies(69, checks)
+    assert qualifies(90, checks | {"notice": "near", "budget": "unknown"})
+    assert not qualifies(90, checks | {"notice": "near", "budget": "unknown",
+                                       "location": "near"})
+    assert not qualifies(99, checks | {"budget": "fail"})
+    assert not qualifies(99, checks, ["SQL"])
 
 
 def test_nothing_moves_forward_without_a_decision(small, order, tmp_path, capsys):
     [result], _ = run(order, small, RuleMatcher(), tmp_path)
     where = ["--order", "BRI-7594", "--out", str(tmp_path)]
     assert main(["forward", *where]) == 1 and "REFUSED" in capsys.readouterr().out
-    assert not (tmp_path / decisions.FORWARDED).exists()
-    with pytest.raises(decisions.DecisionError):
-        decisions.record(tmp_path, "BRI-7594", "ravi-morodia", "reject", "R1")  # no reason
-    with pytest.raises(decisions.DecisionError):
-        decisions.record(tmp_path, "BRI-7594", "meena-torvi", "accept", "R1")  # not listed
+    assert not (tmp_path / FORWARDED).exists()
+    with pytest.raises(DecisionError):
+        record(tmp_path, "BRI-7594", "ravi-morodia", "reject", "R1")  # no reason
+    with pytest.raises(DecisionError):
+        record(tmp_path, "BRI-7594", "meena-torvi", "accept", "R1")  # not listed
     assert main(["decide", *where, "--candidate", "ravi-morodia", "--reject", "--by", "R1",
                  "--note", "over budget"]) == 0
     assert main(["forward", *where]) == 1
     assert main(["decide", *where, "--candidate", "asha-velwani", "--accept", "--by", "R1"]) == 0
-    _, accepted = decisions.forward(tmp_path, "BRI-7594")
+    _, accepted = forward(tmp_path, "BRI-7594")
     assert [e["candidate_id"] for e in accepted] == ["asha-velwani"]
     capsys.readouterr()
     assert main(["show", *where]) == 0
     assert "[accept by R1]" in capsys.readouterr().out
     # a later decision replaces an earlier one
-    decisions.record(tmp_path, "BRI-7594", "asha-velwani", "reject", "R2", "position closed")
-    with pytest.raises(decisions.DecisionError):
-        decisions.forward(tmp_path, "BRI-7594")
+    record(tmp_path, "BRI-7594", "asha-velwani", "reject", "R2", "position closed")
+    with pytest.raises(DecisionError):
+        forward(tmp_path, "BRI-7594")
     # and a decision on an entry that has since changed does not count
-    decisions.record(tmp_path, "BRI-7594", "asha-velwani", "accept", "R1")
+    record(tmp_path, "BRI-7594", "asha-velwani", "accept", "R1")
     changed = json.loads(json.dumps(order[0]))
     changed["fields"]["budget_max_lpa"]["value"] += 1
     [again], _ = run([changed], small, RuleMatcher(), tmp_path)
-    assert decisions.status(tmp_path, again)["asha-velwani"][0] == decisions.STALE
-    with pytest.raises(decisions.DecisionError):
-        decisions.forward(tmp_path, "BRI-7594")
+    assert status(tmp_path, again)["asha-velwani"][0] == STALE
+    with pytest.raises(DecisionError):
+        forward(tmp_path, "BRI-7594")
 
 
 class Model:

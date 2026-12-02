@@ -1,13 +1,13 @@
 """Hand-written paraphrased and vague search queries: keyword, hybrid and embedding search."""
 
-from recruit_ai.ingest import skills
-from recruit_ai.search.engine import MODES, search
-from recruit_ai.synth.files import read_jsonl
-
-from .ranking_metrics import (RECALL_AT, SHORTLIST_AT, average, first_rank, hits,
-                              paired_difference, reciprocal)
+from ..ingest.skill_detection import mentioned
+from ..search.hybrid_search import MODES, search
+from ..synth.jsonl_files import read_jsonl
+from .ranking_metrics import (
+    RECALL_AT, SHORTLIST_AT, average, first_rank, hits, paired_difference, reciprocal)
 
 QUERIES = "search_queries.jsonl"
+
 METRICS = ("precision_at_10", "family_precision_at_10", "recall_at_20", "capped_recall_at_20",
            "reciprocal_rank")
 
@@ -78,5 +78,5 @@ def evaluate_queries(heldout, profiles, pool):
         rows.append({**query, "relevant_people": len(relevant),
                      "chance": len(relevant) / everyone,
                      # a query that names a known skill alias is not much of a paraphrase
-                     "skill_aliases_named": skills.mentioned(query["query"]), "modes": modes})
+                     "skill_aliases_named": mentioned(query["query"]), "modes": modes})
     return {"summary": summarise(rows), "queries": rows}

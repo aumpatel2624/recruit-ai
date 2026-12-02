@@ -5,31 +5,15 @@ import json
 import sys
 from pathlib import Path
 
-from ..ingest import INDEX
-from ..ingest.embed import make_embedder
-from ..ingest.pipeline import TRACE_NAME
-from ..ingest.store import DB_NAME, Store
-from ..ingest.trace import FileTrace
-from .engine import MODES, Filters, search, shortlist
-
-
-def _line(position, row):
-    def shown(value, unit=""):
-        return "?" if value is None else f"{value:g}{unit}"
-
-    extra = f"  also {', '.join(row['other_records'])}" if row["other_records"] else ""
-    first = (f"{position:>2}. {row['candidate_id']}  {row['name'] or '(no name)'}  "
-             f"{row['headline'] or ''}{extra}")
-    second = (f"    {shown(row['experience_years'], ' yrs')} | {row['current_city'] or '?'} | "
-              f"notice {shown(row['notice_period_days'], 'd')} | "
-              f"expects {shown(row['expected_ctc_lpa'], ' LPA')}")
-    lines = [first, second, f"    {', '.join(row['skills'] or [])}"]
-    if "verdict" in row:
-        doubts = [f"{k} {v}" for k, v in row["checks"].items() if v != "pass"]
-        missing = f"; missing {', '.join(row['missing_skills'])}" if row["missing_skills"] else ""
-        lines.insert(1, f"    {row['verdict']} {row['score']:.2f}"
-                        f"{' (' + ', '.join(doubts) + ')' if doubts else ''}{missing}")
-    return "\n".join(lines)
+from ..ingest.candidate_database import DB_NAME, Store
+from ..ingest.resume_ingestor import TRACE_NAME
+from ..ingest.text_embedding import make_embedder
+from ..project_paths import CANDIDATE_INDEX
+from ..tracing.trace_file import FileTrace
+from .hybrid_search import MODES, search
+from .order_shortlist import shortlist
+from .result_lines import _line
+from .search_filters import Filters
 
 
 def main(argv=None):
@@ -46,7 +30,7 @@ def main(argv=None):
     parser.add_argument("--include-unknown", action="store_true")
     parser.add_argument("--mode", choices=MODES, default="hybrid")
     parser.add_argument("--limit", type=int, default=10)
-    parser.add_argument("--index", type=Path, default=INDEX)
+    parser.add_argument("--index", type=Path, default=CANDIDATE_INDEX)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     filters = Filters(args.skill, args.min_exp, args.max_exp, args.city, args.relocation,

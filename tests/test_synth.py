@@ -7,10 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from recruit_ai.synth import safety, taxonomy
-from recruit_ai.synth.files import read_jsonl
-from recruit_ai.synth.jobs import notice_limit
-from recruit_ai.synth.labels import label
+from recruit_ai.synth.city_and_notice_vocabulary import NOTICE_DAYS
+from recruit_ai.synth.contact_data_findings import findings, load_denylist
+from recruit_ai.synth.fit_labelling import label
+from recruit_ai.synth.hiring_terms import notice_limit
+from recruit_ai.synth.jsonl_files import read_jsonl
+from recruit_ai.synth.readable_file_text import extract
+from recruit_ai.synth.role_vocabulary import ROLES
+from recruit_ai.synth.safety import DENYLIST_ENV, scan
+from recruit_ai.synth.skill_vocabulary import SKILLS
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMITTED = ROOT / "data" / "synthetic"
@@ -54,7 +59,7 @@ def resume_text(out, profiles):
     texts = {}
     for p in profiles:
         path = out / p["resume"]["file"]
-        texts[p["candidate_id"]] = " ".join(safety.extract(path.name, path.read_bytes()).split())
+        texts[p["candidate_id"]] = " ".join(extract(path.name, path.read_bytes()).split())
     return texts
 
 
@@ -73,8 +78,8 @@ def test_other_seed_differs(out, tmp_path):
 
 
 def test_safety_check_passes(out):
-    source = os.environ.get(safety.DENYLIST_ENV)
-    count, problems = safety.scan(out, safety.load_denylist(source) if source else ())
+    source = os.environ.get(DENYLIST_ENV)
+    count, problems = scan(out, load_denylist(source) if source else ())
     assert count > 600
     assert problems == []
 
@@ -84,7 +89,7 @@ def test_safety_check_passes(out):
     "call +91 12345 67890", "call 1234567890", "worked at Zzyzx   Holdings", "ZZYZX-holdings",
 ])
 def test_safety_check_catches_problems(text):
-    assert safety.findings(text, ["Zzyzx Holdings"])
+    assert findings(text, ["Zzyzx Holdings"])
 
 
 @pytest.mark.parametrize("text", [
@@ -92,7 +97,7 @@ def test_safety_check_catches_problems(text):
     "exported 2026-11-30 14:20:00, 2019 - 2023", "Zzyzxian",
 ])
 def test_safety_check_accepts_safe_text(text):
-    assert safety.findings(text, ["Zzyzx"]) == []
+    assert findings(text, ["Zzyzx"]) == []
 
 
 @pytest.mark.parametrize("pattern, expected", [
@@ -101,11 +106,11 @@ def test_safety_check_accepts_safe_text(text):
 ])
 def test_safety_check_reads_inside_every_file_type(out, pattern, expected):
     path = sorted(out.glob(pattern))[0]
-    assert safety.findings(safety.extract(path.name, path.read_bytes()), [expected])
+    assert findings(extract(path.name, path.read_bytes()), [expected])
 
 
 def test_safety_command_reports_skipped_name_check(out):
-    env = {k: v for k, v in os.environ.items() if k != safety.DENYLIST_ENV}
+    env = {k: v for k, v in os.environ.items() if k != DENYLIST_ENV}
     run = subprocess.run([sys.executable, "-m", "recruit_ai.synth.safety", str(out)],
                          cwd=ROOT, env=env, capture_output=True, text=True)
     assert run.returncode == 0, run.stdout
@@ -118,7 +123,7 @@ def test_safety_command_fails_on_denylisted_term(tmp_path):
     (tmp_path / "deny.txt").write_text("Zzyzx\n")
     run = subprocess.run(
         [sys.executable, "-m", "recruit_ai.synth.safety", str(tmp_path / "data")], cwd=ROOT,
-        env={**os.environ, safety.DENYLIST_ENV: str(tmp_path / "deny.txt")},
+        env={**os.environ, DENYLIST_ENV: str(tmp_path / "deny.txt")},
         capture_output=True, text=True)
     assert run.returncode == 1
     assert "denylisted term" in run.stdout
@@ -127,10 +132,10 @@ def test_safety_command_fails_on_denylisted_term(tmp_path):
 def test_dataset_size_and_mix(out, profiles, jobs):
     assert len(profiles) == 600
     assert len(jobs) == 42
-    assert {p["role_family"] for p in profiles} == set(taxonomy.ROLES)
-    assert {j["role_family"] for j in jobs} == set(taxonomy.ROLES)
+    assert {p["role_family"] for p in profiles} == set(ROLES)
+    assert {j["role_family"] for j in jobs} == set(ROLES)
     assert {p["resume"]["format"] for p in profiles} == {"pdf", "docx", "txt"}
-    assert {p["notice_period_days"] for p in profiles} == set(taxonomy.NOTICE_DAYS)
+    assert {p["notice_period_days"] for p in profiles} == set(NOTICE_DAYS)
     assert {Path(j["source_file"]).suffix for j in jobs} == {".eml", ".xlsx", ".json", ".csv"}
     assert 0 < sum(j["urgent"] for j in jobs) < len(jobs) / 2
     assert any(j["immediate_joiner"] for j in jobs)
@@ -158,7 +163,7 @@ def test_resumes_claim_what_the_profile_holds(profiles, resume_text):
     for p in profiles:
         text, omits = resume_text[p["candidate_id"]], p["resume_omits"]
         for skill in p["skills"]:
-            assert any(alias in text for alias in taxonomy.SKILLS[skill]), (p["candidate_id"], skill)
+            assert any(alias in text for alias in SKILLS[skill]), (p["candidate_id"], skill)
         assert (p["email"] in text) == ("email" not in omits), p["candidate_id"]
         assert (p["phone"] in text) == ("phone" not in omits), p["candidate_id"]
         assert ("Notice period" in text) == ("notice_period" not in omits), p["candidate_id"]
@@ -168,12 +173,12 @@ def test_resumes_claim_what_the_profile_holds(profiles, resume_text):
 def test_job_documents_state_their_requirements(out, jobs):
     for job in jobs:
         path = out / job["source_file"]
-        text = safety.extract(path.name, path.read_bytes())
+        text = extract(path.name, path.read_bytes())
         assert job["client_ref"] in text
         assert job["title"] in text
         assert str(job["budget_max_lpa"]) in text
         for skill in job["must_have"]:
-            assert any(alias in text for alias in taxonomy.SKILLS[skill]), (job["job_id"], skill)
+            assert any(alias in text for alias in SKILLS[skill]), (job["job_id"], skill)
         assert job["effective_notice_limit_days"] == notice_limit(job)
 
 

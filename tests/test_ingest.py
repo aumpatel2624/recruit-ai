@@ -6,24 +6,33 @@ from pathlib import Path
 import pytest
 from docx import Document as Docx
 
+from recruit_ai.claude_sdk.credentials import CREDENTIAL_ENV, CredentialError
 from recruit_ai.evaluation.ingest_accuracy import evaluate
-from recruit_ai.ingest import AS_OF, ORDERS, dedup, pii, rank
 from recruit_ai.ingest.__main__ import main as ingest_main
-from recruit_ai.ingest.embed import HashingEmbedder
-from recruit_ai.ingest.extractors import ClaudeExtractor, CredentialError, Document, RuleExtractor
-from recruit_ai.ingest.extractors.claude import CREDENTIAL_ENV
-from recruit_ai.ingest.pipeline import Ingestor, ingest
-from recruit_ai.ingest.records import Profile
-from recruit_ai.ingest.sections import heading_key
-from recruit_ai.ingest.skills import listed, mentioned
-from recruit_ai.ingest.store import Store
-from recruit_ai.ingest.text import NoText, extract_text
+from recruit_ai.ingest.candidate_database import Store
+from recruit_ai.ingest.candidate_profile import Profile
+from recruit_ai.ingest.candidate_ranking import VERDICT_ORDER, assess, sort_key
+from recruit_ai.ingest.contact_redaction import redact
+from recruit_ai.ingest.duplicate_detection import Keys, compare, names_match
+from recruit_ai.ingest.experience_years import AS_OF
+from recruit_ai.ingest.extractors.claude_extractor import ClaudeExtractor
+from recruit_ai.ingest.extractors.extractor_interface import Document
+from recruit_ai.ingest.extractors.rule_extractor import RuleExtractor
+from recruit_ai.ingest.ingestion_run import ingest
+from recruit_ai.ingest.resume_ingestor import Ingestor
+from recruit_ai.ingest.resume_sections import heading_key
+from recruit_ai.ingest.resume_text import NoText, extract_text
+from recruit_ai.ingest.skill_detection import listed, mentioned
+from recruit_ai.ingest.text_embedding import HashingEmbedder
+from recruit_ai.project_paths import PARSED_ORDERS, SYNTHETIC_DATA
 from recruit_ai.search.__main__ import main as search_main
-from recruit_ai.search.engine import Filters, search, shortlist
-from recruit_ai.synth.files import DEFAULT_OUT, read_jsonl
+from recruit_ai.search.hybrid_search import search
+from recruit_ai.search.order_shortlist import shortlist
+from recruit_ai.search.search_filters import Filters
+from recruit_ai.synth.jsonl_files import read_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
-RESUMES = DEFAULT_OUT / "resumes"
+RESUMES = SYNTHETIC_DATA / "resumes"
 EVENT_KEYS = {"v", "seq", "step", "level", "source_file", "order_id", "message", "data"}
 
 RESUME = """Asha Velwani
@@ -74,7 +83,8 @@ def dataset(tmp_path_factory):
 @pytest.fixture(scope="module")
 def index(dataset, tmp_path_factory):
     out = tmp_path_factory.mktemp("index")
-    counts, people = ingest([dataset / "resumes"], out, RuleExtractor(), HashingEmbedder(), ORDERS)
+    counts, people = ingest(
+        [dataset / "resumes"], out, RuleExtractor(), HashingEmbedder(), PARSED_ORDERS)
     assert counts["added"] == 600 and counts["failed"] == 0
     return out
 
@@ -88,7 +98,7 @@ def store(index):
 
 @pytest.fixture(scope="module")
 def report(index):
-    return evaluate(DEFAULT_OUT, ORDERS, index)
+    return evaluate(SYNTHETIC_DATA, PARSED_ORDERS, index)
 
 
 def write(directory, name, text=RESUME):
@@ -136,7 +146,7 @@ def test_pipeline_never_reads_the_answer_key():
 
 def test_no_contact_details_in_searchable_text(store):
     bodies = dict(store.db.execute("SELECT candidate_id, body FROM keywords").fetchall())
-    for truth in read_jsonl(DEFAULT_OUT / "profiles.jsonl"):
+    for truth in read_jsonl(SYNTHETIC_DATA / "profiles.jsonl"):
         body = bodies[truth["candidate_id"]].casefold()
         assert truth["email"].casefold() not in body
         assert truth["phone"][-5:] not in body
@@ -200,13 +210,13 @@ def test_rule_extraction_of_one_resume():
 
 def test_redaction_removes_contact_and_address():
     document = Document.of("a.txt", RESUME)
-    text = pii.redact(document.sections, "Asha Velwani").casefold()
+    text = redact(document.sections, "Asha Velwani").casefold()
     assert not [word for word in PRIVATE if word in text]
     assert "quillora systems" in text and "notice period" in text
     # fail closed
-    assert pii.redact(document.sections, None) is None
-    assert pii.redact(Document.of("b.txt", "Asha Velwani\nno headings").sections,
-                      "Asha Velwani") is None
+    assert redact(document.sections, None) is None
+    assert redact(Document.of("b.txt", "Asha Velwani\nno headings").sections,
+                  "Asha Velwani") is None
 
 
 ANSWER = {"headline": "Data Engineer", "skills": ["PySpark", "SQL"], "stated_experience_years": 7,
@@ -274,21 +284,21 @@ def test_claude_failure_falls_back_without_logging_the_credential(monkeypatch, t
 
 
 def keys(candidate_id, text="a", name="Asha Velwani", email=None, jobs=(), school=None, skills=()):
-    return dedup.Keys(candidate_id, text, name, email, None, frozenset(jobs), school,
-                      frozenset(skills))
+    return Keys(candidate_id, text, name, email, None, frozenset(jobs), school,
+                frozenset(skills))
 
 
 def test_dedup_signals():
     job = ("quillora", "2022-01")
     base = keys("1", email="a@example.com", jobs=[job])
-    assert dedup.compare(keys("2", text="a", name="Other Person"), base)[0] == ["identical_text"]
-    assert dedup.compare(keys("2", "b", "A. Velwani", "a@example.com"), base)[0] == ["email"]
-    assert dedup.compare(keys("2", "b", "ASHA K. VELWANI", jobs=[job]), base)[0] == [
+    assert compare(keys("2", text="a", name="Other Person"), base)[0] == ["identical_text"]
+    assert compare(keys("2", "b", "A. Velwani", "a@example.com"), base)[0] == ["email"]
+    assert compare(keys("2", "b", "ASHA K. VELWANI", jobs=[job]), base)[0] == [
         "name_and_history"]
     # a shared address under another name, and a namesake with another career, stay apart
-    assert dedup.compare(keys("2", "b", "Ravi Morodia", "a@example.com"), base)[0] == []
-    assert dedup.compare(keys("2", "b", jobs=[("other", "2020-01")]), base)[0] == []
-    assert not dedup.names_match("Asha Velwani", "Usha Velwani")
+    assert compare(keys("2", "b", "Ravi Morodia", "a@example.com"), base)[0] == []
+    assert compare(keys("2", "b", jobs=[("other", "2020-01")]), base)[0] == []
+    assert not names_match("Asha Velwani", "Usha Velwani")
 
 
 def test_incremental_ingestion(tmp_path):
@@ -296,17 +306,17 @@ def test_incremental_ingestion(tmp_path):
     first = write(tmp_path, "R-1.txt")
     again = write(tmp_path, "R-2.txt", RESUME.replace("Asha Velwani", "A. Velwani")
                   .replace("asha.velwani", "a.v").replace("90001", "90002"))
-    ingestor = Ingestor(index, RuleExtractor(), HashingEmbedder(), ORDERS)
+    ingestor = Ingestor(index, RuleExtractor(), HashingEmbedder(), PARSED_ORDERS)
     assert ingestor.add(first)["person_id"] == "R-1"
     assert ingestor.add(first) is None  # unchanged
     assert ingestor.add(write(tmp_path, "bad.pdf", "not a pdf")) is None
     ingestor.close()
-    reopened = Ingestor(index, RuleExtractor(), HashingEmbedder(), ORDERS)
+    reopened = Ingestor(index, RuleExtractor(), HashingEmbedder(), PARSED_ORDERS)
     record = reopened.add(again)
     assert record["person_id"] == "R-1"
     assert record["dedup"][0]["reasons"] == ["name_and_history"]
     assert record["matches"] == sorted(record["matches"], key=lambda m: (
-        *rank.sort_key(m), not m["urgent"], m["order_id"]))
+        *sort_key(m), not m["urgent"], m["order_id"]))
     # a changed file replaces its record
     write(tmp_path, "R-1.txt", RESUME.replace("1 month", "15 days"))
     assert reopened.add(first)["profile"].value("notice_period_days") == 15
@@ -340,12 +350,12 @@ def test_ranking_checks():
     order = {"must_have": ["SQL", "ETL", "dbt"], "good_to_have": [], "min_experience_years": 4,
              "max_experience_years": 8, "city": "Pune", "work_mode": "hybrid",
              "budget_max_lpa": 22, "effective_notice_limit_days": 30}
-    result = rank.assess(profile, order)
+    result = assess(profile, order)
     assert result["checks"] == {"skills": "near", "experience": "pass", "location": "pass",
                                 "notice": "near", "budget": "pass"}
     assert result["verdict"] == "partial" and result["missing_skills"] == ["dbt"]
-    assert rank.assess(profile, order | {"budget_max_lpa": 10})["verdict"] == "poor"
-    unknown = rank.assess(Profile(), order)
+    assert assess(profile, order | {"budget_max_lpa": 10})["verdict"] == "poor"
+    unknown = assess(Profile(), order)
     assert set(unknown["checks"].values()) == {"unknown"} and unknown["verdict"] == "poor"
 
 
@@ -364,7 +374,7 @@ def test_search_filters(store):
 def test_shortlist_puts_strong_matches_first(store):
     order_id = store.db.execute("SELECT order_id FROM matches LIMIT 1").fetchone()[0]
     rows = shortlist(store, order_id, 20)
-    verdicts = [rank.VERDICT_ORDER[r["verdict"]] for r in rows]
+    verdicts = [VERDICT_ORDER[r["verdict"]] for r in rows]
     assert rows and verdicts == sorted(verdicts)
 
 

@@ -67,8 +67,10 @@ A model cannot raise anyone above a failed check: the checks and the qualificati
 ## Claude backend
 
 ```sh
-export CLAUDE_CODE_OAUTH_TOKEN=...   # from `claude setup-token`, for your own use
-# or: export ANTHROPIC_API_KEY=...   # everyone else
+# Repository owner, local runs: the OAuth token made by `claude setup-token`
+export CLAUDE_CODE_OAUTH_TOKEN=...
+# Other users: use your own API key instead
+# export ANTHROPIC_API_KEY=...
 python -m recruit_ai.match run --backend claude --order BRI-7594
 ```
 
@@ -76,8 +78,9 @@ Claude Opus (`claude-opus-5-5`; `--model` or `RECRUIT_AI_MATCH_MODEL` changes it
 Agent SDK, structured output, no tools, medium effort. Without `--order` or `--limit` it matches
 only the first 3 orders of the queue. Credentials are handled as for ingestion
 ([ingest.md](ingest.md)): read from the environment only, never stored or logged, no login offered,
-and a login saved on the machine is not used. Anthropic directs developers building products to API
-keys; the OAuth token route is for the repository owner's own runs.
+and a login saved on the machine is not used. The repository owner runs this backend locally with
+`CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`); other users should use
+`ANTHROPIC_API_KEY`, as Anthropic directs developers building products to API keys.
 
 **What is sent:** the role (title, positions, skills, experience band, city, work mode, budget,
 notice limit) without the client's name or reference. Per candidate, under a temporary label such as
