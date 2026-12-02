@@ -1,0 +1,48 @@
+{
+  "portal": "Vendor desk export",
+  "buyer": "Osprey Ledger Bank",
+  "openRequisitions": [
+    {
+      "reqNo": "OSP-9111",
+      "jobName": "Data Platform Engineer",
+      "headcount": 2,
+      "mandatory": [
+        "SQL",
+        "ETL",
+        "Python",
+        "Databricks"
+      ],
+      "preferred": [
+        "Azure",
+        "Airflow"
+      ],
+      "yearsFrom": 5,
+      "yearsTo": 9,
+      "site": "Pune",
+      "workplace": "hybrid",
+      "annualCapLakh": 27,
+      "startWithinDays": 60,
+      "rush": true
+    },
+    {
+      "reqNo": "OSP-9112",
+      "jobName": "Test Lead",
+      "headcount": 1,
+      "mandatory": [
+        "Test Management",
+        "Test Automation",
+        "API Testing"
+      ],
+      "preferred": [
+        "Agile"
+      ],
+      "yearsFrom": 7,
+      "yearsTo": 11,
+      "site": "Noida",
+      "workplace": "onsite",
+      "annualCapLakh": 22,
+      "startWithinDays": 45,
+      "rush": false
+    }
+  ]
+}
