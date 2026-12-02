@@ -5,8 +5,8 @@ arrive by email, Excel sheet or vendor-management-system (VMS) export, a parser 
 candidates are retrieved from a resume pool, and a recruiter reviews a ranked shortlist.
 
 **Current state:** the synthetic dataset with its seeded generator, the rule-based job-order parser,
-and resume ingestion with de-duplication, ranking and search. The agent loop and the UI are not
-built yet.
+resume ingestion with de-duplication, ranking and search, and the query-score-retry matching loop
+with a recruiter decision gate. The UI is not built yet.
 
 ## Privacy statement
 
@@ -30,6 +30,7 @@ python -m recruit_ai.synth.safety         # contact-detail and name check
 python -m recruit_ai.parser               # parses job orders into data/parsed/
 python -m recruit_ai.ingest --rebuild     # builds the candidate database in data/index/
 python -m recruit_ai.search "devops engineer with kubernetes" --city Hyderabad
+python -m recruit_ai.match run             # shortlists into data/match/rules/
 pytest
 ```
 
@@ -59,8 +60,11 @@ recruit_ai/synth/        generator and safety check
 recruit_ai/parser/       rule-based job-order parser
 recruit_ai/ingest/       resume ingestion, de-duplication, database and ranking
 recruit_ai/search/       search over the candidate database
+recruit_ai/match/        matching loop and recruiter decisions
+recruit_ai/llm.py        Claude Agent SDK request and response cache
 recruit_ai/evaluation/   accuracy scripts; these read the answer key
 data/parsed/             parser output: orders, queue and trace
+data/match/rules/        one committed matching run: results, trace and summary
 data/synthetic/
   resumes/               600 resumes (PDF, DOCX, TXT)             pipeline input
   job_orders/email/      12 forwarded .eml chains, JD attached    pipeline input
@@ -218,6 +222,72 @@ whose true skills include every must-have:
 - Keyword search beats the hybrid on this measure, which counts exact skill coverage for queries
   made of skill names. It does not test paraphrased or vague queries, where embeddings should matter.
 
+## Matching loop
+
+```sh
+python -m recruit_ai.match run                         # whole queue, VMS orders first
+python -m recruit_ai.match show --order BRI-7594
+python -m recruit_ai.match decide --order BRI-7594 --candidate CAND-0115 --accept --by "your name"
+python -m recruit_ai.match forward --order BRI-7594    # accepted candidates only
+python -m recruit_ai.evaluation.match_accuracy         # compares with the answer key
+```
+
+For each job order the loop writes queries and filters, retrieves up to 50 people, scores only those
+with evidence for every must-have skill, and judges the result: the target is 5 to 10 qualified
+people (two per position). Below target it rewrites the search, for at most 4 rounds, then gives the
+recruiter Naukri and LinkedIn search strings to run by hand. Nothing is scraped, and nobody leaves a
+shortlist without a recorded accept. The rule, backends, trace and run files are in
+[docs/match.md](docs/match.md).
+
+The default backend uses fixed rules: no model, no network. `--backend claude` has Claude Opus write
+the queries, score the candidates and write the external searches, through the Claude Agent SDK, with
+no name, phone, email or address in any prompt.
+
+**The Claude backend is unverified against the real model.** The development environment had neither
+`CLAUDE_CODE_OAUTH_TOKEN` nor `ANTHROPIC_API_KEY` set, so no job order was run live. Its tests replace
+the model call. The real SDK and its bundled CLI were also run against a local stand-in for the API
+(2 job orders, 10 requests with canned answers): requests named `claude-opus-5-5`, structured answers
+were read back, and no request held the name, email or phone digits of any of the 38 candidates
+scored, their record ids or the client's name. Nothing is known about its matching quality, real cost
+or speed.
+
+### Measured on the synthetic set
+
+Rule backend, 42 orders, 600 resumes, `BAAI/bge-small-en-v1.5` embeddings; this is the run committed
+in `data/match/rules/`. It took 12 s on six CPU cores after the database was built, with no model
+calls and no cost.
+
+| | |
+|---|---|
+| orders that met their target in round 1 | 41 of 42 |
+| thin after 4 rounds | 1 (7 of 10 qualified) |
+| rounds run | 45 |
+| candidates scored / qualified | 589 / 573 |
+| shortlist rows truly strong or partial fits | 401 of 406 (98.8%) |
+| shortlist rows truly strong | 270 of 406 (66.5%) |
+| qualified rows truly strong or partial fits | 401 of 401 (100%) |
+| truly strong people on the shortlists, of those that could fit | 270 of 274 (98.5%) |
+| truly strong people scored at all | 281 of 285 (98.6%) |
+| truly strong or partial people scored at all | 573 of 817 (70.1%) |
+
+**Read these numbers narrowly.**
+
+- The same project wrote the data, the extraction rules, the checks and the labelling rule. The
+  checks use the label's thresholds, so these figures mostly measure extraction and retrieval, not
+  whether the shortlist is a good hiring judgement. There is no held-out set.
+- The rule backend's score weights and shortlist order were adjusted once after a first comparison
+  with the answer key (strong people on the shortlists went from 256 to 270).
+- The retry loop is barely exercised: the generator builds enough strong fits for nearly every
+  order, so 41 stop after one search.
+- This is not better than the ranking saved at ingestion, which put 272 of 274 strong people in its
+  top 10. The loop adds evidence, reasons, retries and the decision record.
+- Only 70% of fitting people are ever scored. Of the 244 never scored, 237 are partial fits that
+  lack a must-have skill: the evidence gate leaves them out by design.
+- Evidence is a skill name found in the resume. The rules cannot tell "used Kubernetes" from "no
+  Kubernetes experience".
+- 573 of 589 scored candidates qualify, so under the rule backend the evidence gate and the filters
+  do most of the selecting, and the score mainly orders.
+
 ## Labelling rule
 
 Each of the 42 x 600 pairs is labelled by `recruit_ai/synth/labels.py` from the true profile and the
@@ -251,5 +321,5 @@ Match rates are therefore higher than chance and say nothing about a real labour
 
 ## Not built yet
 
-Agent loop (query, score, retry), recruiter UI, OCR for image-only files, and a full evaluation
-report beyond the two accuracy scripts.
+Recruiter UI, OCR for image-only files, and a full evaluation report beyond the three accuracy
+scripts.
