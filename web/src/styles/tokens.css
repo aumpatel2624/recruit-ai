@@ -1,0 +1,31 @@
+/* One tinted frame (a blue-grey, for an observability tool) around a white sheet.
+   Colour belongs to data and status; the chrome stays grey. */
+:root {
+  --ground: #eef4f5;
+  --surface: #ffffff;
+  --raised: #f4f7f8;
+  --active: #dfeaec;
+  --border: #e3e9eb;
+  --rule: #eef1f2;
+  --control: #c6cfd2;
+  --text: #131416;
+  --muted: #55595c;
+  --accent: #1b6c80;
+  --accent-pale: #cfe3e8;
+  --primary: #1d1f20;
+  --positive: #1e7b4f;
+  --negative: #c4242a;
+  --pill-positive-bg: #dcfae5; --pill-positive-ink: #04250e;
+  --pill-negative-bg: #ffedea; --pill-negative-ink: #831c1e;
+  --pill-warning-bg: #fff4d6; --pill-warning-ink: #7a3408;
+  --pill-neutral-bg: #ebedee; --pill-neutral-ink: #353736;
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-sheet: 16px;
+  --sheet-inset: 8px;
+  --sidebar-width: 228px;
+  --gap: 24px;
+  --control-height: 32px;
+  --font: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}

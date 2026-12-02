@@ -1,0 +1,19 @@
+.versus { display: grid; }
+.versus li { display: grid; gap: 6px; padding: 14px 0; }
+.versus li + li { border-top: 1px solid var(--rule); }
+.versus li:first-child { padding-top: 0; }
+.versus-row { display: grid; grid-template-columns: minmax(0, 20em) minmax(0, 1fr); gap: 4px 20px; align-items: center; }
+.versus-row .share-text { min-width: 15em; }
+.figure-table th:first-child { min-width: 11em; padding-left: 6px; }
+.figure-table td:last-child { padding-right: 6px; }
+.figure-table .weak-row > * { background: #fff1ef; }
+.figure-table .share { justify-content: flex-end; }
+.problem-list li { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0; }
+.problem-list li + li { border-top: 1px solid var(--rule); }
+.problem-list .mono { min-width: 12em; }
+.prose-list { display: grid; gap: 6px; padding-left: 18px; list-style: disc; max-width: 90ch; }
+@media (max-width: 640px) {
+  .versus-row { grid-template-columns: minmax(0, 1fr); }
+  .versus-row .share-text { min-width: 0; white-space: normal; max-width: 60%; }
+  .figure-table th:first-child { position: sticky; left: 0; background: var(--surface); min-width: 9em; max-width: 11em; }
+}

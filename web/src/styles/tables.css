@@ -1,0 +1,23 @@
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table caption { text-align: left; padding: 0 0 6px; font-weight: 500; }
+.table th, .table td { padding: 10px 12px 10px 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--rule); }
+.table th:last-child, .table td:last-child { padding-right: 0; }
+.table thead th { color: var(--muted); font-weight: 400; font-size: 13px; border-bottom-color: var(--border); }
+.table tbody th { font-weight: 500; }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table .num { text-align: right; }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+.row-title { display: block; color: var(--text); font-weight: 500; text-decoration: none; }
+a.row-title:hover { color: var(--accent); text-decoration: underline; }
+.row-sub { display: block; color: var(--muted); font-size: 13px; line-height: 18px; }
+
+/* Lists of objects become two-column cards on a phone; every field stays. */
+@media (max-width: 760px) {
+  .stacked, .stacked tbody { display: block; }
+  .stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stacked tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .stacked td { padding: 0; border: 0; text-align: left; }
+  .table.stacked .num { text-align: left; }
+  .stacked td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; }
+  .stacked .cell-identity { grid-column: 1 / -1; order: -1; }
+}
