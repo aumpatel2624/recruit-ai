@@ -1,0 +1,124 @@
+# recruit-ai
+
+An AI recruitment pipeline for a fictional staffing firm, built as a portfolio project: job orders
+arrive by email, Excel sheet or vendor-management-system (VMS) export, a parser structures them,
+candidates are retrieved from a resume pool, and a recruiter reviews a ranked shortlist.
+
+**Current state:** the synthetic dataset and its seeded generator. The pipeline itself is not built yet.
+
+## Privacy statement
+
+All data in this repository is synthetic. It is produced by a deterministic script from hand-written
+vocabulary lists, with no model calls and no network access. No real resume, job order or email was
+read, copied or paraphrased. Candidates, employers, universities, client companies and the staffing
+firm are invented; any resemblance to a real person or organisation is coincidental. Email addresses
+use only the reserved `example.com` / `example.org` domains. Phone numbers use the `00000 xxxxx`
+range, which cannot be a real Indian mobile number. City names and technology product names
+(Snowflake, Salesforce, Veeva Vault and so on) are real and used only as ordinary labels.
+
+## Regenerate
+
+Python 3.12.
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m recruit_ai.synth --seed 42      # rebuilds data/synthetic/
+python -m recruit_ai.synth.safety         # contact-detail and name check
+pytest
+```
+
+`--out DIR` writes elsewhere. A rebuild deletes and recreates `resumes/` and `job_orders/` in the
+output directory. The same seed with the pinned library versions gives byte-identical files; a
+different zlib build may compress PDF, DOCX and XLSX files differently.
+
+### Safety check
+
+The check fails on any email or URL outside the reserved example domains, and on any number of ten or
+more digits outside the fake phone range. It reads text inside PDF, DOCX, XLSX and email
+attachments, and fails on file types it cannot read.
+
+It can also reject specific names. List them one per line in a file **kept outside the repository**
+and point to it:
+
+```sh
+RECRUIT_AI_DENYLIST=/path/to/denylist.txt python -m recruit_ai.synth.safety
+```
+
+When the variable is unset, that part is skipped and the command says so.
+
+## Layout
+
+```
+recruit_ai/synth/        generator and safety check
+data/synthetic/
+  resumes/               600 resumes (PDF, DOCX, TXT)             pipeline input
+  job_orders/email/      12 forwarded .eml chains, JD attached    pipeline input
+  job_orders/excel/      5 workbooks (trackers and forms)         pipeline input
+  job_orders/vms/        4 VMS exports (JSON and CSV)             pipeline input
+  profiles.jsonl         true profile of each candidate           evaluation only
+  job_profiles.jsonl     true requirements of each job order      evaluation only
+  ground_truth.jsonl     fit label for every job/candidate pair   evaluation only
+```
+
+A pipeline must read only `resumes/` and `job_orders/`. The three JSONL files are the answer key.
+
+### Resumes
+
+Nine role families: AI/ML engineer, data engineer, DevOps, QA lead, Product Owner, Service Desk,
+Veeva Vault, Snowflake and Salesforce. Layouts: `classic`, `skills_first`, `compact`, `sidebar`
+(two columns) and `scan`. Skills are worded with aliases and abbreviations ("Kubernetes" / "K8s").
+Cities, notice periods (0 to 90 days) and current and expected pay in LPA (lakh rupees per annum)
+vary. Dates are relative to 30 November 2026.
+
+75 of the 600 records (12.5%) are deliberately messy, tagged in `profiles.jsonl` under `messy`:
+
+| Tag | Count | What it means |
+| --- | --- | --- |
+| `near_duplicate` | 30 | Same `person_id` as `duplicate_of`; name form, notice, expected pay, skills or contact differ |
+| `missing_fields` | 18 | The resume leaves out the fields listed in `resume_omits`; the profile still holds them |
+| `scan_layout` | 15 | Looks like an OCR'd scan: skewed, speckled, spaced headings, character errors in prose. It keeps a text layer; there are no image-only files |
+| `odd_history` | 12 | `history_issue`: overlapping roles, a long gap, or a stated total that disagrees with the profile |
+
+### Job orders
+
+42 job orders (one per role) in 21 source files. Match them to files with `source_file` and
+`client_ref`. Emails run client to account manager to recruiter, carry internal instruction lines,
+signatures and a disclaimer, and some list several roles with a budget for each. Orders mix urgent
+and normal priority, immediate-joiner, close-within-N-days and maximum-notice constraints.
+
+## Labelling rule
+
+Each of the 42 x 600 pairs is labelled by `recruit_ai/synth/labels.py` from the true profile and the
+true requirements. Each criterion is `pass`, `near` or `fail`:
+
+| Criterion | pass | near | fail |
+| --- | --- | --- | --- |
+| skills | has every must-have | lacks exactly one and has at least two | otherwise |
+| experience | inside the band | within 1.5 years outside it | further out |
+| location | remote order, or lives in the job city, or lists it as preferred | open to relocation | otherwise |
+| notice | at most the limit | at most limit + 30 days | longer |
+| budget | expected pay at most the budget | at most budget x 1.15 | higher |
+
+The **notice limit** is the smallest of: 90 days; 15 days for an immediate joiner; N for "close
+within N days"; the stated maximum notice.
+
+- **strong**: every criterion passes.
+- **partial**: no criterion fails and at most two are `near`.
+- **poor**: everything else.
+
+Good-to-have skills, urgency and number of positions do not affect the label. Role title does not
+either: anyone who meets the criteria counts. Each record in `ground_truth.jsonl` includes the
+per-criterion results.
+
+Labels reflect the truth, not what a resume says. Where a resume omits or misstates a field, a
+pipeline cannot recover it, so an evaluation may want to report messy candidates separately.
+
+To give every order enough matches, the generator builds five candidates per order to be strong fits
+and three to miss one criterion narrowly. The rest of the pool is drawn independently of the orders.
+Match rates are therefore higher than chance and say nothing about a real labour market.
+
+## Not built yet
+
+Follow-ups, outside the scope of the dataset: job-order parser, retrieval and matching, agent loop,
+recruiter UI, evaluation harness.
