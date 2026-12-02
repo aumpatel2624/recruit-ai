@@ -4,14 +4,15 @@ import argparse
 import collections
 from pathlib import Path
 
-from .files import DEFAULT_OUT, read_jsonl
-from .generate import generate
+from ..project_paths import SYNTHETIC_DATA
+from .dataset_generation import generate
+from .jsonl_files import read_jsonl
 
 
 def main():
     parser = argparse.ArgumentParser(prog="python -m recruit_ai.synth", description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--out", type=Path, default=SYNTHETIC_DATA)
     args = parser.parse_args()
     profiles, jobs = generate(args.seed, args.out)
     counts = collections.Counter(r["label"] for r in read_jsonl(args.out / "ground_truth.jsonl"))

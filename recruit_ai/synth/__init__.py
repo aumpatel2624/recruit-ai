@@ -1,1 +1,1 @@
-"""Seeded generator for the synthetic recruitment dataset."""
+"""Synthetic dataset generator and its safety check."""

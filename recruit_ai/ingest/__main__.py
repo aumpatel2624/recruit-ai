@@ -6,18 +6,21 @@ import sys
 import time
 from pathlib import Path
 
-from . import AS_OF, INDEX, ORDERS, RESUMES
-from .embed import EMBEDDERS, make_embedder
-from .extractors import BACKENDS, CredentialError, make_extractor
-from .pipeline import TRACE_NAME, IndexMismatch, ingest
-from .text import SUFFIXES
+from ..claude_sdk.credentials import CredentialError
+from ..project_paths import CANDIDATE_INDEX, PARSED_ORDERS, RESUMES
+from .experience_years import AS_OF
+from .extractors.extractor_selection import BACKENDS, make_extractor
+from .ingestion_run import ingest
+from .resume_ingestor import TRACE_NAME, IndexMismatch
+from .resume_text import SUFFIXES
+from .text_embedding import EMBEDDERS, make_embedder
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m recruit_ai.ingest", description=__doc__)
     parser.add_argument("paths", nargs="*", type=Path, default=[RESUMES])
-    parser.add_argument("--index", type=Path, default=INDEX)
-    parser.add_argument("--orders", type=Path, default=ORDERS, help="parsed job orders")
+    parser.add_argument("--index", type=Path, default=CANDIDATE_INDEX)
+    parser.add_argument("--orders", type=Path, default=PARSED_ORDERS, help="parsed job orders")
     parser.add_argument("--extractor", choices=BACKENDS, default="rules")
     parser.add_argument("--model", help="model for the claude extractor")
     parser.add_argument("--embedder", choices=sorted(EMBEDDERS), default="fastembed")

@@ -1,66 +1,20 @@
-"""Run the matching loop over job orders and score each shortlist against the true labels:
-recall@20, rank of the first strong candidate, shortlist precision, retries and latency."""
+"""Run the matching loop over job orders and compare it with other rankings of the same orders."""
 
 import json
 
-from recruit_ai.ingest import rank
-from recruit_ai.match import quality
-from recruit_ai.match.backends import RuleMatcher
-from recruit_ai.match.loop import BLOCKED, TRACE, run
-from recruit_ai.search.engine import MODES, search, shortlist
-from recruit_ai.synth.labels import PARTIAL, STRONG
-
-from .ranking_metrics import (RECALL_AT, SHORTLIST_AT, average, first_rank, hits, middle,
-                              reciprocal, spread)
-from .truth_briefs import parsed_key, truth_key
+from ..ingest.candidate_ranking import order_text
+from ..match.backends.rule_matcher import RuleMatcher
+from ..match.matching_run import run
+from ..match.order_matching import BLOCKED
+from ..match.qualification_rule import MAX_ROUNDS
+from ..match.run_files import TRACE
+from ..search.hybrid_search import MODES, search
+from ..search.order_shortlist import shortlist
+from .ranking_metrics import RECALL_AT, SHORTLIST_AT, spread
+from .ranking_scores import aggregate, score_ranking
+from .truth_order_records import parsed_key, truth_key
 
 NOT_PARSED = "not_parsed"
-
-
-def score_ranking(candidate_ids, labels):
-    """One ranked list of candidate records against one order's labels."""
-    people = [labels.person[c] for c in candidate_ids]
-    strong, fit = labels.strong, labels.fit
-    found = hits(people, strong, RECALL_AT)
-    top = [labels.by_candidate[c] for c in candidate_ids[:SHORTLIST_AT]]
-    return {"strong_people": len(strong), "fit_people": len(fit), "strong_found": found,
-            "recall_at_20": found / len(strong) if strong else None,
-            "first_strong_rank": first_rank(people[:RECALL_AT], strong),
-            "first_fit_rank": first_rank(people[:RECALL_AT], fit),
-            "shortlist_rows": len(top), "shortlist_strong": top.count(STRONG),
-            "shortlist_fit": top.count(STRONG) + top.count(PARTIAL)}
-
-
-def aggregate(rows):
-    """Totals over scored orders. Recall and first rank use the orders that have a truly
-    strong person; precision uses the shortlist rows that were shown."""
-    scorable = [r for r in rows if r["strong_people"]]
-    ranks = [r["first_strong_rank"] for r in scorable]
-    total = {name: sum(r[name] for r in rows)
-             for name in ("shortlist_rows", "shortlist_strong", "shortlist_fit")}
-    # the strong people ten places per order could hold: the ceiling for strong rows
-    total["shortlist_strong_possible"] = sum(min(SHORTLIST_AT, r["strong_people"]) for r in rows)
-    strong = sum(r["strong_people"] for r in scorable)
-    found = sum(r["strong_found"] for r in scorable)
-    return {
-        "orders": len(rows), "orders_with_a_strong_person": len(scorable),
-        "strong_people": strong, "strong_found": found,
-        "max_strong_people_in_an_order": max((r["strong_people"] for r in rows), default=0),
-        "recall_at_20_mean": average(r["recall_at_20"] for r in scorable),
-        "recall_at_20_pooled": found / strong if strong else None,
-        "first_strong_ranked_first": sum(r == 1 for r in ranks),
-        "first_strong_missing": sum(r is None for r in ranks),
-        "first_strong_median_rank": middle(r for r in ranks if r is not None),
-        "first_strong_worst_rank": max((r for r in ranks if r is not None), default=None),
-        "first_strong_mrr": average(reciprocal(r) for r in ranks),
-        **total,
-        "shortlist_slots": SHORTLIST_AT * len(rows),
-        "orders_without_a_shortlist": sum(not r["shortlist_rows"] for r in rows),
-        "precision_strong": (total["shortlist_strong"] / total["shortlist_rows"]
-                             if total["shortlist_rows"] else None),
-        "precision_fit": (total["shortlist_fit"] / total["shortlist_rows"]
-                          if total["shortlist_rows"] else None),
-    }
 
 
 def _seconds_by_order(trace):
@@ -106,7 +60,7 @@ def loop_totals(rows):
     return {"ran": len(ran), "rounds": sum(r["rounds"] for r in ran),
             "retries": sum(r["retries"] for r in ran),
             "orders_retried": sum(r["retries"] > 0 for r in ran),
-            "round_cap": quality.MAX_ROUNDS,
+            "round_cap": MAX_ROUNDS,
             "thin": sum(bool(r["thin"]) for r in ran),
             "not_parsed": sum(r["status"] == NOT_PARSED for r in rows),
             "blocked": sum(r["status"] == BLOCKED for r in rows),
@@ -124,7 +78,7 @@ def search_baselines(jobs, labels, pool):
     for mode in MODES:
         rows = []
         for job in jobs:
-            found = search(pool.store, rank.order_text(job), embedder=pool.embedder, mode=mode,
+            found = search(pool.store, order_text(job), embedder=pool.embedder, mode=mode,
                            limit=RECALL_AT)
             rows.append(score_ranking([r["candidate_id"] for r in found], labels[job["job_id"]]))
         report[mode] = aggregate(rows)

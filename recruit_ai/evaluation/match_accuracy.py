@@ -8,12 +8,12 @@ import argparse
 import json
 from pathlib import Path
 
-from recruit_ai.match import RUNS
-from recruit_ai.match.loop import TRACE, read_results
-from recruit_ai.synth.files import DEFAULT_OUT, read_jsonl
+from ..match.run_files import TRACE, read_results
+from ..project_paths import MATCH_RUNS, SYNTHETIC_DATA
+from ..synth.jsonl_files import read_jsonl
 
 
-def evaluate(dataset=DEFAULT_OUT, run=RUNS / "rules", top=None):
+def evaluate(dataset=SYNTHETIC_DATA, run=MATCH_RUNS / "rules", top=None):
     """`top` scores only the first rows of each shortlist, for a run that saved more."""
     jobs = {(j["source_file"], j["client_ref"]): j["job_id"]
             for j in read_jsonl(dataset / "job_profiles.jsonl")}
@@ -73,8 +73,8 @@ def _share(part, whole):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m recruit_ai.evaluation.match_accuracy",
                                      description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--run", type=Path, default=RUNS / "rules")
+    parser.add_argument("--dataset", type=Path, default=SYNTHETIC_DATA)
+    parser.add_argument("--run", type=Path, default=MATCH_RUNS / "rules")
     args = parser.parse_args(argv)
     r = evaluate(args.dataset, args.run)
     print(f"orders                              {r['orders']}")

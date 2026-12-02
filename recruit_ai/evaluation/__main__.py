@@ -7,19 +7,18 @@ import argparse
 import sys
 from pathlib import Path
 
-from recruit_ai.ingest.embed import EMBEDDERS
-from recruit_ai.llm import CredentialError
-from recruit_ai.synth.files import DEFAULT_OUT
-
+from ..claude_sdk.credentials import CredentialError
+from ..ingest.text_embedding import EMBEDDERS
+from ..project_paths import SYNTHETIC_DATA
 from .claude_trial import INCOMPLETE, MAX_ORDERS
-from .evaluation_run import HELDOUT, evaluate
-from .headline_markdown import claude_line, matching_table, parser_line, query_table
-from .report_files import README, REPORT_JSON, REPORT_MARKDOWN, write_report
+from .full_evaluation import HELDOUT, evaluate
+from .report.headline_markdown import claude_line, matching_table, parser_line, query_table
+from .report.report_files import README, REPORT_JSON, REPORT_MARKDOWN, write_report
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m recruit_ai.evaluation", description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--dataset", type=Path, default=SYNTHETIC_DATA)
     parser.add_argument("--heldout", type=Path, default=HELDOUT)
     parser.add_argument("--embedder", choices=sorted(EMBEDDERS), default="fastembed")
     parser.add_argument("--claude", action="store_true",
@@ -29,7 +28,7 @@ def main(argv=None):
                              "files alone")
     args = parser.parse_args(argv)
     # only a run with the real embedder on the committed data may replace the committed report
-    standard = (args.dataset, args.heldout, args.embedder) == (DEFAULT_OUT, HELDOUT, "fastembed")
+    standard = (args.dataset, args.heldout, args.embedder) == (SYNTHETIC_DATA, HELDOUT, "fastembed")
     if not (standard or args.out):
         parser.error("a run with other data or another embedder needs --out")
     try:

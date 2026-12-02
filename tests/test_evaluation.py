@@ -4,29 +4,34 @@ from pathlib import Path
 
 import pytest
 
-from recruit_ai.evaluation import claude_trial, readme_summary
+from recruit_ai.claude_sdk.credentials import CREDENTIAL_ENV, CredentialError
 from recruit_ai.evaluation.__main__ import main
-from recruit_ai.evaluation.candidate_labels import OrderLabels, derived_labels
-from recruit_ai.evaluation.evaluation_run import HELDOUT, evaluate
-from recruit_ai.evaluation.job_order_matching import aggregate, score_ranking
+from recruit_ai.evaluation.claude_trial import INCOMPLETE, MAX_ORDERS, MEASURED, claude_report
+from recruit_ai.evaluation.full_evaluation import HELDOUT, evaluate
 from recruit_ai.evaluation.query_retrieval import score_query
 from recruit_ai.evaluation.ranking_metrics import first_rank, paired_difference, percentile
-from recruit_ai.evaluation.report_document import render
-from recruit_ai.evaluation.report_files import README, REPORT_JSON, REPORT_MARKDOWN, write_report
-from recruit_ai.ingest.embed import HashingEmbedder
-from recruit_ai.ingest.extractors import RuleExtractor
-from recruit_ai.ingest.pipeline import ingest
-from recruit_ai.ingest.store import Store
-from recruit_ai.llm import CREDENTIAL_ENV, CredentialError
-from recruit_ai.match import external
-from recruit_ai.match.backends import claude
-from recruit_ai.match.brief import load_queue
-from recruit_ai.match.loop import Pool
-from recruit_ai.parser import parse_directory
-from recruit_ai.parser.pipeline import write_outputs
-from recruit_ai.synth import safety, taxonomy
-from recruit_ai.synth.files import DEFAULT_OUT, read_jsonl
-from recruit_ai.synth.jobs import notice_limit
+from recruit_ai.evaluation.ranking_scores import aggregate, score_ranking
+from recruit_ai.evaluation.report.readme_summary import END, START, insert
+from recruit_ai.evaluation.report.report_document import render
+from recruit_ai.evaluation.report.report_files import (
+    README, REPORT_JSON, REPORT_MARKDOWN, write_report)
+from recruit_ai.evaluation.true_fit_labels import OrderLabels, derived_labels
+from recruit_ai.ingest.candidate_database import Store
+from recruit_ai.ingest.extractors.rule_extractor import RuleExtractor
+from recruit_ai.ingest.ingestion_run import ingest
+from recruit_ai.ingest.text_embedding import HashingEmbedder
+from recruit_ai.match.backends.claude_matching_prompts import PLAN_SYSTEM, SCORE_SYSTEM
+from recruit_ai.match.candidate_pool import Pool
+from recruit_ai.match.external_search_strings import build
+from recruit_ai.match.order_queue import load_queue
+from recruit_ai.parser.directory_parsing import parse_directory
+from recruit_ai.parser.parsed_output_files import write_outputs
+from recruit_ai.project_paths import SYNTHETIC_DATA
+from recruit_ai.synth.hiring_terms import notice_limit
+from recruit_ai.synth.jsonl_files import read_jsonl
+from recruit_ai.synth.role_vocabulary import ROLES
+from recruit_ai.synth.safety import scan
+from recruit_ai.synth.skill_vocabulary import SKILLS
 
 MODES = {"hybrid", "keyword", "semantic"}
 
@@ -34,16 +39,16 @@ MODES = {"hybrid", "keyword", "semantic"}
 def fake_ask(prompt, model, system, schema, effort):
     """Stands in for the model: answers each of the three requests in the shape asked for."""
     payload = json.loads(prompt)
-    if system == claude.PLAN_SYSTEM:
+    if system == PLAN_SYSTEM:
         data = {"queries": [payload["role"]["title"]], "rationale": "title only", "filters": {
             "skills": [], "min_experience": None, "max_experience": None, "cities": [],
             "relocation": False, "max_notice_days": None, "max_expected_lpa": None,
             "include_unknown": False}}
-    elif system == claude.SCORE_SYSTEM:
+    elif system == SCORE_SYSTEM:
         data = {"assessments": [{"id": c["id"], "score": 80, "reasons": [], "gaps": [],
                                  "unsupported": []} for c in payload["candidates"]]}
     else:
-        built = external.build(payload["role"])
+        built = build(payload["role"])
         data = {"linkedin_boolean": built["linkedin"]["boolean"],
                 "naukri_keywords": built["naukri"]["keywords"], "rationale": ""}
     return data, {"input_tokens": 100, "output_tokens": 10}, 0.01
@@ -122,8 +127,8 @@ def test_heldout_truth_is_consistent():
     assert {j["style"] for j in jobs} == {"reworded", "prose", "other_layout"}
     for job in jobs:
         assert (HELDOUT / job["source_file"]).is_file()
-        assert set(job["must_have"] + job["good_to_have"]) <= set(taxonomy.SKILLS)
-        assert job["role_family"] in taxonomy.ROLES
+        assert set(job["must_have"] + job["good_to_have"]) <= set(SKILLS)
+        assert job["role_family"] in ROLES
         assert job["effective_notice_limit_days"] == notice_limit(job)
     sources = {p.relative_to(HELDOUT).as_posix() for p in (HELDOUT / "job_orders").rglob("*")
                if p.is_file()}
@@ -131,18 +136,18 @@ def test_heldout_truth_is_consistent():
 
 
 def test_heldout_queries_ask_for_someone_who_exists():
-    profiles = read_jsonl(DEFAULT_OUT / "profiles.jsonl")
+    profiles = read_jsonl(SYNTHETIC_DATA / "profiles.jsonl")
     queries = read_jsonl(HELDOUT / "search_queries.jsonl")
     assert len({q["query_id"] for q in queries}) == len(queries)
     assert {q["kind"] for q in queries} == {"paraphrase", "vague"}
     for query in queries:
         wanted = set(query["relevant_skills"])
-        assert wanted <= set(taxonomy.SKILLS)
+        assert wanted <= set(SKILLS)
         assert any(wanted <= set(p["skills"]) for p in profiles)
 
 
 def test_heldout_files_pass_the_safety_check():
-    count, problems = safety.scan(HELDOUT)
+    count, problems = scan(HELDOUT)
     assert count and not problems
 
 
@@ -188,8 +193,8 @@ def test_the_offline_backend_is_reported_as_free_and_labelled(report):
 
 def test_claude_section_covers_three_orders_at_most(report):
     found = report["claude"]
-    assert found["status"] == claude_trial.MEASURED
-    assert len(found["orders"]) == claude_trial.MAX_ORDERS == 3
+    assert found["status"] == MEASURED
+    assert len(found["orders"]) == MAX_ORDERS == 3
     assert found["usage"]["calls"] == sum(o["usage"]["calls"] for o in found["orders"]) > 0
     assert found["usage"]["input_tokens"] == 100 * found["usage"]["calls"]
     assert found["usage"]["cost_usd"] == pytest.approx(0.01 * found["usage"]["calls"])
@@ -197,26 +202,26 @@ def test_claude_section_covers_three_orders_at_most(report):
 
 
 def test_a_failing_model_is_not_reported_as_measured(tmp_path):
-    jobs = read_jsonl(DEFAULT_OUT / "job_profiles.jsonl")
-    write_outputs(parse_directory(DEFAULT_OUT / "job_orders"), tmp_path / "parsed")
+    jobs = read_jsonl(SYNTHETIC_DATA / "job_profiles.jsonl")
+    write_outputs(parse_directory(SYNTHETIC_DATA / "job_orders"), tmp_path / "parsed")
     records = load_queue(tmp_path / "parsed" / "job_orders.jsonl")
     resumes = tmp_path / "resumes"
     resumes.mkdir()
-    for path in sorted((DEFAULT_OUT / "resumes").iterdir())[:30]:
+    for path in sorted((SYNTHETIC_DATA / "resumes").iterdir())[:30]:
         shutil.copy(path, resumes / path.name)
     ingest([resumes], tmp_path / "index", RuleExtractor(), HashingEmbedder())
-    profiles = read_jsonl(DEFAULT_OUT / "profiles.jsonl")
+    profiles = read_jsonl(SYNTHETIC_DATA / "profiles.jsonl")
 
     def broken(*args):
         raise RuntimeError("no model here")
 
     store = Store(tmp_path / "index")
     try:
-        found = claude_trial.claude_report(jobs, derived_labels(jobs, profiles), records,
-                                           Pool(store, HashingEmbedder()), tmp_path, broken)
+        found = claude_report(jobs, derived_labels(jobs, profiles), records,
+                              Pool(store, HashingEmbedder()), tmp_path, broken)
     finally:
         store.close()
-    assert found["status"] == claude_trial.INCOMPLETE
+    assert found["status"] == INCOMPLETE
     assert found["usage"]["fallbacks"] > 0
 
 
@@ -240,20 +245,20 @@ def test_another_embedder_may_not_replace_the_committed_report(capsys):
 
 def test_report_files(report, tmp_path):
     readme = tmp_path / "README.md"
-    readme.write_text(f"before\n{readme_summary.START}\nSTALE-SUMMARY\n{readme_summary.END}\n"
+    readme.write_text(f"before\n{START}\nSTALE-SUMMARY\n{END}\n"
                       "after\n", encoding="utf-8")
     write_report(report, tmp_path / "report.json", tmp_path / "evaluation.md", readme)
     stored = json.loads((tmp_path / "report.json").read_text(encoding="utf-8"))
     assert (tmp_path / "evaluation.md").read_text(encoding="utf-8") == render(stored)
     text = readme.read_text(encoding="utf-8")
     assert text.startswith("before\n") and text.endswith("\nafter\n") and "STALE-SUMMARY" not in text
-    count, problems = safety.scan(tmp_path)
+    count, problems = scan(tmp_path)
     assert count == 3 and not problems
 
 
 def test_a_readme_without_markers_is_refused(report):
     with pytest.raises(ValueError):
-        readme_summary.insert("no markers", report)
+        insert("no markers", report)
 
 
 def test_committed_markdown_and_readme_match_the_committed_json():
@@ -261,7 +266,7 @@ def test_committed_markdown_and_readme_match_the_committed_json():
     assert stored["embedder"] == "fastembed"
     assert REPORT_MARKDOWN.read_text(encoding="utf-8") == render(stored)
     readme = README.read_text(encoding="utf-8")
-    assert readme_summary.insert(readme, stored) == readme
+    assert insert(readme, stored) == readme
 
 
 def test_pipeline_code_does_not_import_the_evaluation():

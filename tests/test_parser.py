@@ -9,15 +9,18 @@ import pytest
 from openpyxl import Workbook
 
 from recruit_ai.evaluation.parser_accuracy import evaluate
-from recruit_ai.parser import parse_directory, rules
 from recruit_ai.parser.__main__ import main
-from recruit_ai.parser.email_source import split_roles, strip_noise, unwrap
-from recruit_ai.parser.records import FIELD_NAMES, NOT_FOUND, PARSED
-from recruit_ai.parser.skills import canonical_skill
-from recruit_ai.synth.files import DEFAULT_OUT
+from recruit_ai.parser.directory_parsing import parse_directory
+from recruit_ai.parser.email_chain_text import split_roles, strip_noise, unwrap
+from recruit_ai.parser.job_order_record import FIELD_NAMES
+from recruit_ai.parser.joining_terms import joining
+from recruit_ai.parser.value_conversions import budget_lpa, priority
+from recruit_ai.project_paths import SYNTHETIC_DATA
+from recruit_ai.typed_field import NOT_FOUND, PARSED
+from recruit_ai.vocabulary.skill_aliases import canonical_skill
 
 ROOT = Path(__file__).resolve().parents[1]
-JOB_ORDERS = DEFAULT_OUT / "job_orders"
+JOB_ORDERS = SYNTHETIC_DATA / "job_orders"
 
 
 @pytest.fixture(scope="module")
@@ -26,7 +29,7 @@ def result():
 
 
 def test_every_order_matches_the_answer_key():
-    report = evaluate(DEFAULT_OUT)
+    report = evaluate(SYNTHETIC_DATA)
     assert (report["truth"], report["parsed"], report["matched"], report["extra"]) == (42, 42, 42, 0)
     assert {n: s["wrong"] for n, s in report["fields"].items() if s["wrong"]} == {}
 
@@ -117,15 +120,15 @@ def test_nested_forward_and_noise():
     ("to be discussed", (None, None, None)),
 ])
 def test_joining_sentences(text, expected):
-    assert rules.joining(text) == expected
+    assert joining(text) == expected
 
 
 def test_unknown_values_are_not_guessed():
     assert canonical_skill("K8s") == "Kubernetes"
     assert canonical_skill("COBOL") == "COBOL"
-    assert rules.budget_lpa("negotiable") is None
-    assert rules.budget_lpa("up to 12.5 LPA") == 12.5
-    assert rules.priority("ASAP maybe") is None
+    assert budget_lpa("negotiable") is None
+    assert budget_lpa("up to 12.5 LPA") == 12.5
+    assert priority("ASAP maybe") is None
 
 
 def test_sparse_and_broken_sources(tmp_path):
