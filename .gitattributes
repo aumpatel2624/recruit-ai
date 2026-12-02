@@ -2,3 +2,5 @@
 data/synthetic/** -text
 # Parser output is deterministic and compared byte for byte.
 data/parsed/** -text
+# Committed matching runs are replayed as written.
+data/match/** -text

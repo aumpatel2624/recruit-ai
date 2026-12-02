@@ -5,3 +5,7 @@ __pycache__/
 .claude/
 data/index/
 data/cache/
+# Recruiter decisions are records about people; a run does not carry them into git.
+data/match/*/decisions.jsonl
+data/match/*/forwarded.jsonl
+data/match/claude/
