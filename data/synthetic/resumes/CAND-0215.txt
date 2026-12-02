@@ -1,0 +1,34 @@
+Vedika Kulavat
+Salesforce Developer
+
+[Contact]
+Email: vedikakulavat10117@example.com
+Phone: +91 00000 10117
+Location: Bangalore
+Preferred locations: Chennai, Kochi
+
+[Personal Details]
+Notice period: 15 Days
+Current CTC: 27 LPA
+Expected CTC: INR 34.5 LPA
+
+[Profile]
+Salesforce Developer with 14.9 years of experience. Main strengths: SFDC and Apex programming.
+
+[Employment History]
+Salesforce Developer, Finquora Infotech (Jan 2012 - Present)
+- Combined SFDC Service Cloud and Salesforce to simplify a logistics workflow.
+- Owned the SFDC Sales Cloud workstream for a retail customer.
+- Improved turnaround time by about 40% through better use of Agile/Scrum.
+- Combined Apex and Veeva Vault to simplify a logistics workflow.
+- Handled day-to-day responsibilities involving SOQL.
+
+[Core Competencies]
+SFDC, Apex programming, Service Cloud, SFDC Sales Cloud, SOQL, Scrum, VeevaVault
+
+[Education]
+MBA (Systems), Coastal Crescent Institute of Science, 2011
+
+[Certifications]
+Salesforce Certified Administrator
+Certified ScrumMaster

@@ -1,0 +1,3 @@
+client,requisition_id,job_title,openings,opened_on,min_experience_years,max_experience_years,mandatory_skills,preferred_skills,work_location,work_mode,max_budget_lpa,immediate_joiner,close_within_days,max_notice_days,urgent,vendor_tier,engagement_type
+Rookwood Analytics,ROO-7073,IT Support Engineer,1,2026-11-28,5,10,L1/L2 Support; Incident Handling; ITIL Foundation practices,Azure; Microsoft 365; Active Directory,Hyderabad,onsite,14,N,,60,N,Tier 2,Contract-to-hire
+Rookwood Analytics,ROO-5030,AI Engineer,1,2026-11-15,6,9,Python programming; Machine Learning; Retrieval Augmented Generation; Natural Language Processing,Py-Torch; AWS; Vector Stores,Pune,hybrid,33,N,30,,N,Tier 2,Permanent

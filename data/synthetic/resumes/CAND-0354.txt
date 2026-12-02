@@ -1,0 +1,35 @@
+Lavanya Talankar
+AI/ML Engineer
+
+[Contact]
+Email: lavanya.talankar10359@example.org
+Phone: 0000010359
+Location: Hyderabad
+
+[Personal Details]
+Notice period: 15 Days
+Current CTC: 11.5 Lacs per annum
+Expected CTC: 14 LPA
+
+[Profile]
+AI/ML Engineer with 2.5 years of experience. Main strengths: Python 3 and Machine-Learning.
+
+[Experience]
+AI/ML Engineer, Brimstack Technologies (May 2025 - Present)
+- Combined Microsoft Azure and Py-Torch to simplify a life sciences workflow.
+- Trained colleagues on Machine Learning and documented the standard approach.
+- Handled day-to-day responsibilities involving Natural Language Processing.
+Associate GenAI Engineer, Quillora Systems (Jun 2024 - Apr 2025)
+- Led a migration effort covering DL as well as Python.
+- Improved turnaround time by about 20% through better use of Docker containers.
+- Improved turnaround time by about 20% through better use of AWS.
+
+[Core Competencies]
+Python 3 | Machine-Learning | Deep Learning | Torch
+Natural Language Processing | Amazon Web Services | Docker | Azure
+
+[Education]
+B.E. Information Technology, Lotus Park College of Computer Applications, 2024
+
+[Certifications]
+Microsoft Certified: Azure Fundamentals

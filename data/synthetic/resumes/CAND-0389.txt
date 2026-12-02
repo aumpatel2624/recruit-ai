@@ -1,0 +1,32 @@
+Keyur Ishesh
+Data Engineer
+
+[Contact]
+Email: keyurishesh10178@example.org
+Phone: +91-00000-10178
+Location: Navi Mumbai
+
+[Personal Details]
+Notice period: 15 days
+Current CTC: 13.5 LPA
+Expected CTC: 17.5 LPA
+
+[Professional Summary]
+Data Engineer with 5.5 years of experience. Main strengths: SQL querying and Data Pipelines.
+
+[Experience]
+Data Engineer, Ambrivo Systems (06/2021 - Present)
+- Handled day-to-day responsibilities involving Kafka.
+- Owned the Airflow workstream for a healthcare customer.
+- Owned the dbt Core workstream for a healthcare customer.
+- Combined PySpark and Amazon Web Services to simplify a healthcare workflow.
+- Combined Databricks and ELT/ETL to simplify a retail workflow.
+- Led a migration effort covering Structured Query Language as well as Python programming.
+
+[Core Competencies]
+SQL querying | Data Pipelines | Python | Apache Spark
+Apache Airflow | AWS | Apache Kafka | dbt Core
+Azure Databricks
+
+[Education]
+M.Tech Data Science, Sahyadri Valley Institute of Technology, 2021

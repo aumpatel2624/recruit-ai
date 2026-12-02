@@ -1,0 +1,32 @@
+Farhan Moranesh
+SFDC Developer
+
+[Contact]
+Email: farhan.moranesh10520@example.org
+Phone: +91-00000-10520
+Location: Bengaluru
+Preferred locations: Noida
+Willing to relocate
+
+[Personal Details]
+Notice period: Immediate joiner
+Current CTC: INR 12 LPA
+Expected CTC: 15 LPA
+
+[Profile]
+4.1+ years in IT, currently working as SFDC Developer. Comfortable with Salesforce CRM and Apex programming.
+
+[Work Experience]
+SFDC Developer, Cobryn Softworks (Sep 2024 - Present)
+- Combined Salesforce Object Query Language and Agile/Scrum to simplify a telecom workflow.
+- Improved turnaround time by about 40% through better use of JIRA.
+Associate SFDC Developer, Larkspire Solutions (Nov 2022 - Aug 2024)
+- Combined Apex and SFDC Sales Cloud to simplify a telecom workflow.
+- Led a migration effort covering Service Cloud as well as SFDC.
+
+[Skills]
+Salesforce CRM | Apex programming | SOQL | SFDC Sales Cloud
+Service Cloud | Agile/Scrum | JIRA
+
+[Education]
+B.E. Information Technology, Greenfield National Institute, 2021

@@ -1,0 +1,36 @@
+Sanya Ishellor
+Big Data Engineer
+
+CONTACT
+=======
+Email: sanya_ishellor10182@example.com
+Phone: +91-00000-10182
+Location: Bangalore
+
+CORE COMPETENCIES
+=================
+Structured Query Language | Data Pipelines | Airflow | AWS
+Dimensional Modelling | dbt Core | Vector Databases
+
+PERSONAL DETAILS
+================
+Notice period: 30 days
+Current CTC: 10.5 Lacs per annum
+Expected CTC: 12.5 Lacs per annum
+
+PROFILE
+=======
+3.1+ years in IT, currently working as Big Data Engineer. Comfortable with Structured Query Language and Data Pipelines.
+
+EXPERIENCE
+==========
+Big Data Engineer, Galvyre Labs (06/2026 - Present)
+- Combined Vector Databases and Data Modelling to simplify a retail workflow.
+- Worked hands-on with Data Build Tool and SQL querying in a team of 10.
+Associate Big Data Engineer, Ambrivo Systems (11/2023 - 05/2026)
+- Led a migration effort covering ELT/ETL as well as Amazon Web Services.
+- Improved turnaround time by about 30% through better use of Airflow.
+
+EDUCATION
+=========
+MBA (Systems), Deccan Ridge University, 2022

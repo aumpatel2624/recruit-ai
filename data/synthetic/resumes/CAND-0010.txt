@@ -1,0 +1,33 @@
+Gurpreet Parkaran
+Veeva Vault Developer
+
+[Contact]
+Email: gurpreetparkaran10186@example.com
+Location: Kochi
+
+[Personal Details]
+Notice period: 60 Days
+Expected CTC: 28.5 Lacs per annum
+
+[Profile]
+Results-focused Veeva Vault Developer (7.5 yrs). Hands-on in Vault (Veeva), Vault Config.
+
+[Experience]
+Veeva Vault Developer, Tavrella Softworks (Dec 2020 - Present)
+- Combined Structured Query Language and VeevaVault to simplify a life sciences workflow.
+- Received an internal recognition award for consistent delivery.
+Veeva Vault Developer, Lumetric Labs (Jun 2020 - Nov 2020)
+- Trained colleagues on Atlassian Jira and documented the standard approach.
+- Prepared weekly status updates for project leadership.
+Veeva Vault Developer, Drosant Softworks (Jan 2020 - May 2020)
+- Combined CSV/CSA and Vault Query Language to simplify a banking workflow.
+- Coordinated with onshore and offshore teams on priorities.
+Associate Veeva Vault Consultant, Fernquist Systems (Jun 2019 - Dec 2019)
+- Owned the Vault Configuration workstream for a insurance customer.
+- Prepared weekly status updates for project leadership.
+
+[Key Skills]
+Vault (Veeva), Vault Config, CSV/CSA, Vault Query Language, SQL querying, JIRA
+
+[Education]
+MBA (Systems), Lotus Park College of Computer Applications, 2019

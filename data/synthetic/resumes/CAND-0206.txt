@@ -1,0 +1,40 @@
+Yash Madankar
+Senior Product Owner
+
+CONTACT
+=======
+Email: yash.madankar10531@example.org
+Phone: +91-00000-10531
+Location: Bengaluru
+Preferred locations: Gurgaon
+
+TECHNICAL SKILLS
+================
+Backlog Refinement, Agile/Scrum, Atlassian Jira, Product Roadmap Planning, Stakeholder Management, SQL querying, SFDC
+
+PERSONAL DETAILS
+================
+Notice period: Immediate joiner
+Current CTC: 27.5 Lacs per annum
+Expected CTC: 33.5 Lacs per annum
+
+PROFILE
+=======
+9.8+ years in IT, currently working as Senior Product Owner. Comfortable with Backlog Refinement and Agile/Scrum.
+
+EXPERIENCE
+==========
+Senior Product Owner, Delphora Analytics (02/2020 - Present)
+- Worked hands-on with Agile/Scrum and JIRA in a team of 10.
+- Worked hands-on with Salesforce and Stakeholder Management in a team of 12.
+Associate Product Owner, Solvanta Solutions (02/2017 - 01/2020)
+- Combined Roadmapping and Product Backlog Grooming to simplify a healthcare workflow.
+- Trained colleagues on SQL and documented the standard approach.
+
+CERTIFICATIONS
+==============
+Salesforce Certified Administrator
+
+EDUCATION
+=========
+M.Tech Data Science, Lotus Park College of Computer Applications, 2016

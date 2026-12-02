@@ -1,0 +1,40 @@
+Keyur Parkaran
+Salesforce Developer
+
+CONTACT
+*******
+Email: keyur.parkaran10249@example.org
+Phone: +91-00000-10249
+Location: Pune
+
+PROFILE
+*******
+Salesforce Developer with 4.4 years of experience. Main strengths: SFDC and Apex.
+
+KEY SKILLS
+**********
+SFDC | Apex | Salesforce Object Query Language | Lightning Web Components
+Sales Cloud | Structured Query Language | Stakeholder Engagement
+
+EXPERIENCE
+**********
+Salesforce Developer, Junovate Digital (Apr 2024 - Present)
+- Handled day-to-day responsibilities involving Apex programming.
+- Led a migration effort covering SOQL as well as Stakeholder Management.
+Associate Salesforce Consultant, Delphora Analytics (Jul 2022 - Mar 2024)
+- Led a migration effort covering Salesforce CRM as well as SFDC Sales Cloud.
+- Led a migration effort covering SQL querying as well as LWC.
+
+EDUCATION
+*********
+MCA, Aravalli Technical University, 2022
+
+CERTIFICATIONS
+**************
+Salesforce Certified Administrator
+
+PERSONAL DETAILS
+****************
+Notice period: Available immediately
+Current CTC: INR 15.5 LPA
+Expected CTC: INR 21 LPA

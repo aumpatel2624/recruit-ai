@@ -1,0 +1,31 @@
+Bhavesh Pariyal
+AI/ML Engineer
+
+[Contact]
+Email: bhavesh_pariyal10530@example.com
+Phone: +91-00000-10530
+Location: Pune
+Preferred locations: Bengaluru, Gurugram
+
+[Personal Details]
+Notice period: Available immediately
+Current CTC: 22 Lacs per annum
+Expected CTC: 29 Lacs per annum
+
+[Professional Summary]
+6+ years in IT, currently working as AI/ML Engineer. Comfortable with Python 3 and Machine Learning.
+
+[Work Experience]
+AI/ML Engineer, Ixenta Softworks (Apr 2026 - Present)
+- Delivered client work using Python programming across several release cycles.
+- Owned the LLMs workstream for a retail customer.
+Associate GenAI Engineer, Nimbora Analytics (Dec 2020 - Mar 2026)
+- Led a migration effort covering Retrieval Augmented Generation as well as Machine Learning.
+- Led a migration effort covering NLP as well as Deep Learning.
+
+[Core Competencies]
+Python 3 | Machine Learning | Retrieval-Augmented Generation | Natural Language Processing
+LLM | Deep Learning
+
+[Education]
+B.Tech Computer Science, Deccan Ridge University, 2020

@@ -1,0 +1,28 @@
+Divya Taloshi
+Big Data Engineer
+
+[Contact]
+Email: divya_taloshi10296@example.org
+Phone: 0000010296
+Location: Hyd
+Preferred locations: Noida
+
+[Personal Details]
+Notice period: 2 months
+Current CTC: 5.5 Lacs per annum
+Expected CTC: 8 LPA
+
+[Summary]
+1.3+ years in IT, currently working as Big Data Engineer. Comfortable with SQL and Data Pipelines.
+
+[Experience]
+Big Data Engineer, Tavrella Softworks (Aug 2025 - Present)
+- Combined ELT/ETL and Airflow to simplify a healthcare workflow.
+- Led a migration effort covering Data Modelling as well as AWS.
+- Worked hands-on with SQL and Spark in a team of 6.
+
+[Technical Skills]
+SQL, Data Pipelines, Dimensional Modelling, Spark, Apache Airflow, Amazon Web Services
+
+[Education]
+BCA, Sahyadri Valley Institute of Technology, 2025

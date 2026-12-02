@@ -1,0 +1,38 @@
+Moumita Lokanesh
+Snowflake Consultant
+
+CONTACT
+=======
+Email: moumita.lokanesh10316@example.com
+Phone: 0000010316
+Location: Hyderabad
+
+CORE COMPETENCIES
+=================
+Snowflake Data Cloud, SQL, Snowpipe ingestion, Snowflake SQL scripting, ELT/ETL, Dimensional Modelling, dbt
+
+PERSONAL DETAILS
+================
+Notice period: 30 days
+Current CTC: INR 19.5 LPA
+Expected CTC: INR 23 LPA
+
+PROFILE
+=======
+Snowflake Consultant with 7.4 years of experience. Main strengths: Snowflake Data Cloud and SQL.
+
+EXPERIENCE
+==========
+Snowflake Consultant, Corvexis Labs (07/2019 - Present)
+- Worked hands-on with Structured Query Language and Snowpipe in a team of 7.
+- Combined ETL and SnowflakeDB to simplify a telecom workflow.
+- Combined Dimensional Modelling and dbt to simplify a insurance workflow.
+- Owned the SnowSQL workstream for a insurance customer.
+
+CERTIFICATIONS
+==============
+SnowPro Core Certification
+
+EDUCATION
+=========
+B.E. Electronics, Coastal Crescent Institute of Science, 2019

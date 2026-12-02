@@ -1,0 +1,35 @@
+Sneha Nadora
+IT Support Engineer
+
+CONTACT
+-------
+Email: snehanadora10272@example.org
+Phone: 0000010272
+Location: Hyd
+
+SUMMARY
+-------
+Results-focused IT Support Engineer (3.3 yrs). Hands-on in Desktop Support, Incident Management.
+
+CORE COMPETENCIES
+-----------------
+Desktop Support | Incident Management | AD administration | ITIL Foundation practices
+
+WORK EXPERIENCE
+---------------
+IT Support Engineer, Solvanta Solutions (Feb 2024 - Present)
+- Owned the ITIL workstream for a logistics customer.
+- Combined End User Support and Incident Handling to simplify a logistics workflow.
+Associate IT Support Engineer, Galvyre Labs (Aug 2023 - Jan 2024)
+- Improved turnaround time by about 30% through better use of AD administration.
+- Coordinated with onshore and offshore teams on priorities.
+
+EDUCATION
+---------
+MCA, Coastal Crescent Institute of Science, 2023
+
+PERSONAL DETAILS
+----------------
+Notice period: 15 days
+Current CTC: 5.5 Lacs per annum
+Expected CTC: 7 Lacs per annum

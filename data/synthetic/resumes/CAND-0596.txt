@@ -1,0 +1,41 @@
+Trisha Samwani
+DevOps Engineer
+
+CONTACT
+=======
+Email: trishasamwani10352@example.com
+Phone: +91 00000 10352
+Location: Hyd
+Preferred locations: Pune, Chennai
+
+KEY SKILLS
+==========
+Continuous Integration and Delivery, Linux, Docker, Kubernetes, AWS, Prometheus/Grafana
+
+PERSONAL DETAILS
+================
+Notice period: Available immediately
+Current CTC: 14.5 Lacs per annum
+Expected CTC: 19 Lacs per annum
+
+PROFESSIONAL SUMMARY
+====================
+DevOps Engineer with 6 years of experience. Main strengths: Continuous Integration and Delivery and Linux.
+
+WORK EXPERIENCE
+===============
+DevOps Engineer, Junovate Digital (06/2021 - Present)
+- Combined AWS and CICD to simplify a banking workflow.
+- Combined Unix/Linux and Docker to simplify a insurance workflow.
+Associate Cloud DevOps Engineer, Nexvanta Labs (12/2020 - 05/2021)
+- Led a migration effort covering K8s as well as Observability (Prometheus, Grafana).
+- Prepared weekly status updates for project leadership.
+
+CERTIFICATIONS
+==============
+Certified Kubernetes Administrator
+AWS Certified Solutions Architect - Associate
+
+EDUCATION
+=========
+B.E. Electronics, Eastgate College of Engineering, 2019

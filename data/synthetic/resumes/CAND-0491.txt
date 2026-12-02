@@ -1,0 +1,43 @@
+Vedika Sorodia
+Quality Assurance Lead
+
+CONTACT
+=======
+Email: vedika.sorodia10231@example.org
+Phone: +91 00000 10231
+Location: Hyderabad
+Preferred locations: Ahmedabad
+
+TECHNICAL SKILLS
+================
+QA Automation, Atlassian Jira, Postman API testing, Agile, Load Testing, SQL, Python 3
+
+PERSONAL DETAILS
+================
+Notice period: Immediate joiner
+Current CTC: 12 LPA
+Expected CTC: INR 16 LPA
+
+PROFESSIONAL SUMMARY
+====================
+5.2+ years in IT, currently working as Quality Assurance Lead. Comfortable with QA Automation and Atlassian Jira.
+
+EXPERIENCE
+==========
+Quality Assurance Lead, Hollowmere Technologies (Dec 2023 - Present)
+- Trained colleagues on Agile and documented the standard approach.
+- Worked hands-on with Python and Structured Query Language in a team of 10.
+Test Lead, Nimbora Analytics (Jun 2022 - Nov 2023)
+- Led a migration effort covering Test Automation as well as REST API testing.
+- Prepared weekly status updates for project leadership.
+Associate Test Lead, Zyphora Digital (Oct 2021 - May 2022)
+- Combined JIRA and Load Testing to simplify a retail workflow.
+- Received an internal recognition award for consistent delivery.
+
+CERTIFICATIONS
+==============
+Certified ScrumMaster
+
+EDUCATION
+=========
+B.E. Information Technology, Narmada Plains University, 2021

@@ -1,0 +1,29 @@
+Advait Velunde
+QA Lead
+
+[Contact]
+Email: advaitvelunde10569@example.org
+Phone: 0000010569
+Location: Gurgaon
+
+[Personal Details]
+Notice period: 30 Days
+Current CTC: INR 21.5 LPA
+Expected CTC: 30 LPA
+
+[Summary]
+QA Lead with 11.9 years of experience. Main strengths: Test Planning and Management and QA Automation.
+
+[Experience]
+QA Lead, Skellig Solutions (Nov 2016 - Present)
+- Worked hands-on with Atlassian Jira and Test Management in a team of 7.
+- Combined REST API testing and Automation Testing to simplify a retail workflow.
+Associate Test Lead, Vantreo Analytics (Jan 2015 - Oct 2016)
+- Delivered client work using Load Testing across several release cycles.
+- Prepared weekly status updates for project leadership.
+
+[Key Skills]
+Test Planning and Management, QA Automation, JIRA, API Testing, Load Testing
+
+[Education]
+B.Tech Computer Science, Aravalli Technical University, 2014

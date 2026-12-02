@@ -1,0 +1,35 @@
+Shreya Ishavat
+Data Platform Engineer
+
+CONTACT
+-------
+Email: shreya.ishavat10323@example.org
+Phone: +91-00000-10323
+Location: Hyd
+
+SUMMARY
+-------
+Results-focused Data Platform Engineer (7.1 yrs). Hands-on in SQL, Data Pipelines.
+
+KEY SKILLS
+----------
+SQL | Data Pipelines | Python 3 | Airflow
+Data Modeling | dbt Core
+
+EMPLOYMENT HISTORY
+------------------
+Data Platform Engineer, Delphora Analytics (Nov 2019 - Present)
+- Owned the Data Modelling workstream for a retail customer.
+- Combined ELT/ETL and dbt to simplify a life sciences workflow.
+- Worked hands-on with Apache Airflow and Python in a team of 11.
+- Handled day-to-day responsibilities involving SQL querying.
+
+EDUCATION
+---------
+B.E. Information Technology, Sahyadri Valley Institute of Technology, 2019
+
+PERSONAL DETAILS
+----------------
+Notice period: 3 months
+Current CTC: 19 LPA
+Expected CTC: INR 23.5 LPA

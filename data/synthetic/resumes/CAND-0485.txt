@@ -1,0 +1,39 @@
+Suhani Bhanirka
+Data Platform Engineer
+
+CONTACT
+*******
+Email: suhani.bhanirka10171@example.org
+Phone: +91 00000 10171
+Location: Hyderabad
+
+CORE COMPETENCIES
+*****************
+Structured Query Language, Extract Transform Load, Python, Apache Spark, Airflow, AWS, Dimensional Modelling, Kafka, dbt Core, MS Azure
+
+PERSONAL DETAILS
+****************
+Notice period: 15 Days
+Current CTC: 14 LPA
+Expected CTC: 20 Lacs per annum
+
+PROFESSIONAL SUMMARY
+********************
+5.6+ years in IT, currently working as Data Platform Engineer. Comfortable with Structured Query Language and Extract Transform Load.
+
+WORK EXPERIENCE
+***************
+Data Platform Engineer, Fernquist Systems (Nov 2023 - Present)
+- Trained colleagues on Azure and documented the standard approach.
+- Combined dbt and Dimensional Modelling to simplify a banking workflow.
+- Trained colleagues on Amazon Web Services and documented the standard approach.
+Data Platform Engineer, Galvyre Labs (Apr 2022 - Oct 2023)
+- Delivered client work using Python programming across several release cycles.
+- Delivered client work using Structured Query Language across several release cycles.
+Associate Big Data Engineer, Vantreo Analytics (May 2021 - Mar 2022)
+- Worked hands-on with Spark and Airflow in a team of 9.
+- Combined Extract Transform Load and Apache Kafka to simplify a banking workflow.
+
+EDUCATION
+*********
+B.E. Electronics, Narmada Plains University, 2020

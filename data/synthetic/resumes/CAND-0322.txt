@@ -1,0 +1,50 @@
+Tanmay Haresh
+Veeva Vault Consultant
+
+CONTACT
+=======
+Email: tanmay.haresh10105@example.com
+Phone: 0000010105
+Location: Gurugram
+Preferred locations: Bengaluru, Kolkata
+
+PROFILE
+=======
+13.1+ years in IT, currently working as Veeva Vault Consultant. Comfortable with Vault (Veeva) and Veeva Vault configuration.
+
+KEY SKILLS
+==========
+Vault (Veeva) | Veeva Vault configuration | QualityDocs | VQL
+JIRA
+
+EXPERIENCE
+==========
+Veeva Vault Consultant, Junovate Digital (02/2025 - Present)
+- Trained colleagues on Vault (Veeva) and documented the standard approach.
+- Prepared weekly status updates for project leadership.
+Veeva Vault Developer, Skellig Solutions (10/2024 - 01/2025)
+- Combined Atlassian Jira and Vault Config to simplify a healthcare workflow.
+- Coordinated with onshore and offshore teams on priorities.
+Veeva Vault Consultant, Larkspire Solutions (07/2021 - 09/2024)
+- Worked hands-on with QualityDocs and Vault Query Language in a team of 6.
+- Mentored new joiners and reviewed their work.
+Veeva Vault Developer, Yarrowic Digital (05/2018 - 06/2021)
+- Received an internal recognition award for consistent delivery.
+- Coordinated with onshore and offshore teams on priorities.
+Associate Veeva Vault Developer, Drosant Softworks (11/2013 - 04/2018)
+- Mentored new joiners and reviewed their work.
+- Prepared weekly status updates for project leadership.
+
+EDUCATION
+=========
+B.Sc Computer Science, Lotus Park College of Computer Applications, 2013
+
+CERTIFICATIONS
+==============
+Veeva Vault White Belt
+
+PERSONAL DETAILS
+================
+Notice period: 60 days
+Current CTC: INR 30 LPA
+Expected CTC: 37.5 Lacs per annum

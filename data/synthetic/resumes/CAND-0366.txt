@@ -1,0 +1,30 @@
+Sahil Udavat
+Service Desk Analyst
+
+[Contact]
+Email: sahil_udavat10420@example.com
+Phone: +91 00000 10420
+Location: Bengaluru
+Preferred locations: Pune, Kolkata
+
+[Personal Details]
+Notice period: 15 Days
+Current CTC: 6 LPA
+Expected CTC: INR 7 LPA
+
+[Profile]
+Service Desk Analyst with 4.4 years of experience. Main strengths: End User Support and Incident Management.
+
+[Employment History]
+Service Desk Analyst, Tavrella Softworks (Dec 2024 - Present)
+- Worked hands-on with AD administration and O365 in a team of 8.
+- Coordinated with onshore and offshore teams on priorities.
+Associate Service Desk Engineer, Ravelon Technologies (Jul 2022 - Nov 2024)
+- Combined Incident Management and End User Support to simplify a insurance workflow.
+- Mentored new joiners and reviewed their work.
+
+[Core Competencies]
+End User Support | Incident Management | O365 | Active Directory
+
+[Education]
+BCA, Sahyadri Valley Institute of Technology, 2021

@@ -1,0 +1,38 @@
+Ruchi Lokanesh
+QA Lead
+
+CONTACT
+-------
+Email: ruchilokanesh10112@example.com
+Phone: +91 00000 10112
+Location: Hyderabad
+
+PROFILE
+-------
+Results-focused QA Lead (9.7 yrs). Hands-on in QA Management, Automation Testing.
+
+SKILLS
+------
+QA Management | Automation Testing | Agile | Atlassian Jira
+Python programming
+
+EXPERIENCE
+----------
+QA Lead, Delphora Analytics (04/2017 - Present)
+- Trained colleagues on Python and documented the standard approach.
+- Worked hands-on with Agile and Test Management in a team of 8.
+- Worked hands-on with Atlassian Jira and Test Automation in a team of 10.
+
+EDUCATION
+---------
+BCA, Deccan Ridge University, 2017
+
+CERTIFICATIONS
+--------------
+Certified ScrumMaster
+
+PERSONAL DETAILS
+----------------
+Notice period: 30 Days
+Current CTC: 24 LPA
+Expected CTC: 33.5 LPA

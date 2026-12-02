@@ -1,0 +1,28 @@
+Aarav Madanesh
+IT Support Engineer
+
+[Contact]
+Email: aarav_madanesh10177@example.org
+Location: Ahmedabad
+
+[Personal Details]
+Notice period: 45 Days
+Current CTC: 6.5 LPA
+Expected CTC: 8 Lacs per annum
+
+[Professional Summary]
+Results-focused IT Support Engineer (4.9 yrs). Hands-on in L1/L2 Support, Incident Handling.
+
+[Employment History]
+IT Support Engineer, Cobryn Softworks (05/2023 - Present)
+- Worked hands-on with ITIL v4 and Incident Handling in a team of 12.
+- Coordinated with onshore and offshore teams on priorities.
+Associate Service Desk Analyst, Kyntra Infotech (01/2022 - 04/2023)
+- Worked hands-on with End User Support and Service Now in a team of 9.
+- Mentored new joiners and reviewed their work.
+
+[Core Competencies]
+L1/L2 Support, Incident Handling, ITIL Foundation practices, ServiceNow
+
+[Education]
+BCA, Aravalli Technical University, 2021

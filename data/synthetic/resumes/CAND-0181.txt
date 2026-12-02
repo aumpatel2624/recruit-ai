@@ -1,0 +1,36 @@
+Rohan Kulapure
+QA Lead
+
+CONTACT
+=======
+Email: rohan.kulapure10264@example.com
+Phone: +91-00000-10264
+Location: Mumbai
+
+TECHNICAL SKILLS
+================
+Test Planning and Management | QA Automation | Selenium WebDriver | API Testing
+JIRA | Continuous Integration and Delivery | Python 3
+
+PERSONAL DETAILS
+================
+Notice period: 30 Days
+Current CTC: 13 Lacs per annum
+Expected CTC: INR 16 LPA
+
+PROFILE
+=======
+QA Lead with 5.3 years of experience. Main strengths: Test Planning and Management and QA Automation.
+
+WORK EXPERIENCE
+===============
+QA Lead, Delphora Analytics (09/2024 - Present)
+- Led a migration effort covering API Testing as well as Python 3.
+- Led a migration effort covering JIRA as well as QA Management.
+Associate Quality Assurance Lead, Jorvale Digital (08/2021 - 08/2024)
+- Handled day-to-day responsibilities involving Automation Testing.
+- Led a migration effort covering Selenium WebDriver as well as CICD.
+
+EDUCATION
+=========
+BCA, Coastal Crescent Institute of Science, 2021

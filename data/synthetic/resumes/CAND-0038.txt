@@ -1,0 +1,40 @@
+Vedika Talavat
+Salesforce Consultant
+
+CONTACT
+=======
+Email: vedika_talavat10298@example.com
+Phone: 0000010298
+Location: Bengaluru
+Preferred locations: Noida, Ahmedabad
+
+TECHNICAL SKILLS
+================
+SFDC | Apex | Service Cloud | SFDC Sales Cloud
+LWC | SQL querying
+
+PERSONAL DETAILS
+================
+Notice period: 15 days
+Current CTC: 28 Lacs per annum
+Expected CTC: INR 35.5 LPA
+
+SUMMARY
+=======
+Salesforce Consultant with 12.8 years of experience. Main strengths: SFDC and Apex.
+
+EMPLOYMENT HISTORY
+==================
+Salesforce Consultant, Mistralyn Systems (10/2021 - Present)
+- Led a migration effort covering Apex programming as well as Service Cloud.
+- Improved turnaround time by about 40% through better use of SFDC.
+SFDC Developer, Skellig Solutions (04/2021 - 09/2021)
+- Led a migration effort covering SFDC Sales Cloud as well as SQL.
+- Mentored new joiners and reviewed their work.
+Associate Salesforce Developer, Corvexis Labs (02/2014 - 03/2021)
+- Handled day-to-day responsibilities involving Lightning Web Components.
+- Received an internal recognition award for consistent delivery.
+
+EDUCATION
+=========
+MCA, Eastgate College of Engineering, 2013

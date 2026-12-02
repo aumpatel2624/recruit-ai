@@ -1,0 +1,36 @@
+Chirag Nadellor
+QA Lead
+
+[Contact]
+Email: chirag.nadellor10474@example.com
+Phone: 0000010474
+Location: Bangalore
+Open to relocation
+
+[Personal Details]
+Notice period: 2 months
+Current CTC: 12 Lacs per annum
+Expected CTC: 15.5 LPA
+
+[Profile]
+5.8+ years in IT, currently working as QA Lead. Comfortable with Test Planning and Management and Selenium WebDriver.
+
+[Experience]
+QA Lead, Ravelon Technologies (03/2026 - Present)
+- Improved turnaround time by about 20% through better use of Atlassian Jira.
+- Owned the CI/CD workstream for a healthcare customer.
+QA Lead, Ambrivo Systems (07/2024 - 02/2026)
+- Worked hands-on with Selenium and Python 3 in a team of 10.
+- Owned the Structured Query Language workstream for a telecom customer.
+Associate Test Lead, Axiloom Solutions (02/2021 - 06/2024)
+- Worked hands-on with JMeter and Agile in a team of 5.
+- Owned the Test Planning and Management workstream for a healthcare customer.
+
+[Core Competencies]
+Test Planning and Management, Selenium WebDriver, Agile, JIRA, Load Testing, CI/CD, SQL querying, Python programming
+
+[Education]
+B.E. Electronics, Narmada Plains University, 2021
+
+[Certifications]
+Certified ScrumMaster

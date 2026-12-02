@@ -1,0 +1,35 @@
+Sanya Parodia
+Cloud DevOps Engineer
+
+[Contact]
+Email: sanyaparodia10255@example.com
+Phone: +91 00000 10255
+Location: Ahmedabad
+
+[Personal Details]
+Notice period: Immediate joiner
+Current CTC: INR 19.5 LPA
+Expected CTC: INR 24 LPA
+
+[Profile]
+Results-focused Cloud DevOps Engineer (8.1 yrs). Hands-on in CICD, Linux administration.
+
+[Work Experience]
+Cloud DevOps Engineer, Tavrella Softworks (06/2025 - Present)
+- Led a migration effort covering TF (Terraform) as well as Docker.
+- Received an internal recognition award for consistent delivery.
+DevOps Engineer, Ixenta Softworks (09/2024 - 05/2025)
+- Combined Linux and Amazon Web Services to simplify a banking workflow.
+- Mentored new joiners and reviewed their work.
+Cloud DevOps Engineer, Orvanta Technologies (01/2020 - 08/2024)
+- Worked hands-on with CICD and Jenkins in a team of 10.
+- Prepared weekly status updates for project leadership.
+Associate DevOps Engineer, Nimbora Analytics (11/2018 - 12/2019)
+- Prepared weekly status updates for project leadership.
+- Coordinated with onshore and offshore teams on priorities.
+
+[Technical Skills]
+CICD, Linux administration, AWS, Docker containers, Terraform IaC, Jenkins
+
+[Education]
+MCA, Sahyadri Valley Institute of Technology, 2017

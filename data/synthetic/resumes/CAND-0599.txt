@@ -1,0 +1,41 @@
+Keyur Vishapure
+Big Data Engineer
+
+CONTACT
+=======
+Email: keyur.vishapure10398@example.org
+Phone: +91 00000 10398
+Location: Indore
+Preferred locations: Pune, Navi Mumbai
+Willing to relocate
+
+SKILLS
+======
+SQL | Extract Transform Load | Python programming | PySpark
+Airflow | Amazon Web Services | Data Modeling | DBX
+
+PERSONAL DETAILS
+================
+Notice period: 30 Days
+Current CTC: 13.5 Lacs per annum
+Expected CTC: 19 Lacs per annum
+
+SUMMARY
+=======
+5.2+ years in IT, currently working as Big Data Engineer. Comfortable with SQL and Extract Transform Load.
+
+EXPERIENCE
+==========
+Big Data Engineer, Nexvanta Labs (May 2024 - Present)
+- Led a migration effort covering Apache Spark as well as Apache Airflow.
+- Handled day-to-day responsibilities involving Amazon Web Services.
+Data Platform Engineer, Plenaris Infotech (Feb 2023 - Apr 2024)
+- Led a migration effort covering SQL as well as Python 3.
+- Combined Azure Databricks and Dimensional Modelling to simplify a healthcare workflow.
+Associate Big Data Engineer, Hollowmere Technologies (Oct 2021 - Jan 2023)
+- Handled day-to-day responsibilities involving ETL.
+- Received an internal recognition award for consistent delivery.
+
+EDUCATION
+=========
+MBA (Systems), Lotus Park College of Computer Applications, 2020

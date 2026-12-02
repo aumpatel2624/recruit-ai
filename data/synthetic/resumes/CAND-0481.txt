@@ -1,0 +1,43 @@
+Imran Soroshi
+Quality Assurance Lead
+
+CONTACT
+-------
+Email: imran_soroshi10077@example.com
+Phone: 0000010077
+Location: Kochi
+Open to relocation
+
+PROFESSIONAL SUMMARY
+--------------------
+10.7+ years in IT, currently working as Quality Assurance Lead. Comfortable with Test Management and Test Automation.
+
+KEY SKILLS
+----------
+Test Management, Test Automation, Selenium WebDriver, Atlassian Jira, Postman API testing, Agile, Structured Query Language
+
+EXPERIENCE
+----------
+Quality Assurance Lead, Nexvanta Labs (06/2026 - Present)
+- Worked hands-on with Agile and API Testing in a team of 7.
+- Handled day-to-day responsibilities involving QA Management.
+QA Lead, Quillora Systems (10/2019 - 05/2026)
+- Combined Selenium and Atlassian Jira to simplify a logistics workflow.
+- Handled day-to-day responsibilities involving QA Automation.
+Associate Quality Assurance Lead, Ibexora Softworks (04/2016 - 09/2019)
+- Delivered client work using SQL querying across several release cycles.
+- Received an internal recognition award for consistent delivery.
+
+EDUCATION
+---------
+MBA (Systems), Coastal Crescent Institute of Science, 2016
+
+CERTIFICATIONS
+--------------
+Certified ScrumMaster
+
+PERSONAL DETAILS
+----------------
+Notice period: 15 days
+Current CTC: 26.5 LPA
+Expected CTC: 31.5 LPA

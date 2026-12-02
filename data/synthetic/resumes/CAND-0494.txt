@@ -1,0 +1,38 @@
+Vihaan Nadanesh
+Test Lead
+
+CONTACT
+*******
+Email: vihaan_nadanesh10512@example.com
+Phone: 0000010512
+Location: Bangalore
+
+TECHNICAL SKILLS
+****************
+Test Management, QA Automation, Selenium WebDriver, JIRA, API Testing, Scrum, Load Testing
+
+PERSONAL DETAILS
+****************
+Notice period: 90 days
+Current CTC: 18 LPA
+Expected CTC: 24 LPA
+
+SUMMARY
+*******
+Results-focused Test Lead (9.4 yrs). Hands-on in Test Management, QA Automation.
+
+EXPERIENCE
+**********
+Test Lead, Ibexora Softworks (Dec 2023 - Present)
+- Handled day-to-day responsibilities involving Test Automation.
+- Led a migration effort covering JIRA as well as Selenium WebDriver.
+Freelance Consultant, Fernquist Systems (Sep 2017 - Nov 2018)
+- Trained colleagues on Performance Testing and documented the standard approach.
+- Owned the API Testing workstream for a telecom customer.
+Associate Quality Assurance Lead, Brimstack Technologies (Jul 2017 - Nov 2023)
+- Led a migration effort covering Agile as well as Test Management.
+- Mentored new joiners and reviewed their work.
+
+EDUCATION
+*********
+BCA, Greenfield National Institute, 2017

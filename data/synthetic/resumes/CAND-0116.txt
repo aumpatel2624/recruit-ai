@@ -1,0 +1,36 @@
+Tanmay Madirka
+Quality Assurance Lead
+
+CONTACT
+-------
+Email: tanmay.madirka10563@example.com
+Phone: 0000010563
+Location: Ahmedabad
+Open to relocation
+
+PROFESSIONAL SUMMARY
+--------------------
+Results-focused Quality Assurance Lead (7.7 yrs). Hands-on in Test Planning and Management, Test Automation.
+
+SKILLS
+------
+Test Planning and Management, Test Automation, Selenium WebDriver, Scrum, Atlassian Jira, CICD
+
+EMPLOYMENT HISTORY
+------------------
+Quality Assurance Lead, Triveska Digital (Nov 2023 - Present)
+- Owned the QA Management workstream for a banking customer.
+- Combined Selenium WebDriver and JIRA to simplify a healthcare workflow.
+Associate Test Lead, Hollowmere Technologies (Apr 2019 - Oct 2023)
+- Owned the Continuous Integration and Delivery workstream for a insurance customer.
+- Combined QA Automation and Agile to simplify a retail workflow.
+
+EDUCATION
+---------
+B.E. Information Technology, Greenfield National Institute, 2019
+
+PERSONAL DETAILS
+----------------
+Notice period: 30 Days
+Current CTC: INR 18.5 LPA
+Expected CTC: 22 Lacs per annum

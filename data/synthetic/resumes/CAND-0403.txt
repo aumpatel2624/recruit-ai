@@ -1,0 +1,32 @@
+Uday Kuliyal
+Snowflake Developer
+
+[Contact]
+Email: uday_kuliyal10460@example.com
+Phone: 0000010460
+Location: Bengaluru
+
+[Personal Details]
+Notice period: 45 days
+Current CTC: 16 Lacs per annum
+Expected CTC: INR 19 LPA
+
+[Professional Summary]
+Results-focused Snowflake Developer (6.8 yrs). Hands-on in Snowflake Data Cloud, SQL.
+
+[Work Experience]
+Snowflake Developer, Marvexa Labs (Feb 2020 - Present)
+- Delivered client work using Dimensional Modelling across several release cycles.
+- Worked hands-on with Query Optimisation and SQL querying in a team of 8.
+- Improved turnaround time by about 15% through better use of Snowflake Data Cloud.
+- Combined Snowflake SQL scripting and Snowpipe to simplify a healthcare workflow.
+
+[Skills]
+Snowflake Data Cloud | SQL | Data Modeling | Snowflake SQL scripting
+Snowpipe | Performance Tuning
+
+[Education]
+B.E. Information Technology, Sahyadri Valley Institute of Technology, 2020
+
+[Certifications]
+SnowPro Core Certification

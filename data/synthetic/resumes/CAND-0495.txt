@@ -1,0 +1,47 @@
+Vidhi Kankaran
+AI/ML Engineer
+
+CONTACT
+*******
+Email: vidhi.kankaran10267@example.com
+Phone: +91 00000 10267
+Location: Kochi
+Preferred locations: Hyderabad
+Willing to relocate
+
+SUMMARY
+*******
+Results-focused AI/ML Engineer (11.5 yrs). Hands-on in Python 3, ML.
+
+CORE COMPETENCIES
+*****************
+Python 3 | ML | Neural Networks | Retrieval Augmented Generation
+Natural Language Processing | Structured Query Language | Docker containers
+
+EXPERIENCE
+**********
+AI/ML Engineer, Galvyre Labs (Apr 2019 - Present)
+- Led a migration effort covering Python as well as Docker containers.
+- Coordinated with onshore and offshore teams on priorities.
+AI Engineer, Plenaris Infotech (Jan 2018 - Mar 2019)
+- Combined Structured Query Language and Deep Learning to simplify a retail workflow.
+- Coordinated with onshore and offshore teams on priorities.
+GenAI Engineer, Jorvale Digital (Apr 2017 - Dec 2017)
+- Worked hands-on with NLP and Machine Learning in a team of 9.
+- Prepared weekly status updates for project leadership.
+Machine Learning Engineer, Orvanta Technologies (Dec 2015 - Mar 2017)
+- Trained colleagues on Retrieval-Augmented Generation and documented the standard approach.
+- Mentored new joiners and reviewed their work.
+Associate Machine Learning Engineer, Vantreo Analytics (Jun 2015 - Nov 2015)
+- Prepared weekly status updates for project leadership.
+- Coordinated with onshore and offshore teams on priorities.
+
+EDUCATION
+*********
+MCA, Coastal Crescent Institute of Science, 2015
+
+PERSONAL DETAILS
+****************
+Notice period: 45 Days
+Current CTC: 35 Lacs per annum
+Expected CTC: 46 Lacs per annum

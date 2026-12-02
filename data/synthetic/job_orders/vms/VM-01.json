@@ -1,0 +1,87 @@
+{
+  "system": "GridHire VMS (fictional)",
+  "exported_on": "2026-11-30",
+  "client": "Meridale Freight",
+  "requisitions": [
+    {
+      "requisition_id": "MER-5041",
+      "job_title": "DevOps Engineer",
+      "openings": 5,
+      "opened_on": "2026-11-16",
+      "min_experience_years": 5,
+      "max_experience_years": 10,
+      "mandatory_skills": [
+        "Continuous Integration and Delivery",
+        "Unix/Linux",
+        "TF (Terraform)",
+        "K8s"
+      ],
+      "preferred_skills": [
+        "Docker",
+        "Python 3"
+      ],
+      "work_location": "Bengaluru",
+      "work_mode": "hybrid",
+      "max_budget_lpa": 29,
+      "immediate_joiner": false,
+      "close_within_days": null,
+      "max_notice_days": null,
+      "urgent": false,
+      "vendor_tier": "Tier 2",
+      "engagement_type": "Contract"
+    },
+    {
+      "requisition_id": "MER-6038",
+      "job_title": "Senior Product Owner",
+      "openings": 3,
+      "opened_on": "2026-11-23",
+      "min_experience_years": 7,
+      "max_experience_years": 11,
+      "mandatory_skills": [
+        "Backlog Management",
+        "Agile",
+        "JIRA",
+        "Product Roadmap Planning"
+      ],
+      "preferred_skills": [
+        "Salesforce CRM",
+        "Stakeholder Management"
+      ],
+      "work_location": "Bengaluru",
+      "work_mode": "hybrid",
+      "max_budget_lpa": 36,
+      "immediate_joiner": true,
+      "close_within_days": null,
+      "max_notice_days": null,
+      "urgent": false,
+      "vendor_tier": "Tier 2",
+      "engagement_type": "Contract"
+    },
+    {
+      "requisition_id": "MER-1363",
+      "job_title": "Data Engineer",
+      "openings": 1,
+      "opened_on": "2026-11-17",
+      "min_experience_years": 5,
+      "max_experience_years": 10,
+      "mandatory_skills": [
+        "SQL",
+        "ETL",
+        "Python"
+      ],
+      "preferred_skills": [
+        "Docker containers",
+        "Data Build Tool"
+      ],
+      "work_location": "Hyderabad",
+      "work_mode": "hybrid",
+      "max_budget_lpa": 28,
+      "immediate_joiner": false,
+      "close_within_days": null,
+      "max_notice_days": null,
+      "urgent": false,
+      "vendor_tier": "Tier 1",
+      "engagement_type": "Contract"
+    }
+  ]
+}

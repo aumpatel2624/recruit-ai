@@ -1,0 +1,38 @@
+Mihir Chanapure
+QA Lead
+
+CONTACT
+-------
+Email: mihir_chanapure10060@example.com
+Phone: +91-00000-10060
+Location: Gurugram
+
+SUMMARY
+-------
+QA Lead with 14 years of experience. Main strengths: Test Planning and Management and Automation Testing.
+
+CORE COMPETENCIES
+-----------------
+Test Planning and Management | Automation Testing | JIRA | Selenium WebDriver
+Agile
+
+WORK EXPERIENCE
+---------------
+QA Lead, Ambrivo Systems (Dec 2012 - Present)
+- Combined Test Planning and Management and JIRA to simplify a banking workflow.
+- Worked hands-on with Agile and Test Automation in a team of 5.
+- Delivered client work using Selenium across several release cycles.
+
+EDUCATION
+---------
+BCA, Aravalli Technical University, 2011
+
+CERTIFICATIONS
+--------------
+Certified ScrumMaster
+
+PERSONAL DETAILS
+----------------
+Notice period: 45 days
+Current CTC: INR 22 LPA
+Expected CTC: 29.5 LPA

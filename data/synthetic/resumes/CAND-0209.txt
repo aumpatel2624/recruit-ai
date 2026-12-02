@@ -1,0 +1,30 @@
+Ananya Ravirka
+Senior Product Owner
+
+[Contact]
+Email: ananyaravirka10113@example.org
+Phone: +91 00000 10113
+Location: Bengaluru
+
+[Personal Details]
+Notice period: 15 days
+Current CTC: 27 Lacs per annum
+Expected CTC: INR 32.5 LPA
+
+[Summary]
+10.6+ years in IT, currently working as Senior Product Owner. Comfortable with Backlog Management and Agile.
+
+[Work Experience]
+Senior Product Owner, Ibexora Softworks (May 2016 - Present)
+- Handled day-to-day responsibilities involving SnowSQL.
+- Combined Roadmapping and SQL querying to simplify a telecom workflow.
+- Led a migration effort covering Agile/Scrum as well as User Story Writing.
+- Led a migration effort covering Backlog Management as well as Stakeholder Engagement.
+- Handled day-to-day responsibilities involving SFDC.
+
+[Core Competencies]
+Backlog Management | Agile | Roadmapping | Stakeholder Management
+User Story Writing | SQL | SFDC | Snowflake SQL scripting
+
+[Education]
+B.Sc Computer Science, Lotus Park College of Computer Applications, 2016

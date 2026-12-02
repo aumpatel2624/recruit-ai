@@ -1,0 +1,38 @@
+Simran Chanavat
+Salesforce Consultant
+
+CONTACT
+-------
+Email: simran.chanavat10097@example.org
+Phone: +91-00000-10097
+Location: Chennai
+Preferred locations: Mumbai, Ahmedabad
+
+TECHNICAL SKILLS
+----------------
+Salesforce CRM | Apex | Lightning Web Components | SOQL
+SFDC Sales Cloud | SFDC Service Cloud | Structured Query Language
+
+PERSONAL DETAILS
+----------------
+Notice period: 30 Days
+Current CTC: 11.5 LPA
+Expected CTC: 15.5 LPA
+
+PROFESSIONAL SUMMARY
+--------------------
+Salesforce Consultant with 3.4 years of experience. Main strengths: Salesforce CRM and Apex.
+
+WORK EXPERIENCE
+---------------
+Salesforce Consultant, Heliqon Systems (08/2024 - Present)
+- Improved turnaround time by about 25% through better use of SFDC Sales Cloud.
+- Combined Salesforce CRM and Apex programming to simplify a banking workflow.
+- Improved turnaround time by about 30% through better use of Service Cloud.
+Associate Salesforce Developer, Skellig Solutions (07/2023 - 07/2024)
+- Delivered client work using SOQL across several release cycles.
+- Worked hands-on with SQL querying and LWC in a team of 11.
+
+EDUCATION
+---------
+B.Sc Computer Science, Sahyadri Valley Institute of Technology, 2023

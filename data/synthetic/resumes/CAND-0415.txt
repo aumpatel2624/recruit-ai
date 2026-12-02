@@ -1,0 +1,31 @@
+Aarav Talapure
+DevOps Engineer
+
+[Contact]
+Email: aarav_talapure10257@example.com
+Phone: +91-00000-10257
+Location: Hyd
+
+[Personal Details]
+Notice period: 60 days
+Current CTC: 24.5 LPA
+Expected CTC: INR 29 LPA
+
+[Summary]
+DevOps Engineer with 9.9 years of experience. Main strengths: Continuous Integration and Delivery and Unix/Linux.
+
+[Experience]
+DevOps Engineer, Triveska Digital (Nov 2022 - Present)
+- Trained colleagues on Jenkins pipelines and documented the standard approach.
+- Led a migration effort covering Docker as well as CICD.
+- Worked hands-on with Service Now and Linux in a team of 8.
+Associate DevOps Engineer, Ravelon Technologies (Jan 2017 - Oct 2022)
+- Trained colleagues on TF (Terraform) and documented the standard approach.
+- Owned the Python programming workstream for a telecom customer.
+
+[Core Competencies]
+Continuous Integration and Delivery | Unix/Linux | Docker containers | TF (Terraform)
+Jenkins | Python programming | SNOW ticketing
+
+[Education]
+MCA, Aravalli Technical University, 2017

@@ -1,0 +1,39 @@
+Varun Moresh
+Data Engineer
+
+CONTACT
+*******
+Email: varun_moresh10351@example.org
+Phone: +91-00000-10351
+Location: Navi Mumbai
+
+PROFESSIONAL SUMMARY
+********************
+3.2+ years in IT, currently working as Data Engineer. Comfortable with SQL and ETL.
+
+SKILLS
+******
+SQL, ETL, PySpark, Data Modeling, Python 3, dbt, Microsoft Azure, Docker, Service Cloud
+
+WORK EXPERIENCE
+***************
+Data Engineer, Kyntra Infotech (10/2023 - Present)
+- Combined Service Cloud and Extract Transform Load to simplify a retail workflow.
+- Worked hands-on with Docker and Apache Spark in a team of 11.
+- Delivered client work using Data Modelling across several release cycles.
+- Led a migration effort covering Python programming as well as Data Build Tool.
+- Combined SQL and Azure to simplify a insurance workflow.
+
+EDUCATION
+*********
+MCA, Lotus Park College of Computer Applications, 2022
+
+CERTIFICATIONS
+**************
+Microsoft Certified: Azure Fundamentals
+
+PERSONAL DETAILS
+****************
+Notice period: 60 Days
+Current CTC: 9 LPA
+Expected CTC: 10.5 Lacs per annum

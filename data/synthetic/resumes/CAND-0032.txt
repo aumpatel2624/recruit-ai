@@ -1,0 +1,32 @@
+Neha Udankar
+Snowflake Consultant
+
+[Contact]
+Email: neha.udankar10424@example.com
+Phone: +91-00000-10424
+Location: Bengaluru
+
+[Personal Details]
+Notice period: Immediate joiner
+Current CTC: 26.5 LPA
+Expected CTC: 32.5 Lacs per annum
+
+[Profile]
+Results-focused Snowflake Consultant (11 yrs). Hands-on in Snowflake, SQL.
+
+[Employment History]
+Snowflake Consultant, Olmeric Infotech (05/2020 - Present)
+- Owned the Snowflake Data Cloud workstream for a logistics customer.
+- Coordinated with onshore and offshore teams on priorities.
+Snowflake Developer, Umbrixa Analytics (09/2016 - 04/2020)
+- Worked hands-on with Structured Query Language and Data Build Tool in a team of 7.
+- Mentored new joiners and reviewed their work.
+Associate Snowflake Consultant, Quillora Systems (12/2015 - 08/2016)
+- Delivered client work using Snowflake SQL scripting across several release cycles.
+- Prepared weekly status updates for project leadership.
+
+[Technical Skills]
+Snowflake, SQL, Snowflake SQL scripting, dbt Core
+
+[Education]
+B.E. Electronics, Eastgate College of Engineering, 2015

@@ -1,0 +1,43 @@
+Yash Veliyal
+Test Lead
+
+CONTACT
+-------
+Email: yashveliyal10431@example.com
+Phone: +91-00000-10431
+Location: Pune
+Open to relocation
+
+TECHNICAL SKILLS
+----------------
+QA Management | Automation Testing | Selenium | REST API testing
+Agile | JIRA | Python | ML
+
+PERSONAL DETAILS
+----------------
+Notice period: 2 months
+Current CTC: INR 26.5 LPA
+Expected CTC: INR 37 LPA
+
+SUMMARY
+-------
+Results-focused Test Lead (13.4 yrs). Hands-on in QA Management, Automation Testing.
+
+WORK EXPERIENCE
+---------------
+Test Lead, Galvyre Labs (Feb 2023 - Present)
+- Combined Agile/Scrum and Test Management to simplify a logistics workflow.
+- Trained colleagues on Atlassian Jira and documented the standard approach.
+Quality Assurance Lead, Brimstack Technologies (Jan 2019 - Jan 2023)
+- Combined Python 3 and Postman API testing to simplify a telecom workflow.
+- Mentored new joiners and reviewed their work.
+Quality Assurance Lead, Drosant Softworks (Nov 2017 - Dec 2018)
+- Led a migration effort covering Test Automation as well as ML.
+- Mentored new joiners and reviewed their work.
+Associate Quality Assurance Lead, Cobryn Softworks (Jul 2013 - Oct 2017)
+- Handled day-to-day responsibilities involving Selenium WebDriver.
+- Prepared weekly status updates for project leadership.
+
+EDUCATION
+---------
+B.Sc Computer Science, Eastgate College of Engineering, 2013

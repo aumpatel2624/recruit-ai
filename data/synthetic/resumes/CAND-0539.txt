@@ -1,0 +1,35 @@
+Tanvi Kulesh
+Big Data Engineer
+
+CONTACT
+-------
+Email: tanvi.kulesh10483@example.com
+Phone: +91 00000 10483
+Location: Noida
+
+SUMMARY
+-------
+Results-focused Big Data Engineer (2.7 yrs). Hands-on in SQL, Data Pipelines.
+
+KEY SKILLS
+----------
+SQL, Data Pipelines, Data Modeling, Spark, Apache Airflow, Amazon Web Services, Docker containers
+
+EMPLOYMENT HISTORY
+------------------
+Big Data Engineer, Junovate Digital (Sep 2025 - Present)
+- Worked hands-on with Structured Query Language and Apache Spark in a team of 5.
+- Improved turnaround time by about 30% through better use of Amazon Web Services.
+Associate Data Platform Engineer, Hollowmere Technologies (Apr 2024 - Aug 2025)
+- Combined Docker containers and Data Pipelines to simplify a life sciences workflow.
+- Led a migration effort covering Airflow as well as Data Modeling.
+
+EDUCATION
+---------
+M.Tech Data Science, Lotus Park College of Computer Applications, 2024
+
+PERSONAL DETAILS
+----------------
+Notice period: 45 Days
+Current CTC: INR 8.5 LPA
+Expected CTC: INR 10 LPA

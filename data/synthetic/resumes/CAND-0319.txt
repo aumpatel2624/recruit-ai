@@ -1,0 +1,35 @@
+Meera Devankar
+AI Engineer
+
+[Contact]
+Email: meeradevankar10357@example.com
+Phone: +91-00000-10357
+Location: Hyd
+Willing to relocate
+
+[Personal Details]
+Notice period: 15 Days
+Current CTC: 10 LPA
+Expected CTC: INR 11.5 LPA
+
+[Professional Summary]
+2.6+ years in IT, currently working as AI Engineer. Comfortable with Python 3 and Machine Learning.
+
+[Employment History]
+AI Engineer, Vantreo Analytics (04/2026 - Present)
+- Owned the Natural Language Processing workstream for a healthcare customer.
+- Delivered client work using Neural Networks across several release cycles.
+- Delivered client work using Python across several release cycles.
+Associate AI/ML Engineer, Corvexis Labs (05/2024 - 03/2026)
+- Combined Machine Learning and Amazon Web Services to simplify a retail workflow.
+- Led a migration effort covering Vector Stores as well as Retrieval Augmented Generation.
+
+[Core Competencies]
+Python 3 | Machine Learning | Retrieval Augmented Generation | DL
+Natural Language Processing | Vector Stores | AWS
+
+[Education]
+B.Tech Computer Science, Deccan Ridge University, 2024
+
+[Certifications]
+AWS Certified Solutions Architect - Associate

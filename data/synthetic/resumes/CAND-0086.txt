@@ -1,0 +1,36 @@
+Trisha Ravunde
+Cloud DevOps Engineer
+
+[Contact]
+Email: trisha.ravunde10224@example.com
+Phone: 0000010224
+Location: Baroda
+Open to relocation
+
+[Personal Details]
+Notice period: 60 days
+Current CTC: 29.5 LPA
+Expected CTC: 36.5 LPA
+
+[Professional Summary]
+13.9+ years in IT, currently working as Cloud DevOps Engineer. Comfortable with Continuous Integration and Delivery and Linux.
+
+[Employment History]
+Cloud DevOps Engineer, Fernquist Systems (10/2016 - Present)
+- Improved turnaround time by about 40% through better use of Unix/Linux.
+- Owned the K8s workstream for a telecom customer.
+DevOps Engineer, Cindrel Solutions (05/2015 - 09/2016)
+- Owned the Microsoft Azure workstream for a life sciences customer.
+- Coordinated with onshore and offshore teams on priorities.
+Associate DevOps Engineer, Wrenlo Infotech (01/2013 - 04/2015)
+- Led a migration effort covering Amazon Web Services as well as Continuous Integration and Delivery.
+- Received an internal recognition award for consistent delivery.
+
+[Core Competencies]
+Continuous Integration and Delivery, Linux, Kubernetes, Amazon Web Services, Azure
+
+[Education]
+B.Sc Computer Science, Narmada Plains University, 2013
+
+[Certifications]
+Certified Kubernetes Administrator

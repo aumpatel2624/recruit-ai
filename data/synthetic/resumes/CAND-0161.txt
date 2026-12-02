@@ -1,0 +1,37 @@
+Eshan Morunde
+Data Platform Engineer
+
+CONTACT
+-------
+Email: eshan.morunde10027@example.com
+Phone: +91-00000-10027
+Location: Bengaluru
+Preferred locations: Kochi, Mumbai
+Willing to relocate
+
+PROFESSIONAL SUMMARY
+--------------------
+Results-focused Data Platform Engineer (4.2 yrs). Hands-on in Structured Query Language, ETL.
+
+SKILLS
+------
+Structured Query Language, ETL, Amazon Web Services, Dimensional Modelling, Airflow, Docker containers
+
+EMPLOYMENT HISTORY
+------------------
+Data Platform Engineer, Triveska Digital (Aug 2025 - Present)
+- Trained colleagues on ETL and documented the standard approach.
+- Combined Structured Query Language and Airflow to simplify a logistics workflow.
+Associate Big Data Engineer, Nexvanta Labs (Oct 2022 - Jul 2025)
+- Led a migration effort covering Data Modelling as well as Amazon Web Services.
+- Delivered client work using Docker containers across several release cycles.
+
+EDUCATION
+---------
+MBA (Systems), Narmada Plains University, 2022
+
+PERSONAL DETAILS
+----------------
+Notice period: 15 days
+Current CTC: 11 LPA
+Expected CTC: 13 LPA

@@ -1,0 +1,33 @@
+Riya Sorora
+Snowflake Data Engineer
+
+[Contact]
+Email: riya.sorora10292@example.org
+Phone: +91-00000-10292
+Location: Hyderabad
+
+[Personal Details]
+Notice period: 45 days
+Current CTC: 18.5 Lacs per annum
+Expected CTC: INR 23.5 LPA
+
+[Professional Summary]
+Results-focused Snowflake Data Engineer (6.4 yrs). Hands-on in Snowflake, SQL.
+
+[Work Experience]
+Snowflake Data Engineer, Marvexa Labs (Feb 2025 - Present)
+- Worked hands-on with Extract Transform Load and Microsoft Azure in a team of 5.
+- Worked hands-on with Data Modeling and Snowpipe in a team of 9.
+Snowflake Developer, Ibexora Softworks (Jan 2022 - Jan 2025)
+- Delivered client work using SnowSQL across several release cycles.
+- Worked hands-on with Structured Query Language and SnowflakeDB in a team of 11.
+Associate Snowflake Consultant, Olmeric Infotech (Jul 2020 - Dec 2021)
+- Trained colleagues on Query Optimization and documented the standard approach.
+- Coordinated with onshore and offshore teams on priorities.
+
+[Key Skills]
+Snowflake | SQL | Dimensional Modelling | Snowpipe
+Snowflake SQL scripting | Query Optimization | Extract Transform Load | MS Azure
+
+[Education]
+B.E. Electronics, Narmada Plains University, 2020

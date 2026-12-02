@@ -1,0 +1,35 @@
+Vedika Samankar
+Veeva Vault Consultant
+
+[Contact]
+Email: vedika.samankar10280@example.org
+Phone: +91-00000-10280
+Location: Chennai
+
+[Personal Details]
+Notice period: 30 Days
+Current CTC: INR 37 LPA
+Expected CTC: 43.5 LPA
+
+[Professional Summary]
+Results-focused Veeva Vault Consultant (12.8 yrs). Hands-on in Vault (Veeva), Veeva Vault configuration.
+
+[Work Experience]
+Veeva Vault Consultant, Nimbora Analytics (Mar 2023 - Present)
+- Trained colleagues on Agile and documented the standard approach.
+- Worked hands-on with Vault RIM and Vault QualityDocs in a team of 8.
+Veeva Vault Developer, Corvexis Labs (Mar 2021 - Feb 2023)
+- Combined Vault Configuration and Natural Language Processing to simplify a logistics workflow.
+- Owned the VQL workstream for a insurance customer.
+Associate Veeva Vault Developer, Tavrella Softworks (Feb 2014 - Feb 2021)
+- Combined CSV/CSA and VeevaVault to simplify a life sciences workflow.
+- Coordinated with onshore and offshore teams on priorities.
+
+[Core Competencies]
+Vault (Veeva), Veeva Vault configuration, Veeva QualityDocs, Computer System Validation, Veeva RIM, VQL, Agile/Scrum, NLP
+
+[Education]
+B.Tech Computer Science, Aravalli Technical University, 2013
+
+[Certifications]
+Certified ScrumMaster

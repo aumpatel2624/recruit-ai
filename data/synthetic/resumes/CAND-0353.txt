@@ -1,0 +1,36 @@
+Siddharth Lokkaran
+AI/ML Engineer
+
+CONTACT
+*******
+Email: siddharthlokkaran10275@example.com
+Phone: +91-00000-10275
+Location: Pune
+
+PROFILE
+*******
+12.6+ years in IT, currently working as AI/ML Engineer. Comfortable with Python 3 and Machine Learning.
+
+CORE COMPETENCIES
+*****************
+Python 3 | Machine Learning | Large Language Models | RAG
+DL | Py-Torch | Natural Language Processing | JMeter
+
+WORK EXPERIENCE
+***************
+AI/ML Engineer, Nexvanta Labs (May 2014 - Present)
+- Worked hands-on with Performance Testing and Python programming in a team of 6.
+- Worked hands-on with LLMs and NLP in a team of 9.
+- Improved turnaround time by about 40% through better use of Retrieval Augmented Generation.
+- Owned the Deep Learning workstream for a telecom customer.
+- Combined ML and Torch to simplify a telecom workflow.
+
+EDUCATION
+*********
+B.Tech Computer Science, Sahyadri Valley Institute of Technology, 2013
+
+PERSONAL DETAILS
+****************
+Notice period: 30 days
+Current CTC: 40 LPA
+Expected CTC: INR 50 LPA

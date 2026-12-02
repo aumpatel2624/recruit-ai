@@ -1,0 +1,38 @@
+Debjit Veloshi
+Salesforce Consultant
+
+CONTACT
+=======
+Email: debjit_veloshi10558@example.com
+Phone: +91 00000 10558
+Location: Chennai
+Preferred locations: Kochi, Ahmedabad
+Open to relocation
+
+SKILLS
+======
+Salesforce CRM | Apex programming | Service Cloud | SFDC Sales Cloud
+Lightning Web Components | Salesforce Object Query Language | JIRA | SQL
+
+PERSONAL DETAILS
+================
+Notice period: Immediate
+Current CTC: 27.5 LPA
+Expected CTC: 34.5 Lacs per annum
+
+PROFESSIONAL SUMMARY
+====================
+9.8+ years in IT, currently working as Salesforce Consultant. Comfortable with Salesforce CRM and Apex programming.
+
+WORK EXPERIENCE
+===============
+Salesforce Consultant, Plenaris Infotech (Feb 2017 - Present)
+- Combined Apex programming and SFDC Service Cloud to simplify a telecom workflow.
+- Delivered client work using SQL across several release cycles.
+- Combined Lightning Web Components and Sales Cloud to simplify a retail workflow.
+- Worked hands-on with SOQL and Salesforce CRM in a team of 7.
+- Owned the Atlassian Jira workstream for a healthcare customer.
+
+EDUCATION
+=========
+B.E. Information Technology, Narmada Plains University, 2017

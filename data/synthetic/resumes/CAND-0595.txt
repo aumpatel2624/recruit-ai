@@ -1,0 +1,36 @@
+Kavya Nadunde
+Snowflake Developer
+
+CONTACT
+-------
+Email: kavya.nadunde10307@example.com
+Phone: +91-00000-10307
+Location: Bengaluru
+Preferred locations: Kolkata
+
+TECHNICAL SKILLS
+----------------
+SnowflakeDB, Structured Query Language, Snowpipe, Snowflake SQL scripting, Query Optimisation, Data Modeling, dbt Core, Airflow
+
+PERSONAL DETAILS
+----------------
+Notice period: 15 Days
+Current CTC: 24.5 LPA
+Expected CTC: INR 30.5 LPA
+
+PROFESSIONAL SUMMARY
+--------------------
+Snowflake Developer with 10.7 years of experience. Main strengths: SnowflakeDB and Structured Query Language.
+
+WORK EXPERIENCE
+---------------
+Snowflake Developer, Delphora Analytics (04/2016 - Present)
+- Worked hands-on with Snowpipe ingestion and Data Modelling in a team of 12.
+- Combined Performance Tuning and dbt Core to simplify a banking workflow.
+- Combined Structured Query Language and Airflow to simplify a retail workflow.
+- Owned the SnowflakeDB workstream for a life sciences customer.
+- Improved turnaround time by about 25% through better use of SnowSQL.
+
+EDUCATION
+---------
+MCA, Coastal Crescent Institute of Science, 2015

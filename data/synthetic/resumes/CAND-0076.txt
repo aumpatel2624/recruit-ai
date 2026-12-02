@@ -1,0 +1,36 @@
+Nikhil Bhanavat
+Salesforce Consultant
+
+CONTACT
+-------
+Email: nikhilbhanavat10355@example.org
+Phone: +91-00000-10355
+Location: Bengaluru
+Preferred locations: Ahmedabad
+
+PROFILE
+-------
+Results-focused Salesforce Consultant (3.6 yrs). Hands-on in SFDC, Apex.
+
+TECHNICAL SKILLS
+----------------
+SFDC, Apex, Salesforce Object Query Language, LWC, Agile, JIRA
+
+EXPERIENCE
+----------
+Salesforce Consultant, Solvanta Solutions (05/2023 - Present)
+- Owned the Apex programming workstream for a insurance customer.
+- Delivered client work using Atlassian Jira across several release cycles.
+- Delivered client work using LWC across several release cycles.
+- Led a migration effort covering Agile/Scrum as well as SOQL.
+- Owned the Salesforce workstream for a retail customer.
+
+EDUCATION
+---------
+MBA (Systems), Aravalli Technical University, 2023
+
+PERSONAL DETAILS
+----------------
+Notice period: Available immediately
+Current CTC: 11.5 Lacs per annum
+Expected CTC: INR 15 LPA

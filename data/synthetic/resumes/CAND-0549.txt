@@ -1,0 +1,42 @@
+Radhika Bhanunde
+DevOps Engineer
+
+CONTACT
+*******
+Email: radhika_bhanunde10017@example.org
+Phone: +91-00000-10017
+Location: Ahmedabad
+Preferred locations: Indore
+
+CORE COMPETENCIES
+*****************
+Continuous Integration and Delivery | Linux | K8s | Docker
+Terraform | Amazon Web Services | Azure | Prometheus/Grafana
+
+PERSONAL DETAILS
+****************
+Notice period: Immediate
+Current CTC: 8.5 Lacs per annum
+Expected CTC: INR 12 LPA
+
+PROFILE
+*******
+DevOps Engineer with 3 years of experience. Main strengths: Continuous Integration and Delivery and Linux.
+
+EXPERIENCE
+**********
+DevOps Engineer, Nimbora Analytics (11/2025 - Present)
+- Combined Kubernetes and Amazon Web Services to simplify a life sciences workflow.
+- Delivered client work using CI/CD across several release cycles.
+- Combined Unix/Linux and Docker containers to simplify a insurance workflow.
+Associate Site Reliability Engineer, Umbrixa Analytics (12/2023 - 10/2025)
+- Led a migration effort covering MS Azure as well as TF (Terraform).
+- Improved turnaround time by about 15% through better use of Prometheus and Grafana.
+
+CERTIFICATIONS
+**************
+Certified Kubernetes Administrator
+
+EDUCATION
+*********
+MCA, Sahyadri Valley Institute of Technology, 2023

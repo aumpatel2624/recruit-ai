@@ -1,0 +1,34 @@
+Neha Kulanesh
+QA Lead
+
+CONTACT
+*******
+Email: nehakulanesh10395@example.org
+Phone: 0000010395
+Location: Navi Mumbai
+Preferred locations: Hyderabad
+
+TECHNICAL SKILLS
+****************
+Test Management, Automation Testing, Atlassian Jira, Scrum, Python 3
+
+PERSONAL DETAILS
+****************
+Notice period: Immediate joiner
+Current CTC: 8.5 Lacs per annum
+Expected CTC: INR 10 LPA
+
+PROFILE
+*******
+QA Lead with 2.7 years of experience. Main strengths: Test Management and Automation Testing.
+
+EXPERIENCE
+**********
+QA Lead, Jorvale Digital (Apr 2024 - Present)
+- Worked hands-on with Python programming and JIRA in a team of 4.
+- Led a migration effort covering Agile as well as QA Management.
+- Owned the Automation Testing workstream for a banking customer.
+
+EDUCATION
+*********
+BCA, Narmada Plains University, 2024

@@ -1,0 +1,35 @@
+Kavya Kulirka
+Quality Assurance Lead
+
+CONTACT
+*******
+Email: kavyakulirka10140@example.org
+Phone: 0000010140
+Location: Ahmedabad
+Preferred locations: Gurgaon
+
+PROFESSIONAL SUMMARY
+********************
+Results-focused Quality Assurance Lead (6.4 yrs). Hands-on in QA Management, Selenium.
+
+TECHNICAL SKILLS
+****************
+QA Management, Selenium, API Testing, Agile/Scrum, Atlassian Jira, CICD
+
+EXPERIENCE
+**********
+Quality Assurance Lead, Quillora Systems (01/2022 - Present)
+- Led a migration effort covering Agile as well as CICD.
+- Handled day-to-day responsibilities involving REST API testing.
+- Led a migration effort covering Atlassian Jira as well as Test Planning and Management.
+- Owned the Selenium workstream for a insurance customer.
+
+EDUCATION
+*********
+M.Tech Data Science, Coastal Crescent Institute of Science, 2022
+
+PERSONAL DETAILS
+****************
+Notice period: 45 Days
+Current CTC: INR 13 LPA
+Expected CTC: 15 LPA

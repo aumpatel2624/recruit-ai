@@ -1,0 +1,38 @@
+Meera Lokesh
+Big Data Engineer
+
+CONTACT
+-------
+Email: meera_lokesh10179@example.com
+Phone: +91 00000 10179
+Location: Indore
+Willing to relocate
+
+TECHNICAL SKILLS
+----------------
+SQL | ELT/ETL | AWS | Dimensional Modelling
+Spark | Databricks | SnowflakeDB
+
+PERSONAL DETAILS
+----------------
+Notice period: 15 Days
+Current CTC: 14.5 Lacs per annum
+Expected CTC: INR 20 LPA
+
+PROFILE
+-------
+Results-focused Big Data Engineer (4.9 yrs). Hands-on in SQL, ELT/ETL.
+
+EXPERIENCE
+----------
+Big Data Engineer, Plenaris Infotech (Jan 2022 - Present)
+- Improved turnaround time by about 30% through better use of Snowflake.
+- Owned the Data Pipelines workstream for a life sciences customer.
+- Owned the Data Modelling workstream for a retail customer.
+- Worked hands-on with SQL querying and PySpark in a team of 11.
+- Trained colleagues on AWS and documented the standard approach.
+- Delivered client work using DBX across several release cycles.
+
+EDUCATION
+---------
+M.Tech Data Science, Greenfield National Institute, 2022

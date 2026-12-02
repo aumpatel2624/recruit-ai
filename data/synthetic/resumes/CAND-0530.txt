@@ -1,0 +1,42 @@
+Tanvi Samankar
+Snowflake Developer
+
+CONTACT
+-------
+Email: tanvi_samankar10449@example.org
+Phone: +91-00000-10449
+Location: Bengaluru
+Preferred locations: Noida
+
+KEY SKILLS
+----------
+Snowflake, SQL, Data Modeling, Snowflake SQL scripting, Query Optimization, Data Build Tool, Amazon Web Services, Azure
+
+PERSONAL DETAILS
+----------------
+Notice period: 30 Days
+Current CTC: INR 15.5 LPA
+Expected CTC: 20 Lacs per annum
+
+PROFILE
+-------
+Snowflake Developer with 6.5 years of experience. Main strengths: Snowflake and SQL.
+
+EXPERIENCE
+----------
+Snowflake Developer, Delphora Analytics (04/2023 - Present)
+- Improved turnaround time by about 25% through better use of Dimensional Modelling.
+- Combined Query Optimisation and AWS to simplify a banking workflow.
+- Delivered client work using SQL querying across several release cycles.
+Associate Snowflake Developer, Umbrixa Analytics (06/2020 - 03/2023)
+- Delivered client work using dbt Core across several release cycles.
+- Worked hands-on with SnowSQL and MS Azure in a team of 8.
+- Trained colleagues on Snowflake Data Cloud and documented the standard approach.
+
+CERTIFICATIONS
+--------------
+Microsoft Certified: Azure Fundamentals
+
+EDUCATION
+---------
+B.Sc Computer Science, Greenfield National Institute, 2019

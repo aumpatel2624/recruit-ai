@@ -1,0 +1,35 @@
+Shreya Morkaran
+SFDC Developer
+
+CONTACT
+-------
+Email: shreya_morkaran10159@example.com
+Phone: 0000010159
+Location: Noida
+Preferred locations: Chennai
+Willing to relocate
+
+PROFESSIONAL SUMMARY
+--------------------
+4.6+ years in IT, currently working as SFDC Developer. Comfortable with Salesforce and Apex.
+
+KEY SKILLS
+----------
+Salesforce, Apex, LWC, SOQL, Service Cloud
+
+EMPLOYMENT HISTORY
+------------------
+SFDC Developer, Tavrella Softworks (May 2022 - Present)
+- Led a migration effort covering SFDC as well as Apex programming.
+- Trained colleagues on LWC and documented the standard approach.
+- Led a migration effort covering SFDC Service Cloud as well as Salesforce Object Query Language.
+
+EDUCATION
+---------
+B.E. Electronics, Greenfield National Institute, 2022
+
+PERSONAL DETAILS
+----------------
+Notice period: 30 Days
+Current CTC: 12.5 Lacs per annum
+Expected CTC: 14.5 LPA

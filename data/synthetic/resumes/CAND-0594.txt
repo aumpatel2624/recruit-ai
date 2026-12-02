@@ -1,0 +1,28 @@
+Bhavesh Nadapure
+Technical Product Owner
+
+[Contact]
+Email: bhavesh_nadapure10377@example.com
+Phone: 0000010377
+Location: Bangalore
+
+[Personal Details]
+Notice period: 30 days
+Current CTC: INR 27 LPA
+Expected CTC: 36.5 Lacs per annum
+
+[Profile]
+Results-focused Technical Product Owner (9.5 yrs). Hands-on in Backlog Management, Agile/Scrum.
+
+[Experience]
+Technical Product Owner, Ibexora Softworks (Jun 2017 - Present)
+- Worked hands-on with JIRA and Agile in a team of 6.
+- Handled day-to-day responsibilities involving Product Backlog Grooming.
+- Combined SQL and Product Roadmap Planning to simplify a retail workflow.
+- Improved turnaround time by about 20% through better use of Stakeholder Management.
+
+[Key Skills]
+Backlog Management, Agile/Scrum, Stakeholder Management, Atlassian Jira, Roadmapping, Structured Query Language
+
+[Education]
+B.E. Electronics, Deccan Ridge University, 2017

@@ -1,0 +1,39 @@
+Gauri B. Veliyal
+Senior Product Owner
+
+CONTACT
+-------
+Email: gauri_b_veliyal50000@example.org
+Phone: +91 00000 50000
+Location: Bangalore
+
+CORE COMPETENCIES
+-----------------
+Product Backlog Grooming | Agile | Product Roadmap Planning | Stakeholder Management
+User Stories | JIRA | SQL querying | Salesforce
+
+PERSONAL DETAILS
+----------------
+Notice period: 15 days
+Current CTC: INR 29.5 LPA
+Expected CTC: INR 39.5 LPA
+
+SUMMARY
+-------
+Results-focused Senior Product Owner (13.1 yrs). Hands-on in Product Backlog Grooming, Agile.
+
+EXPERIENCE
+----------
+Senior Product Owner, Cindrel Solutions (09/2016 - Present)
+- Worked hands-on with Backlog Management and SQL in a team of 12.
+- Worked hands-on with Stakeholder Engagement and Agile in a team of 12.
+Technical Product Owner, Olmeric Infotech (03/2016 - 08/2016)
+- Led a migration effort covering JIRA as well as User Stories.
+- Handled day-to-day responsibilities involving Salesforce CRM.
+Associate Technical Product Owner, Pelloway Technologies (11/2013 - 02/2016)
+- Trained colleagues on Roadmapping and documented the standard approach.
+- Mentored new joiners and reviewed their work.
+
+EDUCATION
+---------
+MCA, Deccan Ridge University, 2012

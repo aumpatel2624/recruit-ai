@@ -1,0 +1,38 @@
+Kabir Haresh
+DevOps Engineer
+
+CONTACT
+-------
+Email: kabir_haresh10365@example.com
+Phone: +91-00000-10365
+Location: Ahmedabad
+Preferred locations: Bangalore, Indore
+Open to relocation
+
+PROFESSIONAL SUMMARY
+--------------------
+Results-focused DevOps Engineer (6.7 yrs). Hands-on in Continuous Integration and Delivery, Linux administration.
+
+TECHNICAL SKILLS
+----------------
+Continuous Integration and Delivery | Linux administration | Amazon Web Services | K8s
+TF (Terraform) | Jenkins | MS Azure
+
+EXPERIENCE
+----------
+DevOps Engineer, Vantreo Analytics (Jun 2023 - Present)
+- Worked hands-on with Jenkins pipelines and TF (Terraform) in a team of 10.
+- Led a migration effort covering Amazon Web Services as well as MS Azure.
+Associate DevOps Engineer, Ravelon Technologies (Apr 2020 - May 2023)
+- Owned the Continuous Integration and Delivery workstream for a healthcare customer.
+- Worked hands-on with Kubernetes and Linux administration in a team of 10.
+
+EDUCATION
+---------
+BCA, Narmada Plains University, 2020
+
+PERSONAL DETAILS
+----------------
+Notice period: Available immediately
+Current CTC: INR 23.5 LPA
+Expected CTC: INR 30.5 LPA

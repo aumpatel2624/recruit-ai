@@ -1,0 +1,33 @@
+Nakul Vishapure
+AI/ML Engineer
+
+[Contact]
+Email: nakulvishapure10036@example.org
+Phone: +91 00000 10036
+Location: Bengaluru
+Preferred locations: Pune
+
+[Personal Details]
+Notice period: 15 Days
+Current CTC: INR 32 LPA
+Expected CTC: 42 Lacs per annum
+
+[Summary]
+9.3+ years in IT, currently working as AI/ML Engineer. Comfortable with Python and Machine-Learning.
+
+[Experience]
+AI/ML Engineer, Galvyre Labs (06/2024 - Present)
+- Worked hands-on with Neural Networks and ML in a team of 7.
+- Improved turnaround time by about 40% through better use of Large Language Models.
+AI/ML Engineer, Axiloom Solutions (07/2022 - 05/2024)
+- Handled day-to-day responsibilities involving Retrieval Augmented Generation.
+- Led a migration effort covering Docker containers as well as PyTorch.
+Associate AI Engineer, Delphora Analytics (08/2017 - 06/2022)
+- Combined Vector Stores and Python to simplify a healthcare workflow.
+- Coordinated with onshore and offshore teams on priorities.
+
+[Key Skills]
+Python, Machine-Learning, LLMs, Retrieval Augmented Generation, DL, Torch, Vector Stores, Docker containers
+
+[Education]
+M.Tech Data Science, Aravalli Technical University, 2017

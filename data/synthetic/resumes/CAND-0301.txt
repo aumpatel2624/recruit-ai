@@ -1,0 +1,26 @@
+Raghav Girirka
+Service Desk Engineer
+
+[Contact]
+Email: raghav.girirka10079@example.com
+Phone: +91-00000-10079
+Location: Hyderabad
+
+[Personal Details]
+Notice period: 15 days
+Current CTC: 5 Lacs per annum
+Expected CTC: 7 Lacs per annum
+
+[Professional Summary]
+Service Desk Engineer with 6.8 years of experience. Main strengths: End User Support and Incident Management.
+
+[Work Experience]
+Service Desk Engineer, Pelloway Technologies (Feb 2020 - Present)
+- Worked hands-on with SNOW ticketing and Desktop Support in a team of 7.
+- Worked hands-on with Incident Handling and Active Directory in a team of 8.
+
+[Key Skills]
+End User Support | Incident Management | MS Active Directory | ServiceNow
+
+[Education]
+B.E. Electronics, Deccan Ridge University, 2019

@@ -1,0 +1,30 @@
+Tarun Vishora
+Veeva Vault Consultant
+
+[Contact]
+Email: tarun.vishora10236@example.org
+Phone: +91-00000-10236
+Location: Bengaluru
+Preferred locations: Baroda, Navi Mumbai
+
+[Personal Details]
+Notice period: 30 days
+Current CTC: 18 LPA
+Expected CTC: 23.5 LPA
+
+[Summary]
+Veeva Vault Consultant with 6.9 years of experience. Main strengths: Veeva Vault configuration and QualityDocs.
+
+[Experience]
+Veeva Vault Consultant, Vantreo Analytics (10/2021 - Present)
+- Worked hands-on with VQL and CSV/CSA in a team of 4.
+- Improved turnaround time by about 40% through better use of Veeva QualityDocs.
+Associate Veeva Vault Consultant, Olmeric Infotech (01/2020 - 09/2021)
+- Owned the Vault Config workstream for a life sciences customer.
+- Coordinated with onshore and offshore teams on priorities.
+
+[Skills]
+Veeva Vault configuration | QualityDocs | Computer System Validation | Vault Query Language
+
+[Education]
+B.Tech Computer Science, Eastgate College of Engineering, 2020

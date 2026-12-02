@@ -1,0 +1,38 @@
+Sarthak Velesh
+AI/ML Engineer
+
+CONTACT
+*******
+Email: sarthak.velesh10258@example.org
+Phone: 0000010258
+Location: Ahmedabad
+
+SKILLS
+******
+Python, ML, LLM, RAG, Py-Torch, Natural Language Processing, Microsoft Azure
+
+PERSONAL DETAILS
+****************
+Notice period: 1 month
+Current CTC: INR 26 LPA
+Expected CTC: INR 31.5 LPA
+
+PROFESSIONAL SUMMARY
+********************
+7.6+ years in IT, currently working as AI/ML Engineer. Comfortable with Python and ML.
+
+EMPLOYMENT HISTORY
+******************
+AI/ML Engineer, Ixenta Softworks (Apr 2024 - Present)
+- Combined Python and Machine-Learning to simplify a healthcare workflow.
+- Owned the Microsoft Azure workstream for a banking customer.
+AI/ML Engineer, Plenaris Infotech (Sep 2021 - Mar 2024)
+- Combined GenAI and Py-Torch to simplify a life sciences workflow.
+- Coordinated with onshore and offshore teams on priorities.
+Associate GenAI Engineer, Ambrivo Systems (May 2019 - Aug 2021)
+- Worked hands-on with Retrieval-Augmented Generation and NLP in a team of 6.
+- Coordinated with onshore and offshore teams on priorities.
+
+EDUCATION
+*********
+B.Sc Computer Science, Sahyadri Valley Institute of Technology, 2019

@@ -1,0 +1,40 @@
+Aarav Parodia
+DevOps Engineer
+
+CONTACT
+*******
+Email: aarav.parodia10116@example.com
+Phone: +91 00000 10116
+Location: Bengaluru
+
+PROFILE
+*******
+DevOps Engineer with 6.4 years of experience. Main strengths: CICD and Linux administration.
+
+TECHNICAL SKILLS
+****************
+CICD | Linux administration | Terraform | K8s
+AWS | Jenkins pipelines | Azure | Observability (Prometheus, Grafana)
+Python
+
+EXPERIENCE
+**********
+DevOps Engineer, Nimbora Analytics (12/2023 - Present)
+- Combined Microsoft Azure and Prometheus/Grafana to simplify a telecom workflow.
+- Combined Kubernetes and Jenkins to simplify a telecom workflow.
+Site Reliability Engineer, Triveska Digital (01/2021 - 11/2023)
+- Improved turnaround time by about 40% through better use of Amazon Web Services.
+- Handled day-to-day responsibilities involving Terraform IaC.
+Associate DevOps Engineer, Ambrivo Systems (07/2020 - 12/2020)
+- Worked hands-on with Python 3 and Continuous Integration and Delivery in a team of 10.
+- Improved turnaround time by about 30% through better use of Linux.
+
+EDUCATION
+*********
+B.Sc Computer Science, Deccan Ridge University, 2019
+
+PERSONAL DETAILS
+****************
+Notice period: 60 Days
+Current CTC: INR 19 LPA
+Expected CTC: 22 LPA

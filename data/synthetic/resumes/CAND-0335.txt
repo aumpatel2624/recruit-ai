@@ -1,0 +1,39 @@
+Anirudh Kulanesh
+DevOps Engineer
+
+CONTACT
+=======
+Email: anirudh_kulanesh10045@example.org
+Phone: 0000010045
+Location: Hyd
+
+CORE COMPETENCIES
+=================
+CI/CD | Unix/Linux | K8s | Terraform IaC
+AWS | Jenkins pipelines
+
+PERSONAL DETAILS
+================
+Notice period: 15 days
+Current CTC: INR 14 LPA
+Expected CTC: 18 Lacs per annum
+
+PROFILE
+=======
+DevOps Engineer with 5.3 years of experience. Main strengths: CI/CD and Unix/Linux.
+
+WORK EXPERIENCE
+===============
+DevOps Engineer, Lumetric Labs (10/2024 - Present)
+- Worked hands-on with Terraform IaC and Amazon Web Services in a team of 6.
+- Delivered client work using Jenkins across several release cycles.
+Site Reliability Engineer, Marvexa Labs (07/2022 - 09/2024)
+- Worked hands-on with Continuous Integration and Delivery and Kubernetes in a team of 12.
+- Coordinated with onshore and offshore teams on priorities.
+Associate Site Reliability Engineer, Jorvale Digital (08/2021 - 06/2022)
+- Handled day-to-day responsibilities involving Unix/Linux.
+- Received an internal recognition award for consistent delivery.
+
+EDUCATION
+=========
+B.E. Information Technology, Aravalli Technical University, 2021

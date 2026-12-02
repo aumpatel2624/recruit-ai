@@ -1,0 +1,31 @@
+Yash Bhanellor
+Service Desk Engineer
+
+[Contact]
+Email: yashbhanellor10462@example.com
+Phone: +91-00000-10462
+Location: Gurgaon
+Preferred locations: Hyd
+
+[Personal Details]
+Notice period: 15 days
+Current CTC: INR 6 LPA
+Expected CTC: INR 8.5 LPA
+
+[Professional Summary]
+4.8+ years in IT, currently working as Service Desk Engineer. Comfortable with End User Support and Incident Management.
+
+[Work Experience]
+Service Desk Engineer, Ibexora Softworks (Apr 2024 - Present)
+- Combined Office 365 and ITIL to simplify a life sciences workflow.
+- Improved turnaround time by about 40% through better use of Incident Handling.
+Associate Service Desk Analyst, Wrenlo Infotech (Jul 2020 - Aug 2022)
+- Combined End User Support and Azure to simplify a banking workflow.
+- Mentored new joiners and reviewed their work.
+
+[Key Skills]
+End User Support | Incident Management | ITIL | O365
+Microsoft Azure
+
+[Education]
+B.Tech Computer Science, Lotus Park College of Computer Applications, 2020

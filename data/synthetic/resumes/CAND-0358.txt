@@ -1,0 +1,31 @@
+Zoya Udankar
+SFDC Developer
+
+[Contact]
+Email: zoyaudankar10195@example.org
+Phone: +91-00000-10195
+Location: Hyd
+Preferred locations: Navi Mumbai
+
+[Personal Details]
+Notice period: 30 days
+Current CTC: 11.5 LPA
+Expected CTC: INR 14 LPA
+
+[Summary]
+Results-focused SFDC Developer (3.1 yrs). Hands-on in Salesforce CRM, Apex programming.
+
+[Employment History]
+SFDC Developer, Wrenlo Infotech (11/2023 - Present)
+- Improved turnaround time by about 15% through better use of Salesforce.
+- Trained colleagues on Backlog Refinement and documented the standard approach.
+- Led a migration effort covering LWC as well as Service Cloud.
+- Owned the SFDC Sales Cloud workstream for a insurance customer.
+- Delivered client work using Apex programming across several release cycles.
+
+[Key Skills]
+Salesforce CRM | Apex programming | Lightning Web Components | Sales Cloud
+Service Cloud | Backlog Management
+
+[Education]
+B.E. Information Technology, Lotus Park College of Computer Applications, 2023

@@ -1,0 +1,36 @@
+Riya Velankar
+Snowflake Consultant
+
+CONTACT
+-------
+Email: riya.velankar10123@example.com
+Phone: +91-00000-10123
+Location: Pune
+Preferred locations: Indore
+
+PROFILE
+-------
+9.9+ years in IT, currently working as Snowflake Consultant. Comfortable with SnowflakeDB and SQL.
+
+TECHNICAL SKILLS
+----------------
+SnowflakeDB, SQL, Query Optimisation, SnowSQL, Data Modeling, MS Azure
+
+EMPLOYMENT HISTORY
+------------------
+Snowflake Consultant, Plenaris Infotech (01/2017 - Present)
+- Delivered client work using Dimensional Modelling across several release cycles.
+- Handled day-to-day responsibilities involving Snowflake.
+- Led a migration effort covering SQL as well as Performance Tuning.
+- Handled day-to-day responsibilities involving Microsoft Azure.
+- Handled day-to-day responsibilities involving SnowSQL.
+
+EDUCATION
+---------
+B.Tech Computer Science, Lotus Park College of Computer Applications, 2017
+
+PERSONAL DETAILS
+----------------
+Notice period: 30 Days
+Current CTC: INR 19 LPA
+Expected CTC: 22.5 LPA

@@ -1,0 +1,35 @@
+Pallavi Soravat
+Site Reliability Engineer
+
+CONTACT
+*******
+Email: pallavi_soravat10005@example.org
+Phone: +91 00000 10005
+Location: Hyd
+Preferred locations: Pune, Cochin
+
+PROFESSIONAL SUMMARY
+********************
+10.8+ years in IT, currently working as Site Reliability Engineer. Comfortable with Linux administration and K8s.
+
+CORE COMPETENCIES
+*****************
+Linux administration, K8s, Docker containers, Terraform, Jenkins pipelines, ITIL Foundation practices
+
+WORK EXPERIENCE
+***************
+Site Reliability Engineer, Solvanta Solutions (Feb 2016 - Present)
+- Combined Jenkins and Linux to simplify a insurance workflow.
+- Combined ITIL v4 and Terraform to simplify a banking workflow.
+- Handled day-to-day responsibilities involving Docker containers.
+- Improved turnaround time by about 15% through better use of K8s.
+
+EDUCATION
+*********
+M.Tech Data Science, Eastgate College of Engineering, 2016
+
+PERSONAL DETAILS
+****************
+Notice period: 15 Days
+Current CTC: 27 Lacs per annum
+Expected CTC: 35 Lacs per annum

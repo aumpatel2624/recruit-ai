@@ -1,0 +1,36 @@
+Kiara Velkaran
+Data Platform Engineer
+
+CONTACT
+-------
+Email: kiara.velkaran10324@example.org
+Phone: +91-00000-10324
+Location: Mumbai
+Preferred locations: Chennai, Gurgaon
+
+SUMMARY
+-------
+Data Platform Engineer with 4.3 years of experience. Main strengths: Structured Query Language and ELT/ETL.
+
+TECHNICAL SKILLS
+----------------
+Structured Query Language, ELT/ETL, Python 3, Apache Airflow, Spark, Dimensional Modelling
+
+EXPERIENCE
+----------
+Data Platform Engineer, Fernquist Systems (03/2025 - Present)
+- Combined Extract Transform Load and Dimensional Modelling to simplify a insurance workflow.
+- Handled day-to-day responsibilities involving Python 3.
+Associate Data Platform Engineer, Larkspire Solutions (08/2022 - 02/2025)
+- Owned the Spark workstream for a life sciences customer.
+- Worked hands-on with SQL and Apache Airflow in a team of 8.
+
+EDUCATION
+---------
+B.Tech Computer Science, Eastgate College of Engineering, 2022
+
+PERSONAL DETAILS
+----------------
+Notice period: 15 Days
+Current CTC: 13.5 Lacs per annum
+Expected CTC: 19 LPA

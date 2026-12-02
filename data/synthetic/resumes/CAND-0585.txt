@@ -1,0 +1,37 @@
+Kabir Kulankar
+AI/ML Engineer
+
+[Contact]
+Email: kabirkulankar10286@example.org
+Phone: 0000010286
+Location: Pune
+Preferred locations: Bangalore, Noida
+
+[Personal Details]
+Notice period: 15 days
+Current CTC: 33 LPA
+Expected CTC: 47.5 LPA
+
+[Professional Summary]
+10.5+ years in IT, currently working as AI/ML Engineer. Comfortable with Python 3 and Machine-Learning.
+
+[Employment History]
+AI/ML Engineer, Plenaris Infotech (Apr 2023 - Present)
+- Improved turnaround time by about 30% through better use of Docker containers.
+- Prepared weekly status updates for project leadership.
+GenAI Engineer, Lumetric Labs (Sep 2021 - Mar 2023)
+- Led a migration effort covering NLP as well as Torch.
+- Coordinated with onshore and offshore teams on priorities.
+Machine Learning Engineer, Skellig Solutions (Jun 2019 - Aug 2021)
+- Combined MLOps and Python 3 to simplify a telecom workflow.
+- Received an internal recognition award for consistent delivery.
+Associate Machine Learning Engineer, Kyntra Infotech (Jun 2016 - May 2019)
+- Worked hands-on with SQL querying and Machine-Learning in a team of 7.
+- Coordinated with onshore and offshore teams on priorities.
+
+[Skills]
+Python 3 | Machine-Learning | Natural Language Processing | PyTorch
+ML Operations | SQL querying | Docker
+
+[Education]
+MBA (Systems), Deccan Ridge University, 2016

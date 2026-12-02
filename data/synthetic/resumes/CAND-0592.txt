@@ -1,0 +1,40 @@
+Jatin Kanavat
+Site Reliability Engineer
+
+CONTACT
+*******
+Email: jatinkanavat10206@example.org
+Phone: 0000010206
+Location: Hyd
+Preferred locations: Ahmedabad, Noida
+
+PROFILE
+*******
+Results-focused Site Reliability Engineer (8.3 yrs). Hands-on in CI/CD, Unix/Linux.
+
+SKILLS
+******
+CI/CD | Unix/Linux | AWS | Docker containers
+K8s | Terraform IaC | Prometheus and Grafana
+
+EXPERIENCE
+**********
+Site Reliability Engineer, Junovate Digital (Sep 2025 - Present)
+- Combined Linux and Continuous Integration and Delivery to simplify a life sciences workflow.
+- Improved turnaround time by about 20% through better use of Prometheus and Grafana.
+Site Reliability Engineer, Larkspire Solutions (May 2022 - Aug 2025)
+- Worked hands-on with Docker and AWS in a team of 7.
+- Received an internal recognition award for consistent delivery.
+Associate DevOps Engineer, Lumetric Labs (Aug 2018 - Apr 2022)
+- Led a migration effort covering K8s as well as Terraform.
+- Prepared weekly status updates for project leadership.
+
+EDUCATION
+*********
+B.E. Electronics, Deccan Ridge University, 2018
+
+PERSONAL DETAILS
+****************
+Notice period: Available immediately
+Current CTC: 22.5 Lacs per annum
+Expected CTC: INR 27 LPA

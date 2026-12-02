@@ -1,0 +1,4 @@
+client,requisition_id,job_title,openings,opened_on,min_experience_years,max_experience_years,mandatory_skills,preferred_skills,work_location,work_mode,max_budget_lpa,immediate_joiner,close_within_days,max_notice_days,urgent,vendor_tier,engagement_type
+Brightquay Retail,BRI-7197,SFDC Developer,1,2026-11-25,7,11,Salesforce CRM; Apex; SOQL; Sales Cloud,Structured Query Language; JIRA; SFDC Service Cloud,Gurugram,remote,30,N,,,N,Tier 1,Contract
+Brightquay Retail,BRI-7594,Snowflake Consultant,2,2026-11-19,2,4,Snowflake Data Cloud; SQL querying; ELT/ETL,SnowSQL; Apache Airflow; Data Modeling,Bengaluru,hybrid,13,N,,,Y,Tier 2,Contract
+Brightquay Retail,BRI-1034,Quality Assurance Lead,3,2026-11-08,4,7,QA Management; Test Automation; REST API testing,Atlassian Jira; Selenium WebDriver,Ahmedabad,onsite,19,N,,60,N,Tier 2,Permanent

@@ -1,0 +1,43 @@
+Gurpreet Devavat
+Quality Assurance Lead
+
+CONTACT
+=======
+Email: gurpreetdevavat10148@example.org
+Phone: +91 00000 10148
+Location: Chennai
+Preferred locations: Bengaluru
+
+KEY SKILLS
+==========
+Test Planning and Management | Test Automation | Selenium WebDriver | Atlassian Jira
+API Testing | SQL querying
+
+PERSONAL DETAILS
+================
+Notice period: 3 months
+Current CTC: 20 LPA
+Expected CTC: 23.5 Lacs per annum
+
+SUMMARY
+=======
+Results-focused Quality Assurance Lead (9.3 yrs). Hands-on in Test Planning and Management, Test Automation.
+
+EXPERIENCE
+==========
+Quality Assurance Lead, Larkspire Solutions (04/2025 - Present)
+- Delivered client work using JIRA across several release cycles.
+- Mentored new joiners and reviewed their work.
+QA Lead, Corvexis Labs (12/2022 - 03/2025)
+- Improved turnaround time by about 30% through better use of Test Planning and Management.
+- Received an internal recognition award for consistent delivery.
+Quality Assurance Lead, Umbrixa Analytics (12/2020 - 11/2022)
+- Worked hands-on with SQL querying and Postman API testing in a team of 8.
+- Mentored new joiners and reviewed their work.
+Associate Quality Assurance Lead, Pelloway Technologies (08/2017 - 11/2020)
+- Worked hands-on with Selenium and Automation Testing in a team of 10.
+- Coordinated with onshore and offshore teams on priorities.
+
+EDUCATION
+=========
+B.Tech Computer Science, Coastal Crescent Institute of Science, 2017

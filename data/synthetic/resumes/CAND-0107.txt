@@ -1,0 +1,40 @@
+Pallavi Bhanavat
+SFDC Developer
+
+CONTACT
+-------
+Email: pallavi.bhanavat10427@example.com
+Phone: 0000010427
+Location: Bengaluru
+
+SUMMARY
+-------
+4+ years in IT, currently working as SFDC Developer. Comfortable with SFDC and Apex.
+
+KEY SKILLS
+----------
+SFDC, Apex, SOQL, Lightning Web Components, Sales Cloud, CICD, Agile/Scrum, Atlassian Jira, MS Azure
+
+EMPLOYMENT HISTORY
+------------------
+SFDC Developer, Kestrion Analytics (12/2022 - Present)
+- Improved turnaround time by about 25% through better use of Salesforce.
+- Handled day-to-day responsibilities involving Azure.
+- Worked hands-on with LWC and Agile/Scrum in a team of 4.
+- Led a migration effort covering Apex programming as well as Atlassian Jira.
+- Delivered client work using CI/CD across several release cycles.
+- Combined Salesforce Object Query Language and SFDC Sales Cloud to simplify a healthcare workflow.
+
+EDUCATION
+---------
+B.Tech Computer Science, Deccan Ridge University, 2022
+
+CERTIFICATIONS
+--------------
+Certified ScrumMaster
+
+PERSONAL DETAILS
+----------------
+Notice period: Available immediately
+Current CTC: INR 10.5 LPA
+Expected CTC: 14 LPA

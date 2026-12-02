@@ -1,0 +1,37 @@
+Keyur Parapure
+Snowflake Data Engineer
+
+CONTACT
+*******
+Email: keyur_parapure10375@example.com
+Phone: +91-00000-10375
+Location: Ahmedabad
+Willing to relocate
+
+TECHNICAL SKILLS
+****************
+SnowflakeDB | Structured Query Language | Query Optimisation | Extract Transform Load
+Data Modeling | Python
+
+PERSONAL DETAILS
+****************
+Notice period: 60 Days
+Current CTC: 38.5 Lacs per annum
+Expected CTC: 55.5 Lacs per annum
+
+SUMMARY
+*******
+13.6+ years in IT, currently working as Snowflake Data Engineer. Comfortable with SnowflakeDB and Structured Query Language.
+
+EMPLOYMENT HISTORY
+******************
+Snowflake Data Engineer, Larkspire Solutions (03/2016 - Present)
+- Improved turnaround time by about 15% through better use of Query Optimisation.
+- Worked hands-on with Data Modeling and Python in a team of 10.
+Associate Snowflake Developer, Ravelon Technologies (05/2013 - 02/2016)
+- Delivered client work using Structured Query Language across several release cycles.
+- Worked hands-on with Extract Transform Load and Snowflake in a team of 8.
+
+EDUCATION
+*********
+MCA, Lotus Park College of Computer Applications, 2012

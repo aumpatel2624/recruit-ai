@@ -1,0 +1,36 @@
+Vedika Velavat
+Test Lead
+
+CONTACT
+=======
+Email: vedika_velavat10185@example.com
+Phone: 0000010185
+Location: Cochin
+Preferred locations: Ahmedabad, Navi Mumbai
+
+PROFESSIONAL SUMMARY
+====================
+Test Lead with 4.3 years of experience. Main strengths: Test Planning and Management and Test Automation.
+
+CORE COMPETENCIES
+=================
+Test Planning and Management, Test Automation, REST API testing, Selenium WebDriver
+
+EXPERIENCE
+==========
+Test Lead, Ambrivo Systems (01/2026 - Present)
+- Owned the Selenium WebDriver workstream for a logistics customer.
+- Trained colleagues on Automation Testing and documented the standard approach.
+Associate Test Lead, Umbrixa Analytics (08/2022 - 12/2025)
+- Led a migration effort covering Postman API testing as well as Test Planning and Management.
+- Prepared weekly status updates for project leadership.
+
+EDUCATION
+=========
+M.Tech Data Science, Greenfield National Institute, 2021
+
+PERSONAL DETAILS
+================
+Notice period: Immediate joiner
+Current CTC: 12 Lacs per annum
+Expected CTC: 17 LPA

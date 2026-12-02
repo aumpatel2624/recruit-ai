@@ -1,0 +1,37 @@
+Kabir Devkaran
+Cloud DevOps Engineer
+
+CONTACT
+=======
+Email: kabirdevkaran10014@example.com
+Phone: +91-00000-10014
+Location: Ahmedabad
+Open to relocation
+
+SUMMARY
+=======
+6.9+ years in IT, currently working as Cloud DevOps Engineer. Comfortable with CI/CD and Unix/Linux.
+
+KEY SKILLS
+==========
+CI/CD | Unix/Linux | Amazon Web Services | Terraform IaC
+Jenkins
+
+WORK EXPERIENCE
+===============
+Cloud DevOps Engineer, Axiloom Solutions (08/2024 - Present)
+- Trained colleagues on CICD and documented the standard approach.
+- Combined TF (Terraform) and AWS to simplify a retail workflow.
+Associate Cloud DevOps Engineer, Tavrella Softworks (01/2020 - 07/2024)
+- Delivered client work using Jenkins across several release cycles.
+- Improved turnaround time by about 40% through better use of Linux.
+
+EDUCATION
+=========
+BCA, Greenfield National Institute, 2019
+
+PERSONAL DETAILS
+================
+Notice period: Available immediately
+Current CTC: 19.5 LPA
+Expected CTC: 24.5 Lacs per annum

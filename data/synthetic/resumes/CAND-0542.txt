@@ -1,0 +1,35 @@
+R. Ishoshi
+Snowflake Data Engineer
+
+CONTACT
+=======
+Email: rishoshi50029@example.com
+Phone: 0000050029
+Location: Pune
+
+CORE COMPETENCIES
+=================
+SnowflakeDB, Structured Query Language, Snowpipe ingestion, SnowSQL, Query Optimisation, Data Pipelines, Python
+
+PERSONAL DETAILS
+================
+Notice period: 90 Days
+Current CTC: INR 6.5 LPA
+Expected CTC: INR 9.5 LPA
+
+PROFESSIONAL SUMMARY
+====================
+Snowflake Data Engineer with 1.1 years of experience. Main strengths: SnowflakeDB and Structured Query Language.
+
+EMPLOYMENT HISTORY
+==================
+Snowflake Data Engineer, Corvexis Labs (11/2025 - Present)
+- Handled day-to-day responsibilities involving Structured Query Language.
+- Trained colleagues on Performance Tuning and documented the standard approach.
+- Worked hands-on with Snowpipe and SnowSQL in a team of 4.
+- Worked hands-on with Extract Transform Load and Python programming in a team of 12.
+- Delivered client work using Snowflake across several release cycles.
+
+EDUCATION
+=========
+B.Tech Computer Science, Deccan Ridge University, 2025

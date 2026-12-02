@@ -1,0 +1,36 @@
+Chirag Ravoshi
+Machine Learning Engineer
+
+CONTACT
+-------
+Email: chirag_ravoshi10536@example.org
+Phone: +91 00000 10536
+Location: Hyderabad
+Willing to relocate
+
+SKILLS
+------
+Python 3 | Machine-Learning | LLM | Retrieval-Augmented Generation
+Torch | Vector DB | SQL querying
+
+PERSONAL DETAILS
+----------------
+Notice period: 1 month
+Current CTC: 16 LPA
+Expected CTC: INR 20.5 LPA
+
+PROFILE
+-------
+4.9+ years in IT, currently working as Machine Learning Engineer. Comfortable with Python 3 and Machine-Learning.
+
+WORK EXPERIENCE
+---------------
+Machine Learning Engineer, Nexvanta Labs (01/2022 - Present)
+- Led a migration effort covering Structured Query Language as well as Torch.
+- Led a migration effort covering Python as well as RAG.
+- Led a migration effort covering Vector DB as well as LLM.
+- Delivered client work using Machine-Learning across several release cycles.
+
+EDUCATION
+---------
+B.E. Information Technology, Greenfield National Institute, 2022

@@ -1,0 +1,43 @@
+Ishita Kuliyal
+Snowflake Developer
+
+CONTACT
+=======
+Email: ishita.kuliyal10376@example.org
+Phone: 0000010376
+Location: Pune
+Preferred locations: Ahmedabad, Noida
+
+KEY SKILLS
+==========
+Snowflake | Structured Query Language | SnowSQL | Query Optimization
+ETL | Python | Microsoft Azure | Airflow
+
+PERSONAL DETAILS
+================
+Notice period: 15 days
+Current CTC: 25 LPA
+Expected CTC: INR 34 LPA
+
+PROFILE
+=======
+8.2+ years in IT, currently working as Snowflake Developer. Comfortable with Snowflake and Structured Query Language.
+
+EMPLOYMENT HISTORY
+==================
+Snowflake Developer, Axiloom Solutions (03/2026 - Present)
+- Worked hands-on with Snowflake and Python programming in a team of 8.
+- Trained colleagues on Extract Transform Load and documented the standard approach.
+Snowflake Data Engineer, Skellig Solutions (09/2024 - 02/2026)
+- Led a migration effort covering SQL querying as well as SnowSQL.
+- Coordinated with onshore and offshore teams on priorities.
+Snowflake Developer, Marvexa Labs (01/2020 - 08/2024)
+- Worked hands-on with Airflow and Query Optimization in a team of 8.
+- Received an internal recognition award for consistent delivery.
+Associate Snowflake Consultant, Delphora Analytics (10/2018 - 12/2019)
+- Trained colleagues on MS Azure and documented the standard approach.
+- Prepared weekly status updates for project leadership.
+
+EDUCATION
+=========
+MCA, Aravalli Technical University, 2018

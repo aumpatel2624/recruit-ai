@@ -1,0 +1,33 @@
+Zoya Girapure
+Site Reliability Engineer
+
+[Contact]
+Email: zoya_girapure10396@example.org
+Phone: +91 00000 10396
+Location: Hyd
+Preferred locations: Bengaluru
+
+[Personal Details]
+Notice period: 1 month
+Current CTC: INR 16 LPA
+Expected CTC: INR 21.5 LPA
+
+[Professional Summary]
+6.5+ years in IT, currently working as Site Reliability Engineer. Comfortable with Continuous Integration and Delivery and Linux administration.
+
+[Work Experience]
+Site Reliability Engineer, Finquora Infotech (02/2022 - Present)
+- Combined Linux administration and Prometheus/Grafana to simplify a logistics workflow.
+- Improved turnaround time by about 15% through better use of Python programming.
+Site Reliability Engineer, Larkspire Solutions (03/2021 - 01/2022)
+- Combined Docker and Azure to simplify a telecom workflow.
+- Trained colleagues on Jenkins and documented the standard approach.
+Associate Cloud DevOps Engineer, Cobryn Softworks (06/2020 - 02/2021)
+- Improved turnaround time by about 25% through better use of CICD.
+- Coordinated with onshore and offshore teams on priorities.
+
+[Core Competencies]
+Continuous Integration and Delivery, Linux administration, Docker containers, Jenkins, Microsoft Azure, Prometheus and Grafana, Python programming
+
+[Education]
+B.E. Information Technology, Aravalli Technical University, 2020

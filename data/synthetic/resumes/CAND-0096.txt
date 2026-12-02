@@ -1,0 +1,37 @@
+Yash Devambe
+QA Lead
+
+CONTACT
+=======
+Email: yash_devambe10277@example.com
+Phone: 0000010277
+Location: Chennai
+Preferred locations: Gurgaon
+
+PROFILE
+=======
+4.8+ years in IT, currently working as QA Lead. Comfortable with Test Management and QA Automation.
+
+KEY SKILLS
+==========
+Test Management | QA Automation | Selenium | REST API testing
+Agile/Scrum | JIRA | Python programming
+
+WORK EXPERIENCE
+===============
+QA Lead, Ixenta Softworks (02/2022 - Present)
+- Trained colleagues on API Testing and documented the standard approach.
+- Led a migration effort covering Atlassian Jira as well as Selenium.
+- Handled day-to-day responsibilities involving Agile.
+- Led a migration effort covering QA Management as well as Python 3.
+- Trained colleagues on QA Automation and documented the standard approach.
+
+EDUCATION
+=========
+B.Sc Computer Science, Sahyadri Valley Institute of Technology, 2022
+
+PERSONAL DETAILS
+================
+Notice period: 60 Days
+Current CTC: 11.5 Lacs per annum
+Expected CTC: INR 15 LPA

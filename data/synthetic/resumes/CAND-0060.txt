@@ -1,0 +1,33 @@
+Devika Ishambe
+QA Lead
+
+[Contact]
+Email: devikaishambe10468@example.com
+Phone: +91-00000-10468
+Location: Pune
+
+[Personal Details]
+Notice period: 1 month
+Current CTC: 25 Lacs per annum
+Expected CTC: INR 29 LPA
+
+[Summary]
+Results-focused QA Lead (13.8 yrs). Hands-on in QA Management, QA Automation.
+
+[Employment History]
+QA Lead, Pelloway Technologies (Jul 2025 - Present)
+- Led a migration effort covering Python programming as well as Test Automation.
+- Prepared weekly status updates for project leadership.
+Quality Assurance Lead, Ravelon Technologies (Jan 2021 - Jun 2025)
+- Led a migration effort covering Selenium WebDriver as well as REST API testing.
+- Received an internal recognition award for consistent delivery.
+Associate QA Lead, Wrenlo Infotech (Feb 2013 - Dec 2020)
+- Delivered client work using QA Management across several release cycles.
+- Received an internal recognition award for consistent delivery.
+
+[Key Skills]
+QA Management | QA Automation | Selenium WebDriver | Postman API testing
+Python
+
+[Education]
+B.E. Electronics, Lotus Park College of Computer Applications, 2012

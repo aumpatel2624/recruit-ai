@@ -1,0 +1,59 @@
+{
+  "system": "GridHire VMS (fictional)",
+  "exported_on": "2026-11-30",
+  "client": "Halcyra Insurance",
+  "requisitions": [
+    {
+      "requisition_id": "HAL-4194",
+      "job_title": "Site Reliability Engineer",
+      "openings": 1,
+      "opened_on": "2026-11-16",
+      "min_experience_years": 2,
+      "max_experience_years": 4,
+      "mandatory_skills": [
+        "Continuous Integration and Delivery",
+        "Unix/Linux",
+        "Kubernetes"
+      ],
+      "preferred_skills": [
+        "Terraform IaC",
+        "Jenkins pipelines"
+      ],
+      "work_location": "Ahmedabad",
+      "work_mode": "onsite",
+      "max_budget_lpa": 13,
+      "immediate_joiner": false,
+      "close_within_days": null,
+      "max_notice_days": null,
+      "urgent": false,
+      "vendor_tier": "Tier 2",
+      "engagement_type": "Contract-to-hire"
+    },
+    {
+      "requisition_id": "HAL-1875",
+      "job_title": "SFDC Developer",
+      "openings": 2,
+      "opened_on": "2026-11-15",
+      "min_experience_years": 3,
+      "max_experience_years": 6,
+      "mandatory_skills": [
+        "SFDC",
+        "Apex programming",
+        "SOQL"
+      ],
+      "preferred_skills": [
+        "Structured Query Language",
+        "Service Cloud"
+      ],
+      "work_location": "Bengaluru",
+      "work_mode": "onsite",
+      "max_budget_lpa": 18,
+      "immediate_joiner": true,
+      "close_within_days": null,
+      "max_notice_days": null,
+      "urgent": false,
+      "vendor_tier": "Tier 1",
+      "engagement_type": "Permanent"
+    }
+  ]
+}

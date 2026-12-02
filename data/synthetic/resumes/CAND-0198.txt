@@ -1,0 +1,37 @@
+Trisha Sorodia
+Service Desk Analyst
+
+CONTACT
+-------
+Email: trisha.sorodia10518@example.org
+Phone: +91-00000-10518
+Location: Chennai
+Preferred locations: Indore
+
+PROFESSIONAL SUMMARY
+--------------------
+6.4+ years in IT, currently working as Service Desk Analyst. Comfortable with Desktop Support and Incident Management.
+
+SKILLS
+------
+Desktop Support | Incident Management | ITIL | AD administration
+SNOW ticketing | O365 | SFDC Sales Cloud
+
+WORK EXPERIENCE
+---------------
+Service Desk Analyst, Marvexa Labs (Jul 2020 - Present)
+- Handled day-to-day responsibilities involving Incident Management.
+- Led a migration effort covering ITIL v4 as well as Desktop Support.
+- Led a migration effort covering ServiceNow as well as Sales Cloud.
+- Handled day-to-day responsibilities involving AD administration.
+- Handled day-to-day responsibilities involving M365.
+
+EDUCATION
+---------
+B.E. Information Technology, Coastal Crescent Institute of Science, 2019
+
+PERSONAL DETAILS
+----------------
+Notice period: 90 Days
+Current CTC: 7.5 LPA
+Expected CTC: INR 10 LPA

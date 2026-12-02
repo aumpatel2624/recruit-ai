@@ -1,0 +1,42 @@
+~ scanned copy ~
+
+DIYA UDELLOR
+DEVOPS ENGINEER
+
+C O N T A C T
+     Email: diya_udellor10321@example.org
+Phone: +91 00000 10321
+Location: Ahmedabad
+   Preferred locations: Hyd, Kolkata
+
+S U M M A R Y
+DevOps Engineer with 4.4 years of experience. Main strengths:
+ CICD and Unix/Linux.
+
+K E Y   S K I L L S
+CICD, Unix/Linux, Kubernetes, Docker containers, TF
+   (Terraform), AWS, Jenkins, Prometheus/Grafana
+
+E X P E R I E N C E
+ DevOps Engineer, Brimstack Technologies (Feb 2026 - Present)
+     - Combined K8s and Linux administration to simplify a
+ logistics workflow.
+ - Led a migration effort covering Observability (Prometheus,
+ Grafana) as well as Jenkins pipelines.
+Associate Cloud DevOps Engineer, Quillora Systems (Jul 2022 -
+  Jan 2026)
+ - Led a migration effort covering Docker as well as AWS.
+ - Worked hands-on with CI/CD and TF (Terraform) in a team of
+  12.
+
+E D U C A T I O N
+  B.E. Electronics, Sahyadri Valley Institute of Technology,
+     2022
+
+C E R T I F I C A T I O N S
+ AWS Certified Solutions Architect - Associate
+
+P E R S O N A L   D E T A I L S
+Notice period: 2 months
+ Current CTC: INR 8.5 LPA
+    Expected CTC: 12 LPA

@@ -1,0 +1,39 @@
+Ishaan Haravat
+DevOps Engineer
+
+CONTACT
+-------
+Email: ishaan.haravat10473@example.org
+Phone: +91 00000 10473
+Location: Bangalore
+
+CORE COMPETENCIES
+-----------------
+Continuous Integration and Delivery | Linux administration | TF (Terraform) | Kubernetes
+Docker | Amazon Web Services | Jenkins pipelines | Observability (Prometheus, Grafana)
+Python programming
+
+PERSONAL DETAILS
+----------------
+Notice period: 90 Days
+Current CTC: 13 LPA
+Expected CTC: 18.5 Lacs per annum
+
+PROFILE
+-------
+Results-focused DevOps Engineer (5.1 yrs). Hands-on in Continuous Integration and Delivery, Linux administration.
+
+EMPLOYMENT HISTORY
+------------------
+DevOps Engineer, Jorvale Digital (05/2022 - Present)
+- Combined Kubernetes and Prometheus/Grafana to simplify a telecom workflow.
+- Led a migration effort covering Jenkins as well as Unix/Linux.
+- Improved turnaround time by about 40% through better use of Continuous Integration and Delivery.
+Associate DevOps Engineer, Mistralyn Systems (11/2021 - 04/2022)
+- Improved turnaround time by about 15% through better use of Docker.
+- Worked hands-on with TF (Terraform) and Python 3 in a team of 7.
+- Delivered client work using Amazon Web Services across several release cycles.
+
+EDUCATION
+---------
+M.Tech Data Science, Coastal Crescent Institute of Science, 2020

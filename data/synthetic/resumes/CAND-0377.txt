@@ -1,0 +1,43 @@
+Harsh Samankar
+QA Lead
+
+CONTACT
+=======
+Email: harshsamankar10464@example.com
+Phone: +91-00000-10464
+Location: Hyderabad
+Open to relocation
+
+SUMMARY
+=======
+4.4+ years in IT, currently working as QA Lead. Comfortable with Test Planning and Management and QA Automation.
+
+TECHNICAL SKILLS
+================
+Test Planning and Management, QA Automation, Selenium WebDriver, REST API testing, Scrum, JIRA
+
+EMPLOYMENT HISTORY
+==================
+QA Lead, Hollowmere Technologies (Jun 2023 - Present)
+- Worked hands-on with Test Automation and Agile/Scrum in a team of 10.
+- Received an internal recognition award for consistent delivery.
+Freelance Consultant, Plenaris Infotech (Sep 2022 - Nov 2023)
+- Led a migration effort covering API Testing as well as QA Management.
+- Mentored new joiners and reviewed their work.
+Associate Quality Assurance Lead, Fernquist Systems (Jul 2022 - May 2023)
+- Worked hands-on with Atlassian Jira and Selenium in a team of 11.
+- Prepared weekly status updates for project leadership.
+
+EDUCATION
+=========
+MCA, Sahyadri Valley Institute of Technology, 2021
+
+CERTIFICATIONS
+==============
+Certified ScrumMaster
+
+PERSONAL DETAILS
+================
+Notice period: 2 months
+Current CTC: 11 Lacs per annum
+Expected CTC: 14 Lacs per annum
